@@ -20,11 +20,11 @@ page_id: 6
 </p>
 <p>
     <span class="about-link-capsule">
-        Hack The Box: <b><a href="https://app.hackthebox.com/profile/861002" target="_blank">Deleon</a></b>
+        Hack The Box: <b><a href="https://app.hackthebox.com/public/users/861002" target="_blank">Synist3rx</a></b>
     </span>
 </p>
 
-<script src="https://www.hackthebox.eu/badge/861002"></script>
+<script src="https://www.hackthebox.com/badge/image/861002"></script>
 
 <br>
 

@@ -24,13 +24,13 @@ Estos son necesarios para invocar o ejecutar los distintos programas disponibles
 
 Ejemplo: Ejecución del comando `ls` en Bash para listar el contenido de un directorio.
 ```bash
-root@deleon:~/category/shell# ls -l
+root@synist3rx:~/category/shell# ls -l
 ```
 
 Resultados:
 ```bash
 ❯ ls -l
--rw-r--r-- 1 deleon 197121    460 Jul 16 21:06 index.html
+-rw-r--r-- 1 synist3rx 197121    460 Jul 16 21:06 index.html
 ```
 
 <div id="CLI"></div>

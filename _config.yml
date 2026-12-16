@@ -1,9 +1,9 @@
-title: Déleon Blog
+title: Synister Blog
 description: "Blog de Informática y Ciberseguridad"
 author:
-  name: "Déleon"
+  name: "Synister"
   email: ""
-  url: "https://github.com/LawlietJH"
+  url: "https://github.com/Synist3rX"
 
 source: .
 destination: ./_site/
@@ -29,6 +29,6 @@ plugins:
 
 
 # Custom variables
-owner: "Déleon"
+owner: "Synister"
 year: "2023"
 debug: false
