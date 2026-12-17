@@ -24,8 +24,4 @@ page_id: 6
     </span>
 </p>
 
-<script src="https://www.hackthebox.com/badge/image/861002"></script>
-
-<!-- <br> -->
-
-<!-- ![HTB](/assets/images/DeleonHTB.png) -->
+<img src="https://www.hackthebox.com/badge/image/861002" alt="Badge de Hack The Box">
