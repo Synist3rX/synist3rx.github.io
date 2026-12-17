@@ -1,7 +1,7 @@
 ---
 title: "Movimiento Lateral y Pivoting en Redes Linux"
 categories: [Ciberseguridad, Red Team]
-tags: [Linux, Pivoting, Movimiento Lateral, Red Team, OpSec]
+tags: [Linux, Pivoting, Movimiento Lateral, OpSec]
 date: 2026-12-20 21:00
 show_words: 66
 published: true
