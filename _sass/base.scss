@@ -143,7 +143,7 @@ header h1:hover {
 }
 
 .header-typer {
-  width: 17px*13;
+  width: var(--header-typer-width);
   white-space: nowrap;
   overflow: hidden;
   animation: typing 1s steps(40)

@@ -1,4 +1,9 @@
 ---
 #
 ---
+
+:root {
+  --header-typer-width: {{ site.title | size | plus: 2 | times: 17 }}px;
+}
+
 @import "base";
