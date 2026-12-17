@@ -19,5 +19,5 @@ jobs:
         -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
         jekyll/builder:latest /bin/bash -c \
         "chmod -R 777 /srv/jekyll \
-        && gem install jekyll-environment-variables \
-        && jekyll build --future"
+        && bundle install \
+        && bundle exec jekyll build --future"
