@@ -15,7 +15,11 @@
           <a href="{{ before_post.url }}"><span class="change-page"><<< Anterior |</span> {{ before_post.title }}</a><br>
         {% endif %}
         {% if after_post %}
-          <a href="{{ after_post.url }}">{{ after_post.title }} <span class="change-page">| Siguiente >>></span></a><br>
+          {% assign now_timestamp = site.time | date: "%s" | plus: 0 %}
+          {% assign after_timestamp = after_post.date | date: "%s" | plus: 0 %}
+          {% if after_timestamp < now_timestamp %}
+            <a href="{{ after_post.url }}">{{ after_post.title }} <span class="change-page">| Siguiente >>></span></a><br>
+          {% endif %}
         {% endif %}
         {% if random_post and (random_post.page_id < before_post.page_id or random_post.page_id > after_post.page_id) %}
           <a href="{{ random_post.url }}"><span class="change-page">Recomendado: </span> {{ random_post.title }}</a><br>
