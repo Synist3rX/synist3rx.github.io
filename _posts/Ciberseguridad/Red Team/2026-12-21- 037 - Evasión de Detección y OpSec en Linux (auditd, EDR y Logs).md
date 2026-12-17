@@ -3,7 +3,7 @@ title: "Evasión de Detección y OpSec en Linux (auditd, EDR y Logs)"
 categories: [Ciberseguridad, Red Team]
 tags: Linux OpSec Evasión Defensa
 date: 2026-12-21 21:00
-show_words: 68
+show_words: 61
 published: true
 page_id: 37
 ---
@@ -18,7 +18,7 @@ page_id: 37
 
 ## Por qué la OpSec real no es "apagar las alarmas"
 
-A lo largo de esta serie —desde la <a href="{{ _032_enum_ofensiva.url }}">enumeración de bajo ruido</a>, la <a href="{{ _033_estabilizacion_shell.url }}">estabilización de shells</a> y la <a href="{{ _034_escalada_privilegios.url }}">escalada de privilegios</a> hasta la <a href="{{ _035_persistencia_linux.url }}">persistencia</a> y el <a href="{{ _036_movimiento_lateral.url }}">movimiento lateral</a>— repetimos una misma idea: **la verdadera OpSec consiste en integrarte en el comportamiento normal del sistema**, no en pelear contra las herramientas defensivas.
+A lo largo de esta serie —desde la <a href="{{ _032_enum_ofensiva.url }}">enumeración de bajo ruido</a>, la <a href="{{ _033_estabilizacion_shell.url }}">estabilización de shells</a> y la <a href="{{ _034_escalada_privilegios.url }}">escalada de privilegios</a> hasta la <a href="{{ _035_persistencia_linux.url }}">persistencia</a> y el <a href="{{ _036_pivoting.url }}">movimiento lateral</a>— repetimos una misma idea: **la verdadera OpSec consiste en integrarte en el comportamiento normal del sistema**, no en pelear contra las herramientas defensivas.
 
 Un error típico es pensar que la evasión en Linux significa detener `auditd`, borrar `/var/log/` o matar agentes EDR. En la práctica, esas acciones generan **las alertas de mayor severidad en un SOC**. Un operador de Red Team maduro primero entiende **qué está observando el defensor** y luego adapta su forma de ejecutar comandos para minimizar anomalías.
 
@@ -36,13 +36,13 @@ Antes de decidir cómo ejecutar una acción, conviene conocer las tres fuentes p
 
 No necesitas modificar nada para saber a qué te enfrentas. Puedes comprobar qué servicios de monitoreo corren o qué reglas están visibles desde el propio espacio de usuario:
 
-~~~bash
+```bash
 # Comando: buscar procesos de auditoría o agentes de seguridad comunes
 $ ps -eo user,pid,cmd | grep -iE 'auditd|falco|osquery|wazuh|crowdstrike|sentinel|edr' | grep -v grep
 
 # Comando: verificar si tienes lectura sobre reglas de auditd (normalmente requiere root)
 $ auditctl -l 2>/dev/null
-~~~
+```
 
 **Análisis:** Si ves `auditd`, `wazuh-agent` o sensores basados en eBPF (`falco`), asume que **cada binario que ejecutas desde disco** (`execve`) y cada conexión saliente inusual está siendo registrada y correlacionada fuera del host en un SIEM.
 
@@ -58,6 +58,8 @@ Los EDRs y `auditd` suelen disparar reglas basadas en **cadenas de procesos** (*
 
 * **Comprobar un puerto sin `nmap` ni `nc`:** usa `/dev/tcp/<IP>/<PUERTO>` con `timeout`.
 
+**Nota sobre archivos sensibles:** incluso usando *builtins* de Bash (sin invocar `cat`), la lectura de archivos monitoreados como `/etc/shadow` o rutas de configuración críticas puede disparar una alerta de `auditd` si existe una regla *watch* (`-w`) sobre esa ruta. Valida siempre el impacto real en un entorno de pruebas antes de dar por buena una técnica.
+
 ## 3. Ejecución en memoria y cuidado con `/tmp`
 
 Muchos controles de integridad y EDRs vigilan especialmente la creación y ejecución de archivos en **`/tmp`**, **`/var/tmp`** y **`/dev/shm`**.
@@ -72,15 +74,15 @@ Muchos controles de integridad y EDRs vigilan especialmente la creación y ejecu
 
 Como ya establecimos en la serie, **nunca borres `~/.bash_history` con `rm` ni truncues logs en caliente**. Si en tu entorno de laboratorio necesitas evitar que una sesión interactiva vuelque comandos al archivo de historial, contrólalo al abrir la sesión:
 
-~~~bash
+```bash
 # Comando: desactivar el archivo de historial solo para la sesión actual
 $ unset HISTFILE
 $ export HISTSIZE=0
 $ export HISTFILESIZE=0
 
-# Comando: en Bash con HISTCONTROL=ignorespace, un espacio inicial omite el comando del historial
+# Comando: en Bash con HISTCONTROL=ignorespace o ignoreboth, un espacio inicial omite la línea del historial
 $  id
-~~~
+```
 
 **Nota crítica:** esto **solo** afecta a `~/.bash_history`. No oculta tus comandos ante `auditd`, `journald`, los logs de la aplicación ni un EDR.
 
@@ -117,16 +119,16 @@ Para un equipo de **Blue Team**, defenderse contra un operador que aplica buena 
 
 Con esta entrada cerramos un bloque completo de especialización en **Linux para Red Team**:
 
-1. **<a href="{{ _032_enum_ofensiva.url }}">Enumeración ofensiva y reconocimiento de bajo ruido.**
+1. **#32 \| <a href="{{ _032_enum_ofensiva.url }}">Enumeración ofensiva y reconocimiento de bajo ruido.</a>**
 
-2. **<a href="{{ _033_estabilizacion_shell.url }}">Estabilización de shells y control de sesión.**
+2. **#33 \| <a href="{{ _033_estabilizacion_shell.url }}">Estabilización de shells y control de sesión.</a>**
 
-3. **<a href="{{ _034_escalada_privilegios.url }}">Escalada de privilegios con enfoque Red Team.**
+3. **#34 \| <a href="{{ _034_escalada_privilegios.url }}">Escalada de privilegios con enfoque Red Team.</a>**
 
-4. **<a href="{{ _035_persistencia_linux.url }}">Persistencia en Linux con enfoque Red Team.**
+4. **#35 \| <a href="{{ _035_persistencia_linux.url }}">Persistencia en Linux con enfoque Red Team.</a>**
 
-5. **<a href="{{ _036_pivoting.url }}">Movimiento lateral y *pivoting* en redes Linux.**
+5. **#36 \| <a href="{{ _036_pivoting.url }}">Movimiento lateral y pivoting en redes Linux.</a>**
 
-6. **Evasión de detección y OpSec (`auditd`, EDR y logs).**
+6. **#37 \| Evasión de detección y OpSec (`auditd`, EDR y logs).**
 
 Cada técnica ofensiva tiene su contraparte defensiva: entender ambas es lo que convierte una práctica de laboratorio en un criterio profesional de ciberseguridad.

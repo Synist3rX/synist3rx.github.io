@@ -3,7 +3,7 @@ title: "Movimiento Lateral y Pivoting en Redes Linux"
 categories: [Ciberseguridad, Red Team]
 tags: [Linux, Pivoting, Movimiento Lateral, OpSec]
 date: 2026-12-20 21:00
-show_words: 66
+show_words: 79
 published: true
 page_id: 36
 ---
@@ -14,6 +14,7 @@ page_id: 36
 {% assign _033_estabilizacion_shell = site.posts | where: "page_id", 33 | first %}
 {% assign _034_escalada_privilegios = site.posts | where: "page_id", 34 | first %}
 {% assign _035_persistencia_linux = site.posts | where: "page_id", 35 | first %}
+{% assign _037_evasion_deteccion_opsec = site.posts | where: "page_id", 37 | first %}
 
 ## Cuando un solo servidor no es el objetivo final
 
@@ -27,7 +28,7 @@ Ahí entran dos conceptos clave:
 
 ## Fase 1: Identificar que estás ante una red segmentada
 
-Antes de montar túneles a ciegas, revisa si el host comprometido tiene **doble interfaz de red** (*dual-homed*) o rutas hacia subredes privadas adicionales.
+Antes de montar túneles a ciegas, revisa si el host comprometido tiene **doble interfaz de red** (*dual-homed*) o rutas hacia subredes privadas adicionales. *(Las direcciones `203.0.113.10` y `10.10.20.x` se usan como ejemplo ilustrativo de laboratorio.)*
 
 ```bash
 # Comando: listar interfaces y direcciones IP asignadas
@@ -107,11 +108,13 @@ $ ./chisel client tu-ip-atacante:8443 R:socks
 
 * **`ligolo-ng`:** a diferencia de `proxychains`, crea una interfaz virtual `tun` en tu máquina atacante para enrutar tráfico de forma nativa (permitiendo usar `curl`, `nmap` o `ssh` directo contra `10.10.20.15` sin prefijos).
 
+**Nota de OpSec:** tanto `chisel` como `ligolo-ng` implican subir binarios externos al host pivote, lo cual genera una huella mayor que un túnel SSH nativo. Evalúa siempre si el entorno cuenta con monitoreo de archivos o EDR antes de desplegarlos.
+
 ## Fase 4: Movimiento lateral en Linux (sin fuerza bruta)
 
 Una vez que tienes visibilidad hacia `10.10.20.0/24`, evita lanzar escaneos ruidosos o ataques de diccionario. Prioriza **reutilizar material legítimo encontrado en el pivote**:
 
-* **Llaves SSH internas y `SSH Agent Forwarding`:** revisa `~/.ssh/id_rsa`, `~/.ssh/id_ed25519` y si existe algún socket `SSH_AUTH_SOCK` activo en `/tmp/ssh-*/agent.*` de sesiones legítimas de administradores.
+* **Llaves SSH internas, `~/.ssh/config` y `SSH Agent Forwarding`:** revisa `~/.ssh/id_rsa`, `~/.ssh/id_ed25519`, el archivo `~/.ssh/config` (donde suelen definirse alias de *hosts* internos, usuarios y rutas de llaves) y si existe algún socket `SSH_AUTH_SOCK` activo en `/tmp/ssh-*/agent.*` de sesiones legítimas de administradores.
 
 * **Reutilización de credenciales:** contraseñas de bases de datos, variables de entorno (`.env`) o archivos de configuración que suelen repetirse en cuentas locales o paneles internos.
 
@@ -146,4 +149,4 @@ Para un equipo de **Blue Team**, detectar *pivoting* y movimiento lateral en Lin
 
 ## Cierre
 
-Dominar el movimiento lateral y el *pivoting* te permite pasar de comprometer un servidor aislado a entender **cómo se conecta realmente toda la infraestructura**.
+Dominar el movimiento lateral y el *pivoting* te permite pasar de comprometer un servidor aislado a entender **cómo se conecta realmente toda la infraestructura**. En la siguiente entrada cerraremos este bloque de Linux profundizando en **<a href="{{ _037_evasion_deteccion_opsec.url }}">evasión de detección y OpSec</a>** (`auditd`, EDR y logs).

@@ -3,7 +3,7 @@ title: "Persistencia en Linux con Enfoque Red Team"
 categories: [Ciberseguridad, Red Team]
 tags: [Linux, Persistencia, Post Explotación, OpSec]
 date: 2026-12-19 21:00
-show_words: 68
+show_words: 85
 published: true
 page_id: 35
 ---
@@ -78,7 +78,7 @@ $ chmod 644 /etc/cron.d/health-sync
 
 ### `systemd` Timers (nivel usuario y sistema)
 
-En distribuciones modernas, **`systemd` timers** suelen pasar más desapercibidos que `cron` para analistas que solo revisan `/etc/crontab`. Además, un usuario estándar puede crear **timers a nivel de usuario** en `~/.config/systemd/user/` sin necesitar permisos de `root`.
+En distribuciones modernas, **`systemd` timers** suelen pasar más desapercibidos que `cron` para analistas que solo revisan `/etc/crontab`. Además, un usuario estándar puede crear **timers a nivel de usuario** en `~/.config/systemd/user/` sin necesitar permisos de `root`, mientras que las unidades de sistema (que requieren `root`) viven en `/etc/systemd/system/`.
 
 ```bash
 # Comando: crear el directorio de unidades de usuario
@@ -117,7 +117,7 @@ $ systemctl --user daemon-reload
 $ systemctl --user enable --now cache-check.timer
 ```
 
-**Nota operativa:** para que un timer de usuario se ejecute incluso cuando el usuario no tiene una sesión activa abierta, el sistema requiere tener habilitado *lingering* (`loginctl enable-linger <usuario>`).
+**Nota operativa y limpieza:** para que un timer de usuario se ejecute incluso cuando el usuario no tiene una sesión activa abierta, el sistema requiere tener habilitado *lingering* (`loginctl enable-linger <usuario>`). Al concluir una prueba de laboratorio, verifica el estado con `systemctl --user list-timers --all`, detén la unidad y deshabilita *lingering* (`loginctl disable-linger <usuario>`) si no estaba activo originalmente.
 
 ## 3. Persistencia por perfiles de entorno (`.bashrc`, `.profile` y `/etc/profile.d/`)
 
