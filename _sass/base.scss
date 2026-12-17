@@ -220,6 +220,7 @@ h4.post-tags {
   color: #51d100;
 }
 
+
 h4 a.tag-element {
   color: #52d300;
   text-shadow: 0 0 5px rgba(82, 255, 169, 0.5);
@@ -255,6 +256,10 @@ article ul.tag-column-list-3 {
 
 article ul.tag-column-list-2 {
   column-count: 2;
+}
+
+.post-meta {
+  opacity: 0.8;
 }
 
 //--------------------------------------------

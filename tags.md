@@ -37,7 +37,7 @@ page_id: 5
                 <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}" class="tags-link-capsule tags-link-capsule-content">
                   {{post.title}}
                 </a><br>
-                <time>{{ post.date | date:"%d %b %Y" }}</time>
+                <small class="post-meta">#{{ post.page_id }} - </small><time>{{ post.date | date:"%d %b %Y" }}</time>
             </h3>
           </li>
         {% endif %}

@@ -55,6 +55,7 @@ page_id: 3
       {% if site_time >= post_date or site.debug == true %}
         <li class="archives-link-mark">
           <time>{{ post.date | date:"%d %b" }} - </time>
+          <small class="post-meta">#{{ post.page_id }}</small>
           <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}" class="archives-link-capsule">
             {{ post.title }}
           </a>

@@ -24,7 +24,8 @@ page_id: 1
             {{ tag }}</a>
           {% endfor %}
           <br>
-          Lectura: {{ post.content | split: " " | size | divided_by: 180.0 | ceil }} minutos
+          Lectura: {{ post.content | split: " " | size | divided_by: 180.0 | ceil }} minutos<br>
+          ID: #{{ post.page_id }}
         </h4>
         {% if post.description %}
           <p>{{ post.description }}</p>

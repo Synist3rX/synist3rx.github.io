@@ -182,7 +182,7 @@ Para un equipo de **Blue Team**, cazar persistencia en Linux (*Threat Hunting*) 
 
 * **Revisión periódica de líneas base:** comparar listas de llaves SSH autorizadas, *timers* de `systemd` activos (`systemctl list-timers --all`) y unidades de usuario para detectar anomalías rápido.
 
-* **Contraste entre entornos:** al igual que en Windows conviene vigilar técnicas de ocultamiento en metadatos como <a href="{{ _032_enum_ofensiva.url }}">Flujos de Datos Alternativos (ADS)</a>, en Linux la clave defensiva es no limitarse a `ps` o `cron`, sino auditar también los subsistemas modernos (`systemd`, `udev`, `PAM` y perfiles de shell).
+* **Contraste entre entornos:** al igual que en Windows conviene vigilar técnicas de ocultamiento en metadatos como <a href="{{ _028_ads.url }}">Flujos de Datos Alternativos (ADS)</a>, en Linux la clave defensiva es no limitarse a `ps` o `cron`, sino auditar también los subsistemas modernos (`systemd`, `udev`, `PAM` y perfiles de shell).
 
 ## Cierre
 
