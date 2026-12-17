@@ -187,4 +187,4 @@ Desde la perspectiva de **Blue Team**, los patrones de estabilización de *shell
 
 ## Cierre
 
-Estabilizar bien una <a href="{{ _007_shell.url }}">Shell</a> es un hábito pequeño que ahorra muchísimos dolores de cabeza en una intrusión real. Una vez que tienes una sesión cómoda, estable y con el entorno claro (`id`, `TERM`, tamaño y `HISTFILE` bajo control), ya puedes pasar con seguridad al siguiente paso lógico: la <a href="{{ _034_escalada_privilegios.url }}">escalada de privilegios</a> metódica en Linux.
+Estabilizar bien una <a href="{{ _007_shell.url }}">Shell</a> es un hábito pequeño que ahorra muchísimos dolores de cabeza en una intrusión real. Una vez que tienes una sesión cómoda, estable y con el entorno claro (`id`, `TERM`, tamaño y `HISTFILE` bajo control), ya puedes pasar con seguridad al siguiente paso lógico: la **<a href="{{ _034_escalada_privilegios.url }}">escalada de privilegios</a>** metódica en Linux.

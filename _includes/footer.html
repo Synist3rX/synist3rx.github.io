@@ -17,7 +17,7 @@
         {% if after_post %}
           {% assign now_timestamp = site.time | date: "%s" | plus: 0 %}
           {% assign after_timestamp = after_post.date | date: "%s" | plus: 0 %}
-          {% if after_timestamp < now_timestamp %}
+          {% if site.debug or after_timestamp < now_timestamp %}
             <a href="{{ after_post.url }}">{{ after_post.title }} <span class="change-page">| Siguiente >>></span></a><br>
           {% endif %}
         {% endif %}

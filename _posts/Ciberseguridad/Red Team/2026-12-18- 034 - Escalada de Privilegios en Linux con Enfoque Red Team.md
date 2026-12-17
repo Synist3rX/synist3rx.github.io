@@ -268,4 +268,4 @@ Desde el lado de **Blue Team**, las escaladas de privilegios suelen dejar señal
 
 ## Cierre
 
-Escalar privilegios con criterio no consiste en memorizar trucos sueltos, sino en **entender qué confianza rompió la configuración** y validarla con la mínima fricción posible. Con la tríada **<a href="{{ _032_enum_ofensiva.url }}">#32 (Enumeración)</a>**, **<a href="{{ _033_estabilizacion_shell.url }}">#33 (Estabilización de Shells)</a>** y esta entrada **#34 (Escalada de Privilegios)** ya tienes una base sólida de post-explotación en Linux para **Synister Blog**.
+Escalar privilegios con criterio no consiste en memorizar trucos sueltos, sino en **entender qué confianza rompió la configuración** y validarla con la mínima fricción posible.
