@@ -2,15 +2,21 @@
   <div>
     {% assign owner_first_name = site.owner | split: " " %}
     {% assign base_url = "" %}
-    {% if page.category != null %}
+    {% assign category_link = "" %}
+    {% if page.categories %}
+      {% assign category_path = page.categories | join: "/" %}
+      {% assign base_url = category_path | prepend: "/" %}
+      {% assign category_link = page.categories | first | slugize %}
+    {% elsif page.category != null %}
       {% assign base_url = page.category | prepend: "/" %}
+      {% assign category_link = page.category | slugize %}
     {% else %}
       {% if page.title != null %}
         {% assign base_url = page.title | prepend: "/" %}
       {% endif %}
     {% endif %}
-    {% if page.title and page.category %}
-      <a class="header-block" href="/categories{{ page.category | prepend: '#' }}">
+    {% if page.title and category_link != "" %}
+      <a class="header-block" href="/categories#{{ category_link }}">
         <dev class="header-subtitle-block">
           root<span class="header-charscolor">@</span>{{ owner_first_name[0] }}<span class="header-charscolor">:~</span>{{base_url}}<span class="header-charscolor">#</span>
           whoami
