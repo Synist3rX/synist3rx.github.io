@@ -2,7 +2,7 @@
 title: "Enumeración Ofensiva y Reconocimiento de Bajo Ruido en Linux"
 categories: [Ciberseguridad, Red Team]
 tags: Linux Enumeración OpSec Reconocimiento
-date: 2026-12-16 21:00
+date: 2026-12-16 00:00
 show_words: 84
 published: true
 page_id: 32
