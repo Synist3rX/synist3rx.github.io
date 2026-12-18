@@ -1,6 +1,6 @@
 ---
 layout: page
-permalink: /tags
+permalink: /Tags
 title: Tags
 description: Lista de Tags.
 page_id: 0

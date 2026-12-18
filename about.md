@@ -1,6 +1,6 @@
 ---
 layout: page
-permalink: /about
+permalink: /About
 title: About
 description: "Autor: Synister (aka. Synist3rX) Github: https://github.com/Synist3rX Hack The Box: https://app.hackthebox.com/public/users/861002"
 page_id: 0

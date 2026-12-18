@@ -1,6 +1,6 @@
 ---
 layout: page
-permalink: /archives
+permalink: /Archives
 title: Archives
 description: Lista de todas las publicaciones del Blog.
 page_id: 0

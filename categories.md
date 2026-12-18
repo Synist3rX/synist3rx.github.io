@@ -1,6 +1,6 @@
 ---
 layout: page
-permalink: /categories
+permalink: /Categories
 title: Categories
 description: Lista de Categorías.
 page_id: 0

@@ -12,12 +12,12 @@ layout: default
   <h4 class="post-tags">
     Categorías:
     {% for category in page.categories %}
-      <a href="/categories#{{ category | slugize }}" class="tag-link-capsule tag-mark tag-element">
+      <a href="/Categories#{{ category | slugize }}" class="tag-link-capsule tag-mark tag-element">
       {{ category }}</a>
     {% endfor %}<br>
     Tags:
     {% for tag in page.tags %}
-      <a href="/tags#{{ tag | slugize }}" class="tag-link-capsule tag-mark tag-element">
+      <a href="/Tags#{{ tag | slugize }}" class="tag-link-capsule tag-mark tag-element">
       {{ tag }}</a>
     {% endfor %}
     <br><span class="post-meta">#{{ page.page_id }}</span> | 
