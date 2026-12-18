@@ -1,6 +1,7 @@
 ---
 title: Principios SOLID
-category: Informática
+category: Programación
+permalink: /informática/023-Principios-SOLID
 tags: [SOLID, Arquitectura, Principios de Diseño, Python]
 date: 2023-05-20 21:00
 show_words: 47

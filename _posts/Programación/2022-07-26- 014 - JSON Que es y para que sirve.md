@@ -1,7 +1,7 @@
 ---
 title: "JSON: ¿Qué es y para qué sirve?"
 category: Programación
-tags: [JSON, Web, APIs, Formatos de Datos]
+tags: [JSON, Web, API, Formatos de Datos]
 date: 2022-07-26 21:00
 published: true
 page_id: 14

@@ -1,7 +1,7 @@
 ---
 title: Métodos de petición HTTP
 category: Web
-tags: [HTTP, Web, Protocolos, APIs]
+tags: HTTP Web Protocolos API
 date: 2022-07-28 21:00
 published: true
 page_id: 16
