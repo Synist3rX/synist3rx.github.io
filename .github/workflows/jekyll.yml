@@ -2,9 +2,12 @@ name: Jekyll site CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
+  schedule:
+    - cron: "1 3 * * *"
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,4 +25,4 @@ jobs:
         jekyll/builder:latest /bin/bash -c \
         "chmod -R 777 /srv/jekyll \
         && bundle install \
-        && bundle exec jekyll build --future"
+        && bundle exec jekyll build"

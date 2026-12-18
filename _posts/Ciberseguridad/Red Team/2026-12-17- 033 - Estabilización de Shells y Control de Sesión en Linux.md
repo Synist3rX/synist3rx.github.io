@@ -2,7 +2,7 @@
 title: "Estabilización de Shells y Control de Sesión en Linux"
 categories: [Ciberseguridad, Red Team]
 tags: [Linux, Shell, Post Explotación, OpSec]
-date: 2026-12-17 00:00
+date: 2026-12-17 21:00
 show_words: 80
 published: true
 page_id: 33

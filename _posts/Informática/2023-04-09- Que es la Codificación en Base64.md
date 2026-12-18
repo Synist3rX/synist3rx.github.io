@@ -2,7 +2,7 @@
 title: ¿Qué es la Codificación en Base64?
 category: Informática
 tags: Informática
-date: 2023-04-09 00:00
+date: 2023-04-09 21:00
 published: true
 page_id: 24
 ---

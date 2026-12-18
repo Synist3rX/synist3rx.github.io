@@ -2,7 +2,7 @@
 title: Cómo crear una API REST con Python y Flask
 category: Programación
 tags: Tutorial Python Flask API Web
-date: 2022-07-29 00:00
+date: 2022-07-29 21:00
 published: true
 page_id: 23
 ---

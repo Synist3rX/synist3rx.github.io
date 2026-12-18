@@ -2,7 +2,7 @@
 title: Métodos de petición HTTP
 category: Web
 tags: Información HTTP Web
-date: 2022-07-28 00:00
+date: 2022-07-28 21:00
 published: true
 page_id: 22
 ---

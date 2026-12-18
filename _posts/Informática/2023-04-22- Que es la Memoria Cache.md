@@ -2,7 +2,7 @@
 title: ¿Qué es la Memoria Caché?
 category: Informática
 tags: Informática
-date: 2023-04-22 00:00
+date: 2023-04-22 21:00
 published: true
 page_id: 26
 ---

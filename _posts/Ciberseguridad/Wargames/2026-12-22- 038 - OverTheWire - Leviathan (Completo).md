@@ -2,7 +2,7 @@
 title: "OverTheWire: Leviathan (Completo)"
 categories: [Ciberseguridad, Wargames]
 tags: [OverTheWire, Leviathan, Linux, Writeup, Ingeniería Inversa, gdb]
-date: 2026-12-22 00:00
+date: 2026-12-22 21:00
 show_words: 63
 published: true
 page_id: 38
