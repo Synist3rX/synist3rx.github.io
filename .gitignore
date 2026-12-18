@@ -8,3 +8,4 @@ _site
 _posts/**/*.txt
 _posts/Xyzzy/
 _drafts/
+*.txt

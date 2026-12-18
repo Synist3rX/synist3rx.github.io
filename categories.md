@@ -3,7 +3,7 @@ layout: page
 permalink: /categories
 title: Categories
 description: Lista de Categorías.
-page_id: 4
+page_id: 0
 ---
 
 {% assign site_categories_sort = site.categories | sort %}

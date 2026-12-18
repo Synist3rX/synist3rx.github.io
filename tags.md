@@ -3,7 +3,7 @@ layout: page
 permalink: /tags
 title: Tags
 description: Lista de Tags.
-page_id: 5
+page_id: 0
 ---
 
 {% assign site_tags_sort = site.tags | sort %}

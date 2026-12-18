@@ -1,16 +1,18 @@
 <footer>
-  {% if page.page_id != 2 %}
+  {% if page.page_id != -1 %}
   <div>
-    {% if page.page_id >= 7 %}
-      {% assign diff = site.posts.first.page_id | minus: 7 %}
-      {% assign random_page_id = "now" | date: "%N" | modulo: diff | plus: 7 %}
+    {% if page.page_id >= 1 %}
       {% assign before_page_id = page.page_id | minus: 1 %}
       {% assign after_page_id = page.page_id | plus: 1 %}
-      {% assign random_post = site.posts | where:"page_id", random_page_id | first %}
       {% assign before_post = site.posts | where:"page_id", before_page_id | first %}
       {% assign after_post = site.posts | where:"page_id", after_page_id | first %}
+      {% assign random_candidates = site.posts
+        | where_exp: "post", "post.page_id != page.page_id"
+        | where_exp: "post", "post.page_id != before_page_id"
+        | where_exp: "post", "post.page_id != after_page_id" %}
+      {% assign random_post = random_candidates | sample: 1 %}
       <div>
-        <br>
+        <br><br>
         {% if before_post %}
           <a href="{{ before_post.url }}"><span class="change-page"><<< Anterior |</span> {{ before_post.title }}</a><br>
         {% endif %}
@@ -18,10 +20,10 @@
           {% assign now_timestamp = site.time | date: "%s" | plus: 0 %}
           {% assign after_timestamp = after_post.date | date: "%s" | plus: 0 %}
           {% if site.debug or after_timestamp < now_timestamp %}
-            <a href="{{ after_post.url }}">{{ after_post.title }} <span class="change-page">| Siguiente >>></span></a><br>
+            <a href="{{ after_post.url }}">{{ after_post.title }} <span class="change-page">| Siguiente >>></span></a><br><br>
           {% endif %}
         {% endif %}
-        {% if random_post and (random_post.page_id < before_post.page_id or random_post.page_id > after_post.page_id) %}
+        {% if random_post %}
           <a href="{{ random_post.url }}"><span class="change-page">Recomendado: </span> {{ random_post.title }}</a><br>
         {% endif %}
         <br>
