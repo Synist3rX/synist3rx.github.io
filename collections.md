@@ -36,12 +36,21 @@ vault_groups:
 ---
 
 <p class="tabs-textcolor">Colecciones:</p>
-<ul class="tag-column-list-2">
+<ul class="collection-index">
   {% for group in page.vault_groups %}
     <li class="categories-link-mark">
-      <a href="#{{ group.title | slugify }}" class="categories-link-capsule">
+      <a href="#{{ group.title }}" class="categories-link-capsule">
         {{ group.title }}
       </a>
+      <ul>
+        {% for collection in group.collections %}
+          <li class="categories-link-mark">
+            <a href="#{{ collection.title }}" class="categories-link-capsule">
+              {{ collection.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
     </li>
   {% endfor %}
 </ul>
@@ -51,16 +60,16 @@ vault_groups:
 {% assign site_time = site.time | date: '%s' | plus: 0 %}
 {% for group in page.vault_groups %}
   <div class="category-group">
-    <div id="{{ group.title | slugify }}"><br></div>
+    <div id="{{ group.title }}"><br></div>
     <h2 class="category-head">
-      <a href="#{{ group.title | slugify }}" class="categories-link-capsule categories-link-capsule-title">
+      <a href="#{{ group.title }}" class="categories-link-capsule categories-link-capsule-title">
         {{ group.title }}
       </a>
     </h2>
     {% for collection in group.collections %}
-      <div id="{{ collection.title | slugify }}"><br></div>
+      <div id="{{ collection.title }}"><br></div>
       <h3 class="category-head">
-        <a href="#{{ collection.title | slugify }}" class="categories-link-capsule categories-link-capsule-title">
+        <a href="#{{ collection.title }}" class="categories-link-capsule categories-link-capsule-title">
           {{ collection.title }}
         </a>
       </h3>
