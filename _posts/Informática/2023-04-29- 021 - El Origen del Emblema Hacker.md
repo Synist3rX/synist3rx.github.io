@@ -1,7 +1,7 @@
 ---
 title: El Origen del Emblema Hacker
 category: Informática
-tags: Informática Información Hacking
+tags: [Hacking, Historia, Cultura Hacker, Informática]
 date: 2023-04-29 21:00
 published: true
 page_id: 21

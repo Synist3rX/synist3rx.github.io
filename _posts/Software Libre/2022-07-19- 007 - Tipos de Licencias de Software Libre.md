@@ -1,7 +1,7 @@
 ---
 title: Tipos de Licencias de Software Libre
 category: Software Libre
-tags: ["Software Libre", Información]
+tags: [Software Libre, Licencias, Open Source]
 date: 2022-07-19 21:00
 published: true
 page_id: 7

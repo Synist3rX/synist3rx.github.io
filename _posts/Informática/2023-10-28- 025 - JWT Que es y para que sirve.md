@@ -1,7 +1,7 @@
 ---
 title: "JWT: ¿Qué es y para qué sirve?"
 category: Informática
-tags: Informática Información JSON Tokens
+tags: [JWT, Tokens, Autenticación, Seguridad, APIs]
 date: 2023-10-28 21:00
 show_words: 66
 published: true

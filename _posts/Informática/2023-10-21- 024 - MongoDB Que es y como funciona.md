@@ -1,7 +1,7 @@
 ---
 title: "MongoDB: ¿Qué es y cómo funciona?"
 category: Informática
-tags: ["Informática", "Bases de Datos", "Información", "Tutorial"]
+tags: [MongoDB, Bases de Datos, NoSQL, Tutorial]
 date: 2023-10-21 21:00
 show_words: 85
 published: true

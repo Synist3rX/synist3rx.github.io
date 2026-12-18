@@ -1,7 +1,7 @@
 ---
 title: Orígenes de las Shell que conocemos
 category: Shell
-tags: Información Shell
+tags: [Shell, Linux, Historia, Sistemas Operativos]
 date: 2022-07-14 21:00
 published: true
 page_id: 2

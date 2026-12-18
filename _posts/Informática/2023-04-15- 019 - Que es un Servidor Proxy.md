@@ -1,7 +1,7 @@
 ---
 title: ¿Qué es un Servidor Proxy?
 category: Informática
-tags: Informática
+tags: [Proxy, Redes, Web, Seguridad]
 date: 2023-04-15 21:00
 published: true
 page_id: 19

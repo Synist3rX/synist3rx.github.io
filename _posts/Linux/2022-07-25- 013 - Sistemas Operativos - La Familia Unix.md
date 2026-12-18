@@ -1,7 +1,7 @@
 ---
 title: "Sistemas Operativos: La Familia Unix"
 category: Linux
-tags: Linux Información
+tags: [Unix, Linux, Sistemas Operativos, Historia]
 date: 2022-07-25 21:00
 published: true
 page_id: 13

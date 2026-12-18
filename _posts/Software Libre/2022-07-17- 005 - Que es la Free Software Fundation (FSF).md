@@ -1,7 +1,7 @@
 ---
 title: ¿Qué es la Free Software Fundation (FSF)?
 category: Software Libre
-tags: ["Software Libre", Información]
+tags: [Software Libre, FSF, Fundación, Open Source]
 date: 2022-07-17 21:00
 published: true
 page_id: 5

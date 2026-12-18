@@ -1,7 +1,7 @@
 ---
 title: Definición de Software Libre
 category: Software Libre
-tags: ["Software Libre", Información]
+tags: [Software Libre, Open Source, Filosofía]
 date: 2022-07-15 21:00
 published: true
 page_id: 3

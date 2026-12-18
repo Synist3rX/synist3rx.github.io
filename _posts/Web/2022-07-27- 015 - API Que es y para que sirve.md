@@ -1,7 +1,7 @@
 ---
 title: "API: ¿Qué es y para qué sirve?"
 category: Web
-tags: Información API Web
+tags: [API, Web, Desarrollo, Arquitectura]
 date: 2022-07-27 21:00
 published: true
 page_id: 15

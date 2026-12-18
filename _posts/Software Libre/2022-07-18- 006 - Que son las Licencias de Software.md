@@ -1,7 +1,7 @@
 ---
 title: ¿Qué son las Licencias de Software?
 category: Software Libre
-tags: ["Software Libre", Información]
+tags: [Software Libre, Licencias, Open Source]
 date: 2022-07-18 21:00
 published: true
 page_id: 6

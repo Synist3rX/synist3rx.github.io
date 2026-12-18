@@ -1,7 +1,7 @@
 ---
 title: ¿Qué es una Shell?
 category: Shell
-tags: Información Shell
+tags: [Shell, Linux, Sistemas Operativos]
 date: 2022-07-13 21:00
 published: true
 page_id: 1

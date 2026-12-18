@@ -1,7 +1,7 @@
 ---
 title: ¿Quién es Linus Torvalds?
 category: Linux
-tags: Linux Información
+tags: [Linus Torvalds, Linux, Historia, Sistemas Operativos]
 date: 2022-07-24 21:00
 published: true
 page_id: 12

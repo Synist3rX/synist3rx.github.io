@@ -1,7 +1,7 @@
 ---
 title: ¿Qué es GNU/Linux?
 category: Linux
-tags: Linux Información
+tags: [GNU, Linux, Sistemas Operativos, Software Libre]
 date: 2022-07-22 21:00
 published: true
 page_id: 10
