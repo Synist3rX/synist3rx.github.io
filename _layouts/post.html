@@ -10,13 +10,18 @@ layout: default
   <h2 class="post-title">{{ page.title }}</h2>
   <time datetime="{{ page.date | date_to_xmlschema }}" class="by-line">{{ page.date | date_to_string }}</time>
   <h4 class="post-tags">
-    Lectura: {{ page.content | split: " " | size | divided_by: 180.0 | ceil }} minutos<br>
+    Categorías:
+    {% for category in page.categories %}
+      <a href="/categories#{{ category | slugize }}" class="tag-link-capsule tag-mark tag-element">
+      {{ category }}</a>
+    {% endfor %}<br>
     Tags:
     {% for tag in page.tags %}
       <a href="/tags#{{ tag | slugize }}" class="tag-link-capsule tag-mark tag-element">
       {{ tag }}</a>
     {% endfor %}
-    <br>ID: <span class="post-meta">#{{ page.page_id }}</span>
+    <br><span class="post-meta">#{{ page.page_id }}</span> | 
+    Lectura: {{ page.content | split: " " | size | divided_by: 180.0 | ceil }} minutos<br>
   </h4>
   <br>
   {{ content }}
