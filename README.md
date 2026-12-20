@@ -2,39 +2,48 @@
 
 ## Archivo
 
-Publicaciones: 25
-* 2023: 8
-* 2022: 17
+**Publicaciones: *32***
+* **2026: *7***
+* **2023: *8***
+* **2022: *17***
 
-### [Recientes](https://synist3rx.github.io/archives#Recientes)
-* [28 Oct - JWT: ¿Qué es y para qué sirve?](https://synist3rx.github.io/inform%C3%A1tica/JWT-Que-es-y-para-que-sirve)
-* [21 Oct - MongoDB: ¿Qué es y cómo funciona?](https://synist3rx.github.io/inform%C3%A1tica/MongoDB-Que-es-y-como-funciona)
+### 2026
 
-### [2023 May](https://synist3rx.github.io/archives#2023-May)
-* [20 May - Principios SOLID](https://synist3rx.github.io/inform%C3%A1tica/Principios-SOLID)
-* [06 May - ¿Qué es el Flujo de Datos Alternativo (ADS)?](https://synist3rx.github.io/inform%C3%A1tica/Que-es-el-Flujo-de-Datos-Alternativo)
+* **#032 - *22 Dec 2026* - [OverTheWire: Leviathan (Completo)](https://synist3rx.github.io/ciberseguridad/wargames/032-OverTheWire-Leviathan-(Completo))**
+* **#031 - *21 Dec 2026* - [Evasión de Detección y OpSec en Linux (auditd, EDR y Logs)](https://synist3rx.github.io/ciberseguridad/red%20team/031-Evasi%C3%B3n-de-Detecci%C3%B3n-y-OpSec-en-Linux-(auditd,-EDR-y-Logs))**
+* **#030 - *20 Dec 2026* - [Movimiento Lateral y Pivoting en Redes Linux](https://synist3rx.github.io/ciberseguridad/red%20team/030-Movimiento-Lateral-y-Pivoting-en-Redes-Linux)**
+* **#029 - *19 Dec 2026* - [Persistencia en Linux con Enfoque Red Team](https://synist3rx.github.io/ciberseguridad/red%20team/029-Persistencia-en-Linux-con-Enfoque-Red-Team)**
+* **#028 - *18 Dec 2026* - [Escalada de Privilegios en Linux con Enfoque Red Team](https://synist3rx.github.io/ciberseguridad/red%20team/028-Escalada-de-Privilegios-en-Linux-con-Enfoque-Red-Team)**
+* **#027 - *17 Dec 2026* - [Estabilización de Shells y Control de Sesión en Linux](https://synist3rx.github.io/ciberseguridad/red%20team/027-Estabilizaci%C3%B3n-de-Shells-y-Control-de-Sesi%C3%B3n-en-Linux)**
+* **#026 - *16 Dec 2026* - [Enumeración Ofensiva y Reconocimiento de Bajo Ruido en Linux](https://synist3rx.github.io/ciberseguridad/red%20team/026-Enumeraci%C3%B3n-Ofensiva-y-Reconocimiento-de-Bajo-Ruido-en-Linux)**
 
-### [2023 April](https://synist3rx.github.io/archives#2023-April)
-* [29 Apr - El Origen del Emblema Hacker](https://synist3rx.github.io/inform%C3%A1tica/El-Origen-del-Emblema-Hacker)
-* [22 Apr - ¿Qué es la Memoria Caché?](https://synist3rx.github.io/inform%C3%A1tica/Que-es-la-Memoria-Cache)
-* [15 Apr - ¿Qué es un Servidor Proxy?](https://synist3rx.github.io/inform%C3%A1tica/Que-es-un-Servidor-Proxy)
-* [09 Apr - ¿Qué es la Codificación en Base64?](https://synist3rx.github.io/inform%C3%A1tica/Que-es-la-Codificaci%C3%B3n-en-Base64)
+### 2023
 
-### [2022 July](https://synist3rx.github.io/archives#2022-July)
-* [28 Jul - Cómo crear una API REST con Python y Flask](https://synist3rx.github.io/programaci%C3%B3n/Como-crear-una-API-REST-con-Python-y-Flask)
-* [28 Jul - Métodos de petición HTTP](https://synist3rx.github.io/web/Metodos-de-peticion-HTTP)
-* [28 Jul - API: ¿Qué es y para qué sirve?](https://synist3rx.github.io/web/API-Que-es-y-para-que-sirve)
-* [28 Jul - JSON: ¿Qué es y para qué sirve?](https://synist3rx.github.io/programaci%C3%B3n/JSON-Que-es-y-para-que-sirve)
-* [20 Jul - Sistemas Operativos: La Familia Unix](https://synist3rx.github.io/linux/Sistemas-Operativos-La-Familia-Unix)
-* [20 Jul - ¿Quién es Linus Torvalds?](https://synist3rx.github.io/linux/Quien-es-Linus-Torvalds)
-* [20 Jul - ¿Qué es Minix?](https://synist3rx.github.io/linux/Que-es-Minix)
-* [20 Jul - ¿Qué es GNU/Linux?](https://synist3rx.github.io/linux/Que-es-GNU-Linux)
-* [20 Jul - ¿Qué es GNU?](https://synist3rx.github.io/linux/Que-es-GNU)
-* [20 Jul - ¿Qué es Unix?](https://synist3rx.github.io/linux/Que-es-Unix)
-* [19 Jul - Tipos de Licencias de Software Libre](https://synist3rx.github.io/software%20libre/Tipos-de-Licencias-de-Software-Libre)
-* [19 Jul - ¿Qué son las Licencias de Software?](https://synist3rx.github.io/software%20libre/Que-son-las-Licencias-de-Software)
-* [19 Jul - ¿Qué es la Free Software Fundation (FSF)?](https://synist3rx.github.io/software%20libre/Que-es-la-Free-Software-Fundation-(FSF))
-* [19 Jul - ¿Quién es Richard Stallman?](https://synist3rx.github.io/software%20libre/Quien-es-Richard-Stallman)
-* [18 Jul - Definición de Software Libre](https://synist3rx.github.io/software%20libre/Definicion-de-Software-Libre)
-* [17 Jul - Orígenes de las Shell que conocemos](https://synist3rx.github.io/shell/Origenes-de-las-Shell-que-conocemos)
-* [16 Jul - ¿Qué es una Shell?](https://synist3rx.github.io/shell/Que-es-una-Shell)
+* **#025 - *28 Oct 2023* - [JWT: ¿Qué es y para qué sirve?](https://synist3rx.github.io/ciberseguridad/web/025-JWT-Que-es-y-para-que-sirve)**
+* **#024 - *21 Oct 2023* - [MongoDB: ¿Qué es y cómo funciona?](https://synist3rx.github.io/inform%C3%A1tica/024-MongoDB-Que-es-y-como-funciona)**
+* **#023 - *20 May 2023* - [Principios SOLID](https://synist3rx.github.io/inform%C3%A1tica/023-Principios-SOLID)**
+* **#022 - *06 May 2023* - [¿Qué es el Flujo de Datos Alternativo (ADS)?](https://synist3rx.github.io/inform%C3%A1tica/022-Que-es-el-Flujo-de-Datos-Alternativo)**
+* **#021 - *29 Apr 2023* - [El Origen del Emblema Hacker](https://synist3rx.github.io/inform%C3%A1tica/021-El-Origen-del-Emblema-Hacker)**
+* **#020 - *22 Apr 2023* - [¿Qué es la Memoria Caché?](https://synist3rx.github.io/inform%C3%A1tica/020-Que-es-la-Memoria-Cache)**
+* **#019 - *15 Apr 2023* - [¿Qué es un Servidor Proxy?](https://synist3rx.github.io/inform%C3%A1tica/019-Que-es-un-Servidor-Proxy)**
+* **#018 - *09 Apr 2023* - [¿Qué es la Codificación en Base64?](https://synist3rx.github.io/inform%C3%A1tica/018-Que-es-la-Codificaci%C3%B3n-en-Base64)**
+
+### 2022
+
+* **#017 - *29 Jul 2022* - [Cómo crear una API REST con Python y Flask](https://synist3rx.github.io/programaci%C3%B3n/017-Como-crear-una-API-REST-con-Python-y-Flask)**
+* **#016 - *28 Jul 2022* - [Métodos de petición HTTP](https://synist3rx.github.io/web/016-Metodos-de-peticion-HTTP)**
+* **#015 - *27 Jul 2022* - [API: ¿Qué es y para qué sirve?](https://synist3rx.github.io/web/015-API-Que-es-y-para-que-sirve)**
+* **#014 - *26 Jul 2022* - [JSON: ¿Qué es y para qué sirve?](https://synist3rx.github.io/programaci%C3%B3n/014-JSON-Que-es-y-para-que-sirve)**
+* **#013 - *25 Jul 2022* - [Sistemas Operativos: La Familia Unix](https://synist3rx.github.io/linux/013-Sistemas-Operativos-La-Familia-Unix)**
+* **#012 - *24 Jul 2022* - [¿Quién es Linus Torvalds?](https://synist3rx.github.io/linux/012-Quien-es-Linus-Torvalds)**
+* **#011 - *23 Jul 2022* - [¿Qué es Minix?](https://synist3rx.github.io/linux/011-Que-es-Minix)**
+* **#010 - *22 Jul 2022* - [¿Qué es GNU/Linux?](https://synist3rx.github.io/linux/010-Que-es-GNU-Linux)**
+* **#009 - *21 Jul 2022* - [¿Qué es GNU?](https://synist3rx.github.io/linux/009-Que-es-GNU)**
+* **#008 - *20 Jul 2022* - [¿Qué es Unix?](https://synist3rx.github.io/linux/008-Que-es-Unix)**
+* **#007 - *19 Jul 2022* - [Tipos de Licencias de Software Libre](https://synist3rx.github.io/software%20libre/007-Tipos-de-Licencias-de-Software-Libre)**
+* **#006 - *18 Jul 2022* - [¿Qué son las Licencias de Software?](https://synist3rx.github.io/software%20libre/006-Que-son-las-Licencias-de-Software)**
+* **#005 - *17 Jul 2022* - [¿Qué es la Free Software Foundation (FSF)?](https://synist3rx.github.io/software%20libre/005-Que-es-la-Free-Software-Fundation-(FSF))**
+* **#004 - *16 Jul 2022* - [¿Quién es Richard Stallman?](https://synist3rx.github.io/software%20libre/004-Quien-es-Richard-Stallman)**
+* **#003 - *15 Jul 2022* - [Definición de Software Libre](https://synist3rx.github.io/software%20libre/003-Definicion-de-Software-Libre)**
+* **#002 - *14 Jul 2022* - [Orígenes de las Shell que conocemos](https://synist3rx.github.io/shell/002-Origenes-de-las-Shell-que-conocemos)**
+* **#001 - *13 Jul 2022* - [¿Qué es una Shell?](https://synist3rx.github.io/shell/001-Que-es-una-Shell)**
