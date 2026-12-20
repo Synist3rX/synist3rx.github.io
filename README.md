@@ -7,6 +7,8 @@
 * **2023: *8***
 * **2022: *17***
 
+*Nota: las publicaciones futuras aparecerán por las noches.*
+
 ### 2026
 
 * **#032 - *22 Dec 2026* - [OverTheWire: Leviathan (Completo)](https://synist3rx.github.io/ciberseguridad/wargames/032-OverTheWire-Leviathan-(Completo))**
