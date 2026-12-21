@@ -10,9 +10,9 @@ page_id: 18
 {% assign _004_richard_stallman = site.posts | where: "page_id", 4 | first %}
 {% assign _005_software_fundation = site.posts | where: "page_id", 5 | first %}
 
-La codificación en **Base64** es un sistema de numeración posicional que usa 64 como base. Es la mayor potencia que puede ser representada usando únicamente los caracteres imprimibles de **ASCII**. Podemos ver a *Base64* como un grupo de esquemas de codificación de binario a texto que representa los datos binarios mediante una cadena *ASCII*.
+La codificación **Base64** convierte datos binarios en una cadena de texto usando un alfabeto de 64 caracteres. No es un sistema de cifrado ni un método de compresión: permite transportar datos binarios mediante sistemas que fueron diseñados para texto.
 
-Todas las variantes famosas que se conocen con el nombre de *Base64* usan el rango de caracteres **A-Z**, **a-z** y **0-9** en este orden para los primeros 62 dígitos, pero los símbolos escogidos para los últimos dos dígitos varían considerablemente de unas a otras, normalmente, siendo los símbolos *'='* y *'+'* como símbolos extras.
+El estándar Base64 usa **A-Z**, **a-z**, **0-9**, `+` y `/` para representar 64 valores. El carácter `=` se utiliza como relleno al final, pero no forma parte del alfabeto Base64.
 
 Para fines prácticos veremos un ejemplo con el título del libro de <a href="{{ _004_richard_stallman.url }}">Richard Matthew Stallman</a> Fundador del <a href="{{ _005_software_fundation.url }}">Movimiento del Software Libre</a>: *'Free as in Freedom: Richard Stallman's Crusade for Free Software'*
 
@@ -20,7 +20,7 @@ Tomando las palabras **“Free as in Freedom”** quedaría codificado en Base64
 
     RnJlZSBhcyBpbiBGcmVlZG9t
 
-En las palabras anteriores los 3 primeros caracteres, **'Fre'**, codificado es **'RnJl'**. Codificado en **ASCII** *F*, *r* y *e* son almacenadas como los bytes *70*, *114* y *101*, es decir, *01000110*, *01110010* y *01100101* en **base 2**.
+En las palabras anteriores, los tres primeros caracteres, **`Fre`**, se codifican como **`RnJl`**. En **ASCII**, `F`, `r` y `e` corresponden a los bytes 70, 114 y 101, es decir, `01000110`, `01110010` y `01100101` en binario.
 
 Ahora esos tres *bytes* se unen y tenemos el búfer de *24 bits*, que será *010001100111001001100101*. Este número se convertirá a su valor *Base64*, que puede hacerse tomando bloques de *6 bits* a la vez (*6 bits* forman como máximo *64* valores diferentes en binario: **2**<sup>**6**</sup>). A continuación, tomando cada vez *6 bits del búfer*, tenemos 4 números *(24 = 6 x 4)*, que entonces son convertidos a su correspondiente valor en *Base64*.
 
@@ -30,7 +30,7 @@ Ahora esos tres *bytes* se unen y tenemos el búfer de *24 bits*, que será *010
             <th class="dark-title">Texto de entrada</th>
             <th colspan=8>F</th>
             <th colspan=8>r</th>
-            <th colspan=8>E</th>
+            <th colspan=8>e</th>
         </tr>
     </thead>
     <tbody>
@@ -66,7 +66,7 @@ Ahora esos tres *bytes* se unen y tenemos el búfer de *24 bits*, que será *010
     </tbody>
 </table>
 
-Por tanto, 3 bytes sin codificar (en este caso, caracteres ASCII) entran y 4 caracteres ASCII codificados surgen como resultado.
+Por tanto, tres bytes sin codificar producen cuatro caracteres Base64. Cuando el dato no contiene un múltiplo de tres bytes, se añade relleno con `=`.
 
 <div id="Tabla"></div>
 ## Tabla de índice Base64
@@ -175,7 +175,18 @@ Por tanto, 3 bytes sin codificar (en este caso, caracteres ASCII) entran y 4 car
             <td>15</td><td>P</td>
             <td>31</td><td>f</td>
             <td>47</td><td>v</td>
-            <td>63</td><td>=</td>
+            <td>63</td><td>/</td>
         </tr>
     </tbody>
 </table>
+
+## Usos habituales
+
+Base64 suele utilizarse para transportar datos binarios en formatos basados en texto, por ejemplo:
+
+- Imágenes incrustadas en documentos HTML o CSS.
+- Adjuntos de correo electrónico.
+- Datos enviados en JSON.
+- Credenciales básicas de autenticación HTTP.
+
+Base64 no protege la información. Cualquier persona puede decodificar su contenido, por lo que debe combinarse con cifrado cuando se necesita confidencialidad.

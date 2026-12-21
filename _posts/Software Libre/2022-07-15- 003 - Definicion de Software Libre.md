@@ -7,30 +7,30 @@ published: true
 page_id: 3
 ---
 
-La definición de **Software Libre** estipula los criterios que se tienen que cumplir para que un programa sea considerado libre.
+La definición de **software libre** establece las condiciones que debe cumplir un programa para ser considerado libre.
 
-**Software libre** significa que el software respeta la libertad de los usuarios y la comunidad. En términos generales, los usuarios tienen la libertad de copiar, distribuir, estudiar, modificar y mejorar el software. Con estas libertades, los usuarios (tanto individualmente como en forma colectiva) controlan el programa y lo que hace.
+**Software libre** significa que el software respeta la libertad de sus usuarios. Estos pueden ejecutar, estudiar, modificar y redistribuir el programa, incluso con cambios. Con estas libertades, los usuarios controlan el software y la forma en que lo utilizan.
 
-### Las Cuatro Libertades Esenciales
+### Las cuatro libertades esenciales
 
 * **Libertad 0**: Ejecutar el programa como se desee, con cualquier propósito.
-* **Libertad 1**: Estudiar cómo funciona el programa, y cambiarlo para que haga lo que se desee.
+* **Libertad 1**: Estudiar cómo funciona el programa y modificarlo.
 * **Libertad 2**: Redistribuir copias para ayudar a otros.
-* **Libertad 3**: Distribuir copias de sus versiones modificadas a terceros.
+* **Libertad 3**: Distribuir copias de las versiones modificadas.
 
 Esto le permite ofrecer a toda la comunidad la oportunidad de beneficiarse de las modificaciones. El acceso al *código fuente* es una condición necesaria.
 
-Un programa es *software libre* si otorga a los usuarios todos estos puntos de manera adecuada. De lo contrario, no lo es. Existen diversos esquemas de distribución que no son libres, y si bien podemos distinguirlos con base en cuánto les falta para llegar a serlo, nosotros los consideramos contrarios a la ética, a todos por igual.
+Un programa es software libre si concede las cuatro libertades de forma adecuada. El acceso al código fuente es necesario para estudiar y modificar el programa.
 
 ### Ventajas del software libre
-Que el software que se utilice sea libre, tiene consecuencias de gran importancia para las instituciones educativas.
+El uso de software libre puede aportar importantes ventajas a instituciones educativas y organizaciones.
 
-* **Independencia Tecnológica**: Mediante el uso de Software Libre, las instituciones dejan de tener sus sistemas controlados por una entidad externa específica,reduciendo así la posibilidad de quedar sujetas a proveedores únicos y pudiendo elegir entre múltiples posibilidades de desarrollo y adaptación.
+* **Independencia tecnológica**: permite elegir entre diferentes proveedores y adaptar los sistemas a necesidades propias.
 
-* **Control de la Información**: Esto es una consecuencia directa de las libertades del software libre. Al tener la libertad de inspeccionar su mecanismo de funcionamiento, la manera en que almacena los datos y finalmente la posibilidad de modificar estos aspectos, queda en manos de la institución la llave de acceso a la información. Es decir, cómo ésta fue codificada y cómo decodificarla en el futuro.
+* **Control de la información**: el acceso al código permite comprender cómo se procesan y almacenan los datos, así como adaptar esos procesos.
 
-* **Confiabilidad y Estabilidad**: El software libre, al ser accesible su código fuente, está sometido a la inspección de una multitud de personas, que pueden obtener solución a los problemas y compartir dicha solución con los demás usuarios. Esto le hace potencialmente más confiable y estable, para cualquier usuario final.
+* **Confiabilidad y estabilidad**: el código puede ser revisado por muchas personas, pero la calidad depende también del mantenimiento, las pruebas y la comunidad responsable.
 
-* **Seguridad**: Este es uno de los puntos clave para un organismo público. Es crítico poder fiscalizar que el software no tenga “puertas traseras", voluntarias o accidentales, y que puedan corregirse en caso de encontrarlas. Tal proceso de corrección sólo es posible por parte del usuario con el software libre. El software libre facilita: las auditorías informáticas, controles y medidas que corroboran que el programa realice sus funciones, cumpliendo con los requisitos de seguridad.
+* **Seguridad**: el acceso al código facilita auditorías y revisiones. Esto no garantiza seguridad por sí mismo; también se necesitan pruebas, actualizaciones y una gestión adecuada.
 
-* **Economía**: Se obtiene entre otros, un ahorro directo en licencias posibilitando la inversión del dinero en otros rubros.
+* **Economía**: puede reducir costos de licencias, aunque también existen gastos de implementación, soporte, formación y mantenimiento.

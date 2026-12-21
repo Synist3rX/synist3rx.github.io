@@ -13,19 +13,21 @@ page_id: 25
 
 ## ¿Qué es JWT?
 
-*JWT* o *JSON Web Token*, es un estándar abierto (***<a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank">RFC 7519</a>***) que define una forma compacta y segura de transmitir información entre dos partes como un objeto **<a href="{{ _014_json.url }}">JSON</a>**. Los *JWT* son comúnmente utilizados para la autenticación y la transmisión segura de información entre un cliente y un servidor. Consiste en tres partes: el encabezado, la carga útil y la firma, codificados en base64.
+Un **JWT** (*JSON Web Token*) es un estándar abierto definido por el <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank">RFC 7519</a>. Representa información como un objeto <a href="{{ _014_json.url }}">JSON</a> firmado y compacta.
+
+Un JWT no cifra su contenido: la firma garantiza integridad y autenticidad, pero el encabezado y la carga útil pueden ser decodificados por cualquiera.
 
 ### Estructura de un JWT
 
 Un *JWT* tiene la siguiente estructura: **header.payload.signature**
 
-* **Header** (***Encabezado***): especifica el tipo del token (que es ***JWT***) y el algoritmo de firma utilizado, por ejemplo, ***HMAC SHA256*** o ***RSA***.
+* **Header** (***Encabezado***): identifica el tipo de token y el algoritmo de firma, por ejemplo `HS256` o `RS256`.
 
-* **Payload** (***Carga útil***): contiene la información que deseas transmitir. Puede ser cualquier información en formato ***JSON***, como identificadores de usuario, roles, o cualquier otro dato relevante.
+* **Payload** (***Carga útil***): contiene claims en formato JSON, como identificadores de usuario, roles o permisos.
 
-* **Signature** (***firma***): se crea a partir del encabezado, la carga útil y una clave secreta. La firma se utiliza para verificar la integridad del token y asegurarse de que no ha sido manipulado.
+* **Signature** (***firma***): se calcula sobre el encabezado y la carga útil. Permite verificar que el token no fue modificado.
 
-Una vez teniendo las 3 partes, cada una se codifica en **<a href="{{ _018_codificacion_b64.url }}">base64</a>** y se concatenan con un *punto*.
+Cada parte se codifica con <a href="{{ _018_codificacion_b64.url }}">Base64URL</a>, una variante segura para URLs, y se concatena con puntos.
 
 
 ### Creación de un JWT
@@ -89,18 +91,18 @@ El JWT puede utilizar varios algoritmos de firma para garantizar la integridad y
     * **ES384**: Utiliza ECDSA con SHA-384 como función hash.
     * **ES512**: Utiliza ECDSA con SHA-512 como función hash.
 
-4. **Ninguno** (None): Este algoritmo permite que el token no esté firmado. No se recomienda a menos que tengas razones específicas para no firmar el token, ya que el token podría ser modificado por cualquiera en tránsito.
+4. **Ninguno** (`none`): permite crear un token sin firma. Solo debe aceptarse en entornos controlados y nunca como mecanismo de autenticación.
 
-La elección del algoritmo depende de las necesidades de seguridad y de la infraestructura de la aplicación. En general, se recomienda utilizar algoritmos seguros como **RS256** o **ES256** en lugar de **HMAC** si la seguridad es una preocupación importante. Además, es importante proteger adecuadamente la clave secreta (en el caso de *HMAC*) o las claves privadas (en el caso de *RSA* o *ECDSA*) para evitar posibles vulnerabilidades.
+La elección depende de la infraestructura. HS256 usa una clave compartida; RS256 y ES256 utilizan pares de claves pública y privada. En ambos casos, la clave correspondiente debe protegerse y el algoritmo debe validarse explícitamente.
 
-La seguridad de **JWT** también depende de cómo se implementa y se almacenan las claves, y de cómo se manejan las fechas de vencimiento y revocación de los tokens. Por lo tanto, es importante seguir buenas prácticas de seguridad al trabajar con JWT.
+La seguridad de JWT depende de la implementación, la protección de claves y el manejo de fechas de vencimiento y revocación.
 
 En el **RFC 7518** que habla sobre **JSON Web Algorithms (JWA)**, podremos encontrar una lista completa de los tipos de algoritmos que podemos utilizar: <a href="https://datatracker.ietf.org/doc/html/rfc7518#section-3" target="_blank">3. Cryptographic Algorithms for Digital Signatures and MACs</a>
 
 
 ### ¿Qué son los Claims?
 
-Los "claims" son declaraciones o afirmaciones que se incluyen en la carga útil (payload).
+Los **claims** son declaraciones que se incluyen en la carga útil.
 
 Son una parte fundamental de un JWT y se utilizan para transportar información sobre el usuario o la entidad a la que se refiere el token.
 
@@ -116,11 +118,11 @@ Son representados como pares clave-valor en formato *JSON* y proporcionan inform
     * `iat` (**Issued At**): Indica la fecha y hora en que se emitió el token.
     * `jti` (**JWT ID**): Proporciona un identificador único para el token.
 
-2. **Claims Públicos** (*Public Claims*): Estos son claims personalizados que pueden ser definidos por el emisor y el receptor del token. Aunque no están registrados en la especificación JWT, se deben elegir nombres de manera que no entren en conflicto con los claims registrados.
+2. **Claims Públicos** (*Public Claims*): son nombres definidos por la aplicación. Deben evitar colisiones con los claims registrados.
 
-    Por ejemplo, puedes incluir claims públicos como: name, user_id, role, email, u otros que sean relevantes para la aplicación.
+    Por ejemplo, puedes incluir claims públicos como `name`, `user_id`, `role` o `email`.
 
-3. **Claims Privados** (*Private Claims*): Son claims personalizados que son específicos de una aplicación o entidad en particular. Estos claims no deben entrar en conflicto con los *claims registrados* ni con los *claims públicos*. Para evitar colisiones, es común que los claims privados se nombren usando un *espacio de nombres* específico, como un *dominio inverso*, por ejemplo, **com.myweb.claims**.
+3. **Claims Privados** (*Private Claims*): son claims acordados entre el emisor y el receptor. Deben evitar colisiones con claims registrados o públicos.
 
 Ejemplo de un JWT con claims:
 ```json
@@ -133,33 +135,35 @@ Ejemplo de un JWT con claims:
 }
 ```
 
-Los claims se utilizan para transportar información sobre el usuario, roles, permisos y otros datos relevantes en un formato estructurado. Al validar un JWT, el servidor puede verificar la información contenida en los claims para tomar decisiones de autorización y autenticación. Es importante asegurarse de que la información contenida en los claims sea precisa y segura, y de proteger adecuadamente el JWT para evitar la manipulación, así mismo, evitar que los claims contengan datos sensibles como contraseñas, ya que al ir codificados en base64, es información fácilmente obtenible.
+Los claims transportan información sobre usuario, roles y permisos. Al validar el JWT, el servidor verifica la firma y las restricciones necesarias antes de usar esos datos.
+
+No incluyas contraseñas ni datos sensibles en el payload. Base64URL solo codifica; no cifra.
 
 
 ### Cómo funciona JWT
 
 1. **Autenticación**: Un usuario inicia sesión proporcionando su nombre de usuario y contraseña. El servidor autentica las credenciales del usuario.
 
-2. **Generación del JWT**: Una vez autenticado, el servidor crea un *JWT* que contiene información sobre el usuario, como su ID y rol. Se codifica en formato *JSON* y se firma con una clave secreta que solo el servidor conoce. Luego, el servidor envía el JWT al cliente.
+2. **Generación del JWT**: una vez autenticado, el servidor crea un JWT con información sobre el usuario. Después lo firma y lo envía al cliente.
 
-3. **Almacenamiento del JWT**: El cliente puede almacenar el JWT en una *cookie*, en el almacenamiento local o en cualquier otro lugar seguro. El JWT es autónomo y lleva consigo la información necesaria para validar la autenticación.
+3. **Almacenamiento del JWT**: el cliente puede almacenarlo en una cookie segura o en otro mecanismo. Las cookies `HttpOnly`, `Secure` y `SameSite` ayudan a reducir riesgos, pero la elección depende del tipo de aplicación.
 
-4. **Uso del JWT**: Cuando el cliente realiza solicitudes al servidor, envía el JWT en el encabezado de autorización de la solicitud. El servidor verifica la firma del JWT y la integridad de la información. Si el JWT es válido, el servidor puede confiar en la información contenida en él.
+4. **Uso del JWT**: el cliente envía el JWT en el encabezado `Authorization`, normalmente con el esquema `Bearer`. El servidor verifica firma, algoritmo, fechas y audiencia.
 
 5. **Autorización**: El servidor utiliza la información en el JWT para determinar qué acciones o recursos tiene permitido el usuario. Por ejemplo, puede verificar si el usuario tiene los permisos para darle acceso o restringirlo.
 
-6. **Renovación**: JWT generalmente tienen una fecha de vencimiento (expiración) para mayor seguridad. Cuando un JWT está por vencer, el servidor puede emitir un nuevo JWT con una nueva fecha de vencimiento. Esto permite que el usuario permanezca autenticado sin tener que volver a iniciar sesión.
+6. **Renovación**: los JWT deben tener una fecha de vencimiento breve. Para renovar sesiones se suele utilizar un refresh token con controles adicionales, no simplemente emitir un JWT nuevo sin validación.
 
 
 ### Consideraciones de seguridad
 
 * Se debe mantener la clave secreta segura y no se debe compartir con nadie. Si se compromete, los JWT pueden ser falsificados.
 
-* No se debe almacenar información confidencial en la carga útil (payload) del JWT, ya que los usuarios pueden descifrarla al ser un base64.
+* No almacenes información confidencial en el payload; Base64URL no cifra.
 
-* Configura adecuadamente las fechas de vencimiento y revocación para garantizar la seguridad.
+* Valida `exp`, `nbf`, `iss` y `aud`. Define una estrategia de revocación para tokens comprometidos.
 
-* Utiliza HTTPS para proteger la transmisión de JWT entre el cliente y el servidor.
+* Utiliza HTTPS para proteger la transmisión del JWT.
 
 <br>
 *JWT* es una forma eficaz y versátil de autenticación y autorización en aplicaciones web. Sin embargo, es importante implementarlo de manera segura y seguir las mejores prácticas para evitar vulnerabilidades.

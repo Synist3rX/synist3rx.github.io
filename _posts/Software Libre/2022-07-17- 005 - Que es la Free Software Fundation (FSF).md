@@ -1,5 +1,5 @@
 ---
-title: ¿Qué es la Free Software Fundation (FSF)?
+title: ¿Qué es la Free Software Foundation (FSF)?
 category: Software Libre
 tags: [Software Libre, FSF, Fundación, Open Source]
 date: 2022-07-17 21:00
@@ -11,17 +11,17 @@ page_id: 5
 {% assign _007_tipos_licencias_software_libre = site.posts | where: "page_id", 7 | first %}
 {% assign _009_gnu = site.posts | where: "page_id", 9 | first %}
 
-La **Fundación por el Software Libre** (**Free Software Foundation**) es una organización creada en octubre de 1985 por <a href="{{ _004_richard_stallman.url }}">Richard Stallman</a> y otros entusiastas del *software libre* con el propósito de difundir este movimiento.
+La **Free Software Foundation** (**FSF**) es una organización sin fines de lucro creada en octubre de 1985 por <a href="{{ _004_richard_stallman.url }}">Richard Stallman</a> para promover el software libre y los derechos de los usuarios.
 
 Esta es una organización sin fines de lucro con la misión mundial de promover la libertad de los usuarios de computadoras. Defienden los derechos de todos los usuarios de software.
 
-La *FSF* centra su trabajo fundamentalmente en asuntos legales, organizativos y promocionales en beneficio de la comunidad de usuarios de *software libre*.
+La FSF trabaja en asuntos legales, educativos, organizativos y de promoción del software libre.
 
-La fundación continuó los proyectos existentes de <a href="{{ _009_gnu.url }}">GNU</a>, como la venta de manuales y cintas, y contrató a desarrolladores del sistema de *software libre*. Desde entonces, ha continuado con estas actividades, además de abogar por el movimiento del software libre.
+La fundación ha apoyado proyectos de <a href="{{ _009_gnu.url }}">GNU</a>, financiado desarrollo y promovido el uso de software libre.
 
-También es la administradora de varias licencias de *software libre*, lo que significa que las publica y tiene la capacidad de realizar revisiones según sea necesario.
+La FSF publica y mantiene varias licencias de software libre.
 
-Posee los derechos de autor de muchas piezas del sistema *GNU*, como el *GNU Compiler Collection*. Como titular de estos, tiene la autoridad para hacer cumplir los requisitos de *copyleft* de la *GNU General Public License* (*GPL*) cuando se produce una infracción de derechos de autor en ese software.
+La FSF posee derechos de autor sobre muchas piezas de GNU, como el GNU Compiler Collection. Como titular, puede defender los requisitos de copyleft de la GNU General Public License (GPL) cuando se producen infracciones sobre ese código.
 
 Desde 1991 hasta 2001, la aplicación de la *GPL* se hizo de manera informal, generalmente por el propio *Stallman*, a menudo con la asistencia del abogado de la *FSF*, *Eben Moglen*. En el interés de promover la asertividad *copyleft* por parte de las compañías de software al nivel que la FSF ya estaba haciendo, en 2004 *Harald Welte* lanzó <a href="https://gpl-violations.org" target="_blank">gpl-violations.org</a>.
 
@@ -29,19 +29,19 @@ Desde 1991 hasta 2001, la aplicación de la *GPL* se hizo de manera informal, ge
 
 ### Licencias GNU
 
-La *FSF* elabora, mantiene y defiende la *Licencia Pública General GNU* (<a href="{{ _007_tipos_licencias_software_libre.url }}#GNU LGPL">GNU GPL</a>), la licencia de software libre más utilizada, cuya última versión es la **GPLv3** que fue publicada en forma definitiva en junio de 2007. También es responsable de la [*GNU LGPL\|Licencia Pública General Reducida GNU*] (*GNU LGPL*) y la *Licencia de documentación libre GNU* (*GNU iFDL*). Tiene recursos y voluntad para hacer cumplir las licencias que elabora, pero solo puede presentar demandas sobre software del cual posea derechos de autor. La fundación se enfrenta cada año a unas 50 violaciones de la *GPL* y siempre trata de evitar llegar a los tribunales.
+La FSF mantiene la <a href="{{ _007_tipos_licencias_software_libre.url }}#GNU LGPL">GNU GPL</a>, la GNU LGPL y la GNU Free Documentation License (GFDL). Solo puede hacer cumplir una licencia sobre el código del cual posee derechos de autor.
 
 <div id="Alojamiento de Proyectos"></div>
 
 ### Alojamiento de Proyectos
 
-La *FSF* aloja proyectos de software libre en su sitio web <a href="https://savannah.gnu.org/" target="_blank">Savannah</a>. Ofrece una de interfaz web para el hosting y el mantenimiento de las páginas web de los proyectos, seguimiento de errores, *CVS*, *FTP*, y listas de correo. Hospeda más de *2800 proyectos*.
+La FSF aloja proyectos de software libre en <a href="https://savannah.gnu.org/" target="_blank">Savannah</a>. El servicio ofrece alojamiento, seguimiento de errores, control de versiones y listas de correo.
 
 <div id="Free Software Directory"></div>
 
 ### Free Software Directory
 
-Es un directorio con más de *5000 programas* que se ha comprobado que son *software libre*. La *Unesco* ayuda en la financiación de este proyecto.
+Es un directorio de programas que han sido clasificados como software libre.
 
 <div id="Premios y Reconocimientos"></div>
 

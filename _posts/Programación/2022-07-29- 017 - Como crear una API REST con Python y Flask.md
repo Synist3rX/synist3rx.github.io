@@ -9,7 +9,7 @@ page_id: 17
 
 Sabemos que, en el mundo de la programación, existe una fuerte necesidad por la comunicación entre componentes de software, una excelente solución a esto fueron las [API](/web/API-Que-es-y-para-que-sirve) y [JSON](JSON-Que-es-y-para-que-sirve).
 
-En esta publicación les mostraré como crear una [API REST](/web/API-Que-es-y-para-que-sirve#API REST) básica utilizando *Flask* de manera muy simple.
+En esta publicación te mostraré cómo crear una [API REST](/web/API-Que-es-y-para-que-sirve#API REST) básica utilizando *Flask*.
 
 Usaré el software [Insomnia](https://insomnia.rest/download){:target="_blank"} para hacer las peticiones a la *API* y poder ver los resultados fácilmente.
 
@@ -39,15 +39,15 @@ Podemos cambiar el puerto con el parámetro `port`.
 app.run(debug=True, port=8000)
 ```
 
-Si ahora corremos la aplicación con el comando `python app.py` se nos iniciará un pequeño servidor alojado en el puerto 5000 (por defecto). Podemos verlo en nuestro navegador si vamos a `http://localhost:5000` o desde **Insomnia** haciendo una petición `GET` a la misma *URL*.
+Si ejecutamos la aplicación con `python app.py`, se iniciará un servidor en el puerto 5000 por defecto. Podemos abrir `http://localhost:5000` o hacer una petición `GET` desde **Insomnia**.
 
 Podemos observar lo siguiente:
 
 ![Error 404](/assets/images/023/python_API_REST-404.png)
 
-Esto que estamos viendo es nuestro servidor, pero al no tener nada que mostrar, por defecto se nos mostrará el código de estado *404*.
+El servidor está funcionando, pero no existe una ruta para `/`; por eso devuelve el código de estado `404`.
 
-Para la creación de la *API REST* necesitaremos una base de datos, pero por fines prácticos emplearé solamente un diccionario. Haré una base de datos que almacenará solamente frutas, su nombre, precio y cantidad. Agregaré 3 registros para tener algo que mostrar.
+Para este ejemplo utilizaremos una lista de diccionarios como base de datos temporal. El ejemplo almacena frutas, precio y cantidad.
 
 ```python
 fruits_db = [
@@ -71,9 +71,9 @@ def getData():
     return jsonify({'data': data})
 ```
 
-Cada cosa que vayamos a manipular de la base de datos, es recomendable que sea a través de distintos *endpoints* y que cumplan unica y exclusivamente la tarea asignada. Como ejemplo, si deseas manipular empleados y clientes, puedes hacer un *CRUD* para `/employees`, y para `/customers`.
+Cada recurso debe tener endpoints con responsabilidades claras. Por ejemplo, los empleados pueden gestionarse mediante `/employees` y los clientes mediante `/customers`.
 
-No importa cuantos *endpoints* tengas al final, lo importante es que seas organizado y así la API cumpla tus necesidades, respetando que cada endpoint cumpla una tarea especifica, ya sea manipular los registros de empleados o los de clintes, pero no ambos al mismo tiempo.
+No hay un número correcto de endpoints. Cada uno debe representar una operación concreta y evitar mezclar recursos diferentes.
 
 En este caso yo solo usaré `/fruits`, pues solo manipularé *frutas*.
 
@@ -116,7 +116,7 @@ Con este fragmento de código tenemos el método *GET* implementado, si vamos a 
 }
 ```
 
-Los datos serán mostrados en orden alfabético.
+La respuesta conserva el orden definido en `fruits_db`; Flask no ordena automáticamente los datos.
 
 <div id="Método GET con Filtro"></div>
 ### Método GET: Filtro por nombre

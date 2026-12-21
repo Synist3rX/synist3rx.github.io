@@ -32,7 +32,7 @@ El sistema operativo <a href="{{ _008_unix.url }}">UNIX</a> fue creado por los l
 
 ### GNU Hurd
 
-*GNU* tenía su propio proyecto de nucleo, llamado **Hurd**. Sin embargo, su desarrollo no continuó como se esperaba al aparecer el Nuleo de Linux.
+GNU tenía su propio proyecto de kernel, llamado **Hurd**. Su desarrollo avanzó más lentamente que el de Linux.
 
 <div id="GNU Linux"></div>
 
@@ -40,17 +40,17 @@ El sistema operativo <a href="{{ _008_unix.url }}">UNIX</a> fue creado por los l
 
 A principios de los años 90, <a href="{{ _012_linus_torvalds.url }}">Linus Torvalds</a> comenzó a escribir un sistema operativo que pudiera ejecutarse en un computador personal de la época. Al mismo tiempo, ya se desarrollaba otro proyecto con la intención de crear un sistema operativo tipo *Unix* gratuito: el proyecto *GNU*. Este proyecto tenía muchas herramientas listas, pero faltaba el núcleo del sistema. Fue cuestión de tiempo para que el núcleo Linux se distribuyera junto con las herramientas GNU, dando lugar a lo que hoy conocemos como <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a> o simplemente *Linux*, un sistema operativo libre de la familia *Unix*.
 
-*GNU/Linux* es uno de los términos empleados para referirse a la combinación del núcleo libre similar a Unix denominado *Linux* con el sistema operativo *GNU*.
+GNU/Linux describe la combinación del kernel Linux con las herramientas y programas del proyecto GNU.
 
-Lo que realmente marcó la diferencia y el éxito de este proyecto fue la licencia de uso: el proyecto GNU creó la licencia de software <a href="{{ _007_tipos_licencias_software_libre.url }}#GNU LGPL">GPL</a>, una licencia que garantiza libertades en el uso, modificación y colaboración respecto al software. Así que Linux y las herramientas de *GNU* son desarrolladas, revisadas, mejoradas y adaptadas por miles de usuarios y cientos de empresas alrededor del mundo. Además, este conjunto está disponible sin costo y su código fuente es abierto.
+La GPL garantiza libertades de uso, modificación y redistribución. Linux y las herramientas GNU reciben contribuciones de personas y organizaciones de todo el mundo.
 
 <div id="BSD"></div>
 
 ### BSD
 
-A finales de los años 70, en la *Universidad de California* se desarrollaba un sistema *Unix* llamado **BSD** (por *Berkeley Software Distribution*). Por conflictos en licencias, al principio, el sistema no tuvo mucha adopción pero, una vez superados estos inconvenientes, se pudo lanzar la primera versión de *FreeBSD* en 1993.
+A finales de los años 70, la Universidad de California desarrolló BSD (*Berkeley Software Distribution*). FreeBSD fue publicado por primera vez en 1993.
 
-Actualmente, el equipo de *FreeBSD* desarrolla tanto el núcleo del sistema como las herramientas y la documentación, así que es un sistema muy ordenado y bien integrado. Su licencia de distribución también es de software libre, pero mucho más permisiva que la propia *GPL*, así que se puede encontrar código *BSD* en sistemas comerciales como *macOS* de *Apple* y en las consolas *PlayStation 3* y *PlayStation 4* de *Sony*.
+FreeBSD desarrolla el kernel, las herramientas y la documentación como un sistema integrado. Su licencia permisiva permite utilizar código BSD en productos comerciales.
 
 *"A diferencia de otros, con Unix tienes libertad para elegir cómo quieres que se vea tu sistema."*
 
@@ -58,19 +58,19 @@ Actualmente, el equipo de *FreeBSD* desarrolla tanto el núcleo del sistema como
 
 ### AIX
 
-Esta familia surge por el licenciamiento de *UNIX System III* a *IBM*.
+AIX es el sistema Unix desarrollado por IBM.
 
 <div id="HP-UX"></div>
 
 ### HP-UX
 
-Es la versión de *Unix* desarrollada y mantenida por *Hewlett-Packard* desde 1983, ejecutable típicamente sobre procesadores *HP PA RISCY* y en sus últimas versiones sobre *Intel Italium* (arquitectura Intel de 64 bits).
+HP-UX es el sistema Unix desarrollado y mantenido por Hewlett-Packard.
 
 <div id="Irix"></div>
 
 ### Irix
 
-Es un sistema operativo compatible con *Unix*, creado por Silicon Graphics para su plataforma *MIPS* de 64 bits.
+IRIX fue el sistema Unix desarrollado por Silicon Graphics para plataformas MIPS.
 
 <div id="Minix"></div>
 
@@ -82,25 +82,25 @@ Este sistema es para *PC* y *VAX*. Se distribuye con los fuentes. Compatible con
 
 ### System V
 
-**System V** es la versión más ampliamente usada de *UNIX*. Es el descendiente directo del *UNIX* desarrollado por *AT&T* en 1969.
+**System V** fue una línea de Unix desarrollada por AT&T que influyó en numerosos sistemas comerciales.
 
 <div id="Solaris"></div>
 
 ### Solaris
 
-Basado en el sistema operativo *UNIX BSD*.
+Solaris es un sistema Unix derivado de System V, con aportaciones de BSD.
 
 <div id="UnixWare"></div>
 
 ### UnixWare
 
-Basado en el sistema operativo *Unix System V* y vendido a *SCO*.
+UnixWare es un sistema Unix derivado de System V.
 
 <div id="Xenix"></div>
 
 ### Xenix
 
-Familia derivada de la adquisición de los derechos originales de *AT&T* primero por parte de *Microsoft* y de esta los vendió a *SCO*.
+Xenix fue un sistema Unix desarrollado inicialmente por Microsoft a partir de una licencia de AT&T.
 
 <div id="Otros"></div>
 

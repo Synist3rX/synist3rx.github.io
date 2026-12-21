@@ -14,7 +14,7 @@ En esta publicación veremos y entenderemos con ejemplos sencillos y prácticos 
 
 ## ¿Qué es SOLID?
 
-SOLID es un acrónimo que representa cinco principios básicos de la programación orientada a objetos y el diseño. Es importante resaltar que **se trata de principios, no de reglas**.
+SOLID es un acrónimo que representa cinco principios de diseño orientado a objetos. Son guías, no reglas obligatorias.
 
 
 ## Los 5 Principios S.O.L.I.D.
@@ -25,7 +25,7 @@ SOLID es un acrónimo que representa cinco principios básicos de la programaci�
 
 "Una clase debe tener solo una responsabilidad, es decir, debe tener solo una razón para cambiar."
 
-Cada clase deberá tener una **Responsabilidad Única** y no deberá tener más responsabilidades que esa, de esta manera las clases se vuelven más fáciles de mantener, modificar y probar, lo que mejora la calidad del software y su capacidad para adaptarse a los cambios. Además, este principio ayuda a evitar la duplicación de código y reduce la complejidad del sistema en general.
+Cada clase debe tener una razón clara para cambiar. Separar responsabilidades facilita mantener, probar y modificar el código.
 
 #### Ejemplo de código **sin utilizar SOLID**
 
@@ -219,7 +219,7 @@ probablemente tienes la abstracción incorrecta..."
 
 La **Sustitución de Liskov** nos dice que si en alguna parte de nuestro código estamos utilizamos una clase y creamos clases hijas, esas clases hijas tienen que poder sustituir al padre y el código debe seguir funcionando exactamente de la misma forma.
 
-La idea de este principio es que solo debemos crear clases padre que tengan todos los métodos que realmente sean necesarios a heredar y de esta manera hacer una abstracción correcta de lo que queremos, y para conseguirlo podemos también utilizar herencia múltiple para completar las necesidades de las clases hijas, siempre y cuando se utilicen todos los métodos de las clases padre.
+Una clase base debe representar una abstracción coherente. Las clases derivadas deben poder sustituir a la base sin cambiar el comportamiento esperado.
 
 #### Ejemplo de código **sin utilizar SOLID**
 

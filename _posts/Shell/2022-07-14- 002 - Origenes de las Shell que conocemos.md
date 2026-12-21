@@ -14,41 +14,44 @@ page_id: 2
 <div id="Thompson"></div>
 ### La Primera Shell
 
-El **Thompson shell** es el primer *shell de* <a href="{{ _008_unix.url }}">Unix</a> (*sh*), introducido en la primera versión de *Unix* en 1971, y fue escrito por **Ken Thompson**. Era un simple intérprete de comandos, no diseñado para secuencias de comandos, pero, sin embargo, introdujo varias funciones innovadoras. Presenta las características de la interfaz de línea de comandos y condujo al desarrollo de las *Shell* de *Unix* posteriores.
+El **Thompson shell** fue el primer shell de <a href="{{ _008_unix.url }}">Unix</a>. Fue escrito por **Ken Thompson** e incluido en la primera versión de Unix, publicada en 1971. Aunque era un intérprete sencillo y no estaba diseñado como lenguaje de scripts complejo, introdujo conceptos básicos que influyeron en los shells posteriores.
 
 <div id="Bourne"></div>
-### El Remplazo de la Thompson Shell: Bourne Shell
+### El reemplazo de la Thompson shell: Bourne shell
 
-La **Bourne Shell** (el actual *sh*) incorporó características tales como control de procesos, redirección de entrada/salida, listado y lectura de ficheros, protección, comunicaciones y un lenguaje de órdenes para escribir programas por *lotes* o *Scripts*. Fue el intérprete usado en las primeras versiones de *Unix* y se convirtió en un estándar de facto.
+La **Bourne shell** (`sh`) incorporó control de procesos, redirección de entrada y salida, lectura de archivos y un lenguaje de comandos para escribir scripts. Fue el intérprete usado en las primeras versiones de Unix y se convirtió en un estándar de facto.
 
-Fue desarrollada por *Stephen Bourne*, de los Laboratorios Bell de AT&T. Vio la luz en *UNIX* Versión 7, distribuido a colegios y universidades y en el cual era el intérprete de comandos predeterminado. Sustituyó al *Thompson shell*, cuyo archivo ejecutable tenía el mismo nombre: `sh`. Todavía es un intérprete de comandos muy popular para entornos *Unix*.
+Fue desarrollada por *Stephen Bourne* en los Laboratorios Bell de AT&T. Apareció en UNIX Versión 7, publicada en 1979, donde era el intérprete predeterminado. Sustituyó al Thompson shell, cuyo ejecutable también se llamaba `sh`.
 
-Todos los sistemas de tipo *Unix* tienen al menos un intérprete compatible con el *Bourne shell*. Se encuentra dentro de la jerarquía de archivos de *Unix* en */bin/sh*. En algunos sistemas, tal como *BSD*, */bin/sh* es un *Bourne shell* o un equivalente, pero en otros sistemas, como muchas distribuciones de <a href="{{ _010_gnu_linux.url }}">Linux</a>, */bin/sh* es un enlace simbólico a un *Shell* compatible con más características (como *Bash*). *POSIX* especifica su *Shell* estándar como un subconjunto estricto del *Korn shell*.
+La mayoría de los sistemas tipo Unix incluyen un intérprete compatible con Bourne shell en `/bin/sh`. En algunos sistemas `/bin/sh` es una implementación de Bourne shell, mientras que en otros es un enlace a una implementación compatible, como Bash o Dash.
+
+El estándar POSIX define una sintaxis y un conjunto de características comunes para los shells. Su lenguaje de comandos está basado en el de Korn shell, pero no obliga a que `/bin/sh` sea una instalación de Korn shell.
 
 <div id="Ksh"></div>
-### KornShell: La Shell Basada en Bourne Shell
+### KornShell: el shell basado en Bourne shell
 
-**KornShell** (*ksh*) fue desarrollado por *David Korn* en *AT&T* en los Laboratorios Bell en *1980* y divulgado en *USENIX* el 14 de julio de 1983. Su desarrollo inicial se basó en el código de *Bourne Shell*. Otros contribuidores fueron los desarrolladores de los Laboratorios Bell *Mike Veach* y *Pat Sullivan* quienes escribieron el modo de edición *Emacs* y *Vi* para la línea de comandos. Es compatible con versiones anteriores de *Bourne Shell* e incluye muchas características del intérprete *C Shell* inspiradas a petición de los usuarios de los Laboratorios Bell.
+**KornShell** (`ksh`) fue desarrollado por *David Korn* en los Laboratorios Bell de AT&T. Su desarrollo comenzó en 1980 y fue presentado públicamente en 1983. Mantiene compatibilidad con Bourne shell y añade funciones interactivas inspiradas en C shell, además de una edición avanzada de la línea de comandos.
 
 La principal ventaja de *ksh* sobre otros intérpretes de comandos tradicionales de *Unix*, es el uso como *lenguaje de programación*. Desde su concepción, se le agregaron gradualmente muchas capacidades.
 
 <div id="Bash"></div>
-### Bash: La Shell del Software Libre
+### Bash: el shell del software libre
 
-**GNU Bash** o simplemente **Bash** (*Bourne-again shell*) es una popular interfaz de usuario de línea de comandos, específicamente un *Shell* de *Unix*; así como un *lenguaje de Scripting*. Fue originalmente escrito por *Brian Fox* para el sistema operativo <a href="{{ _009_gnu.url }}">GNU</a>, y pretendía ser el reemplazo de *software libre* del *Bourne Shell*. Lanzado por primera vez en *1989*, se ha utilizado ampliamente como el intérprete de inicio de sesión (login) predeterminado para la mayoría de las distribuciones de <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a>, y también de *Mac OS X* de Apple hasta la versión 10.15. Una versión también está disponible para Windows 10 y Android. También es el intérprete de órdenes de usuario predeterminado en Solaris 11.
+**GNU Bash** o simplemente **Bash** (*Bourne-again shell*) es un shell de Unix y un lenguaje de scripting escrito por *Brian Fox* para el sistema operativo <a href="{{ _009_gnu.url }}">GNU</a>. Fue creado como reemplazo de software libre de Bourne shell y apareció por primera vez en 1989.
 
-Bash es un intérprete de órdenes que generalmente se ejecuta en una ventana de texto donde el usuario escribe órdenes en modo texto. Bash también puede leer y ejecutar órdenes desde un archivo, llamado guion o "script". Al igual que todos los intérpretes de Unix, es compatible con el agrupamiento de nombres de archivo (coincidencia de comodines), tuberías, sustitución de comandos, variables y estructuras de control para pruebas de condición e iteración. Las palabras reservadas, la sintaxis, las variables de ámbito dinámico y otras características básicas del lenguaje se copian de *sh*. Otras características, por ejemplo, el historial, se copian de *csh* y *ksh*. Es un intérprete de órdenes compatible con *POSIX*, pero con varias extensiones.
+Es el shell interactivo predeterminado en muchas distribuciones de <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a>. También fue el shell predeterminado de macOS hasta Catalina (10.15), donde fue reemplazado por Zsh. Existen versiones para Windows y Android.
+
+Bash puede ejecutar comandos de forma interactiva o leerlos desde un archivo de script. Incluye expansión de archivos, tuberías, sustitución de comandos, variables, funciones y estructuras de control. Mantiene compatibilidad con POSIX, pero añade extensiones propias.
 
 El nombre del intérprete es un acrónimo de 'Bourne-again shell' (intérprete de órdenes Bourne, de nuevo), un juego de palabras con el nombre del intérprete Bourne que reemplaza y la noción de "nacer de nuevo" (born-again).
 
-Un agujero de seguridad en Bash que data de la *versión 1.03* (agosto de 1989), denominado *Shellshock*, fue descubierto a principios de septiembre de 2014 y recibió amplia atención de los medios. Rápidamente, provocó una serie de *ciberataques en Internet*. Los parches para corregir los errores se pusieron a disposición poco después de que se identificaron los errores.
+En 2014 se descubrió *Shellshock*, una vulnerabilidad que afectaba a varias versiones de Bash y permitía ejecutar comandos mediante variables de entorno manipuladas. La falla recibió atención internacional y fue corregida mediante actualizaciones de seguridad.
 
 <div id="Zsh"></div>
-### Z Shell: Una Bash Mejorada
+### Z shell: potencia y personalización
 
-**Z shell** (o simplemente *zsh*) es un potente intérprete de comandos para sistemas operativos de tipo *Unix*, como por ejemplo los *BSD* o <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a>. La primera versión fue escrita por *Paul Falstad* en *1990*, cuando era estudiante en la *Universidad de Princeton*.
+**Z shell** (`zsh`) es un intérprete potente para sistemas tipo Unix, como BSD y <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a>. Fue escrito por *Paul Falstad* en 1990, cuando era estudiante en la Universidad de Princeton.
 
-Esta se diseñó para poder usarse interactivamente. Se le han incorporado muchas de las características principales de otras *Shells* de *Unix* como *Bash*, *ksh*, o *tcsh* y además posee características propias originales.
-*macOS Catalina*, lanzada en *octubre de 2019*, adoptó a *Zsh* como la *Shell* predeterminada, remplazando a *Bash*.
+Zsh se diseñó para el uso interactivo e incorpora funciones de Bash, ksh y tcsh, además de características propias. macOS Catalina, lanzada en octubre de 2019, adoptó Zsh como shell predeterminado, reemplazando a Bash.
 
-El nombre zsh procede del profesor de Yale Zhong Shao, por entonces profesor asistente en la Universidad de Princeton. Falstad pensó que su nombre de inicio de sesión, "zsh", era un buen nombre para una shell.
+El nombre `zsh` procede del nombre de inicio de sesión de Zhong Shao, profesor de Yale y entonces profesor asistente en Princeton. Falstad consideró que `zsh` era un buen nombre para el shell.

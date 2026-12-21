@@ -7,32 +7,30 @@ published: true
 page_id: 20
 ---
 
-La **memoria caché** es un **búfer** especial de memoria que poseen las computadoras, que funciona de manera semejante a la memoria principal, pero es de menor tamaño y de acceso más rápido. Nace cuando las memorias ya no eran capaces de acompañar a la velocidad del procesador, por lo que se puede decir que es una memoria auxiliar, que posee una gran velocidad y eficiencia y es usada por el microprocesador para reducir el tiempo de acceso a datos ubicados en la memoria principal que se utilizan con más frecuencia.
+La **memoria caché** es una capa de almacenamiento temporal que guarda datos o resultados utilizados con frecuencia. Su objetivo es reducir el tiempo de acceso respecto a una memoria o recurso más lento.
 
-La caché es una memoria que se sitúa entre la **unidad central de procesamiento** (**CPU**) y la **memoria de acceso aleatorio** (**RAM**) para acelerar el intercambio de datos.
+La caché de CPU se encuentra cerca del procesador y suele organizarse en niveles: **L1**, **L2** y **L3**. La L1 es la más rápida y pequeña; la L3 es más lenta y grande, pero sigue siendo más rápida que la RAM.
 
-Cuando se accede por primera vez a un dato, se hace una copia en la caché; los accesos siguientes se realizan a dicha copia, haciendo que sea menor el tiempo de acceso medio al dato. Cuando el microprocesador necesita leer o escribir en una ubicación en memoria principal, primero verifica si una copia de los datos está en la caché; si es así, el microprocesador de inmediato lee o escribe en la memoria caché, que es mucho más rápido que de la lectura o la escritura a la memoria principal.
+Cuando la CPU necesita datos, primero busca una copia en la caché. Si la encuentra, se produce un **acierto de caché** (*cache hit*). Si no está, se produce un **fallo de caché** (*cache miss*) y la CPU debe obtenerla del siguiente nivel de caché o de la RAM.
 
-De forma similar, cuando hablamos de **caché software** hablamos de un **espacio de memoria** que contiene los datos calculados o copiados desde un espacio más lento. Un ejemplo habitual es hablar de la caché del navegador web, este espacio en disco contiene la información temporal descargada desde Internet o red interna, que, por la naturaleza del sistema, siempre tendrá una velocidad más lenta que el disco físico de la máquina.
+La **caché software** puede almacenar datos calculados o copias obtenidas desde un recurso más lento. Por ejemplo, el navegador guarda recursos web en memoria o disco para reutilizar imágenes, scripts y hojas de estilo sin volver a descargarlos.
 
-Es un componente de hardware o software que guarda datos para que las solicitudes futuras de esos datos se puedan atender con mayor rapidez; los datos almacenados en un caché pueden ser el resultado de un cálculo anterior o el duplicado de datos almacenados en otro lugar, generalmente, da velocidad de acceso más rápido. Se produce un acierto de caché cuando los datos solicitados se pueden encontrar en esta, mientras que un fallo de caché ocurre cuando no están dichos datos. La lectura de la caché es más rápida que volver a calcular un resultado o leer desde un almacén de datos más lento; por lo tanto, cuantas más solicitudes se puedan atender desde la memoria caché, más rápido funcionará el sistema.
+Los datos almacenados pueden ser el resultado de un cálculo anterior o una copia de otro lugar. Una caché funciona mejor cuando las solicitudes futuras reutilizan datos recientes o cercanos. Este comportamiento se conoce como localidad temporal y espacial.
 
-Cuando hablamos de una caché de memoria nos referimos a la memoria de acceso rápido de una unidad central de procesamiento (CPU), que guarda temporalmente los datos recientes de los procesados (información).
+### Tipos principales de caché
 
-Hay tres tipos de caché frecuentemente usados en computadoras personales: caché de disco, caché de pista y caché web.
+* **Caché de CPU**: almacena instrucciones y datos próximos al procesador. Se organiza normalmente en niveles L1, L2 y L3.
 
-* **Caché de disco**: Es una porción de memoria RAM asociada a un disco, con el fin de almacenar datos recientemente leídos y agilizar su carga en dado caso que sean solicitados otra vez. Puede mejorar notablemente el rendimiento de las aplicaciones, dado que acceder a un byte de datos en RAM puede ser miles de veces más rápido que acceder a un byte del disco duro.
+* **Caché de disco**: utiliza memoria RAM para guardar datos recientemente leídos o escritos. Puede reducir el acceso al disco, aunque debe sincronizarse correctamente para evitar perder datos en caso de fallo.
 
-* **Caché de pista**: Es una memoria de estado sólido tipo RAM cuyo uso de esta clase de discos generalmente se limita a las supercomputadoras por su costo tan elevado.
-
-* **Caché web**: Es la encargada de almacenar documentos web para reducir el ancho de banda consumido, la carga de los servidores y el retraso de las descargas. Existen 3 tipos de caché web: Privados que solo funcionan para un usuario, Compartidos sirven páginas a varios usuarios y Pasarela que funcionan a cargo del propio servidor original, de forma que los clientes no distinguen unos de otros.
+* **Caché web**: guarda respuestas HTTP para reducir ancho de banda, carga del servidor y tiempo de respuesta. Puede ser privada, como la del navegador; compartida, como la de un proxy; o estar integrada en el servidor de origen.
  
-Existe una relación inherente entre el tamaño y la velocidad; dado que un recurso más grande implica mayores distancias físicas, pero también una compensación entre tecnologías costosas (como SRAM) versus productos más baratos, fácilmente producidos en masa (como DRAM o discos duros).
+Existe una relación entre tamaño, velocidad y costo. Las memorias más rápidas suelen ser pequeñas y caras, mientras que las más grandes y económicas tienen mayor latencia.
 
-El almacenamiento en búfer proporcionado por un caché beneficia tanto el ancho de banda como la latencia:
+Una caché puede mejorar tanto la latencia como el ancho de banda:
 
-* **Latencia**: Un recurso más grande incurre en una latencia significativa para el acceso, por ejemplo, puede tomar cientos de ciclos de reloj para que un procesador moderno de 4 GHz llegue a tener disponible los datos de una DRAM. Esto se mitiga leyendo en grandes fragmentos y almacenando los datos temporalmente en una memoria más rápida o cercana al procesador, con la esperanza de que las lecturas posteriores sean más rápidas. La predicción o la obtención previa explícita (en inglés prefetching) también pueden adivinar de dónde vendrán las lecturas futuras y realizar las solicitudes con anticipación; si se hace correctamente, la latencia se reduce a ser casi despreciable.
+* **Latencia**: es el tiempo necesario para obtener un dato. Una caché cercana al procesador reduce este tiempo. La obtención previa (*prefetching*) puede anticipar futuras lecturas, aunque puede desperdiciar ancho de banda si las predicciones fallan.
 
-* **Ancho de Banda**: El uso de un caché también permite un mayor rendimiento (en inglés se usa el término throughput) del recurso subyacente, mediante el empaquetado de múltiples transferencias de pequeñas en solicitudes más grandes y más eficientes. En el caso de DRAM, esto podría servirse por un bus más ancho. Imagínese un programa escaneando bytes en un espacio de direcciones de 32 bits, pero atendido por un bus de datos de 128 bits fuera de chip; los accesos de byte individuales sin caché solo permitirían usar 1/16 del ancho de banda total, y el 80% del movimiento de datos serían direcciones. Leer trozos más grandes reduce la fracción de ancho de banda requerida para transmitir información de dirección.
+* **Ancho de banda**: una caché permite leer bloques mayores y reducir solicitudes pequeñas. Esto mejora el rendimiento del recurso subyacente y evita repetir operaciones costosas.
 
 Etimológicamente la palabra procede del inglés cache (escondite secreto para guardar mercancías, habitualmente de contrabando), y esta a su vez del francés cache, (escondido u oculto).

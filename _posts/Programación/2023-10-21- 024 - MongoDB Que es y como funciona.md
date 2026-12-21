@@ -14,14 +14,14 @@ page_id: 24
 
 Si hablamos de Bases de Datos lo más común es pensar en SQL y su modelo relacional, pero existen alternativas como los modelos no relacionales donde MongoDB es el más destacado.
 
-El nombre **MongoDB** proviene de "Humongous" (Gigantesco) y "Database" (Base de Datos), es un sistema de base de datos NoSQL orientado a documentos de código abierto y que está escrito en C++, que en lugar de guardar los datos en tablas lo hace en estructuras de datos BSON (Binary <a href="{{ _014_json.url }}">JSON</a>) con un esquema dinámico. Este proyecto se encuentra disponible para los sistemas operativos Windows, <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a>, OS X y Solaris.
+El nombre **MongoDB** proviene de "humongous" (gigantesco). Es una base de datos NoSQL orientada a documentos que almacena datos en BSON (*Binary <a href="{{ _014_json.url }}">JSON</a>*). Los documentos pueden tener estructuras diferentes dentro de una misma colección.
 
-La razón de que MongoDB se encuentre en miles de proyectos en todo el mundo se debe a que, al estar escrito en C++, cuenta con una notoria capacidad para aprovechar los recursos de la máquina y, al estar licenciado bajo licencia GNU AGPL 3.0, se adapta perfectamente a nuestras necesidades.
+MongoDB ofrece consultas flexibles, índices, agregación y escalabilidad horizontal. El servidor Community Edition utiliza la Server Side Public License (SSPL); las versiones empresariales pueden tener condiciones diferentes.
 
 
 ## Cómo funciona MongoDB
 
-MongoDB es una base de datos orientada a documentos, esto quiere decir que en lugar de guardar los datos en registros, guarda los datos en documentos. Estos documentos son almacenados en BSON, que es una representación binaria de JSON, y esto representa una de las diferencias más importantes con respecto a las bases de datos relacionales. Y resulta que no es que no es necesario seguir un esquema, los documentos de una misma colección (concepto similar a una tabla de una base de datos relacional), pueden tener esquemas diferentes.
+MongoDB es una base de datos orientada a documentos, esto quiere decir que en lugar de guardar los datos en registros, guarda los datos en documentos. Estos documentos son almacenados en BSON, que es una representación binaria de JSON, y esto representa una de las diferencias más importantes con respecto a las bases de datos relacionales. MongoDB no requiere un esquema fijo: los documentos de una colección pueden tener campos y tipos diferentes.
 
 A continuación, exploraremos algunas características clave de MongoDB:
 
@@ -55,7 +55,7 @@ Imaginemos que tenemos una colección a la que llamamos *Libros*. Un documento p
 }
 ```
 
-Como se puede observar, el documento es un JSON, la diferencia, es que internamente se le asignará un campo "_id" el cual será de tipo `ObjectID` como un identificador del documento. Este campo lo podemos modificar por cualquier valor enviandolo desde nuestro JSON.
+El documento se representa con sintaxis similar a JSON, pero MongoDB lo almacena internamente como BSON. Si no se proporciona `_id`, MongoDB genera uno de tipo `ObjectId`.
 
 Lo interesante viene cuando queremos almacenar en una misma colección un documento como este: `{ name: "Brenda", age: "17-19", gender: "Female", type: "Immune", ...  }`. Tal como podemos ver, este no sigue el mismo esquema del primero, añadiendo algún campo nuevo que no existe en el documento anterior o incluso de un tipo distinto, pero no importa. Algo que resulta impensable en una base de datos relacional como SQL es posible en MongoDB.
 
@@ -100,36 +100,35 @@ Los 'options' son opcionales:
 | Opción | Tipo | Descripción |
 |--------|:----:|-------------|
 | **capped**      | **Booleano** | Si es `true`, permite una colección limitada. Una colección limitada es una colección de tamaño fijo que sobrescribe automáticamente sus entradas más antiguas cuando alcanza su tamaño máximo. Si especifica `true`, también debe especificar el parámetro de `size`. |
-| **autoIndexId** | **Booleano** | Si es `true` crea automáticamente un índice en el campo `_id`. Por defecto es `false` |
 | **size**        | **Entero**   | Especifica el tamaño máximo en bytes para una colección limitada. Es obligatorio si el campo `capped` está a `true`. |
 | **max**         | **Entero**   | Especifica el número máximo de documentos que están permitidos en la colección limitada. |
 
 Ejemplo de uso:
 ```bash
-db.createCollection("my_collection", {capped : true, autoIndexId: true, size: 6142800, max: 10000})
+db.createCollection("my_collection", {capped: true, size: 6142800, max: 10000})
 ```
 
 
 ### Create, Read, Update & Delete (CRUD)
 
-Insertar documentos en la colección: `insert` & `insert_one`
+Insertar documentos:
 ```bash
-db.my_collection.insert({name: "Example", age: 30})
+db.my_collection.insertOne({name: "Example", age: 30})
 ```
 
-Realiza consultas para recuperar datos (Búsquedas): `find` & `find_one`
+Realizar consultas:
 ```bash
 db.my_collection.find({name: "Example"})
 ```
 
-Actualizar documentos: `update` & `update_one`
+Actualizar documentos:
 ```bash
-db.my_collection.update({name: "Example"}, {$set: {age: 30}})
+db.my_collection.updateOne({name: "Example"}, {$set: {age: 30}})
 ```
 
-Borrar documentos: `remove` & `remove_one`
+Borrar documentos:
 ```bash
-db.my_collection.remove({name: "Example"})
+db.my_collection.deleteOne({name: "Example"})
 ```
 
 

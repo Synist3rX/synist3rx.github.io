@@ -11,37 +11,49 @@ page_id: 1
 {% assign _010_gnu_linux = site.posts | where: "page_id", 10 | first %}
 
 <div id="Shell"></div>
-En informática, el **shell** (*intérprete de órdenes*​ o *intérprete de comandos*) es el programa informático que provee una interfaz de usuario para acceder a los servicios del sistema operativo.
+En informática, el **shell** (*intérprete de comandos*) es el programa que interpreta instrucciones y permite acceder a los servicios del sistema operativo.
 
-Dependiendo del tipo de interfaz que empleen, los shells pueden ser:
-* De líneas texto (<a href="#CLI">CLI</a>, Command-Line Interface).
-* Gráficos (GUI, Graphical User Interface).
-* De lenguaje natural (NUI, Natural User Interface).
+Un shell suele trabajar mediante una <a href="#CLI">interfaz de línea de comandos</a> (<em>CLI</em>, <em>Command-Line Interface</em>). También existen interfaces gráficas (<em>GUI</em>) y de lenguaje natural (<em>NUI</em>), pero no todas se implementan mediante un shell.
 
-Estos son necesarios para invocar o ejecutar los distintos programas disponibles en la computadora. Un ejemplo de ello en Windows es `PowerShell`, en <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a> es <a href="{{ _002_origenes_shell.url }}#Bash">Bash</a> y en MacOS es <a href="{{ _002_origenes_shell.url }}#Zsh">Zsh</a> (también se puede utilizar en sistemas de GNU/Linux).
+Los shells son necesarios para invocar o ejecutar los distintos programas disponibles en la computadora. Un ejemplo de ello en Windows es `PowerShell`, en <a href="{{ _010_gnu_linux.url }}">GNU/Linux</a> es <a href="{{ _002_origenes_shell.url }}#Bash">Bash</a> y en macOS es <a href="{{ _002_origenes_shell.url }}#Zsh">Zsh</a> (también se puede utilizar en sistemas de GNU/Linux).
 
-Ejemplo: Ejecución del comando `ls` en Bash para listar el contenido de un directorio.
+Para diferenciar tres conceptos relacionados:
+
+- **Shell:** interpreta comandos y ejecuta programas.
+- **Terminal:** programa que muestra una interfaz textual y recibe entradas del usuario.
+- **CLI:** paradigma de interacción basado en texto.
+
+Ejemplo: ejecución del comando `ls` en Bash para listar el contenido de un directorio.
 ```bash
 root@synist3rx:~/category/shell# ls -l
 ```
 
 Resultados:
 ```bash
-❯ ls -l
--rw-r--r-- 1 synist3rx 197121    460 Jul 16 21:06 index.html
+total 1
+-rw-r--r-- 1 synist3rx synist3rx 460 Jul 16 21:06 index.html
+```
+
+El shell no solo ejecuta programas. También:
+
+- Expande variables y comodines.
+- Gestiona tuberías (`|`) y redirecciones (`>`, `<`).
+- Ejecuta archivos de script.
+- Mantiene variables, funciones y el estado de la sesión.
+
+Por ejemplo, esta tubería lista los archivos HTML y filtra las líneas que contienen `.html`:
+
+```bash
+ls -l | grep "\.html"
 ```
 
 <div id="CLI"></div>
 ### ¿Qué es una Interfaz de línea de Comandos (CLI)?
 
-La **interfaz de línea de comandos** (*command-line interface*) es un tipo de interfaz de usuario de computadora que permite a los usuarios dar instrucciones a algún programa informático o al sistema operativo por medio de una línea de texto simple. Debe notarse que los conceptos de *CLI*, *Shell* y *emulador de terminal* no son lo mismo, ya que *CLI* se refiere al paradigma, mientras que los otros son programas informáticos específicos, que usualmente en conjunto implementan la *CLI*. Sin embargo, los tres suelen usarse como sinónimos.
+La **interfaz de línea de comandos** (*command-line interface*) permite dar instrucciones a un programa o al sistema operativo mediante texto. Los conceptos de *CLI*, *shell* y *emulador de terminal* no son equivalentes: la CLI es el paradigma de interacción; el shell interpreta los comandos; el emulador de terminal muestra la interfaz textual.
 
-Las *CLI* pueden emplearse interactivamente, escribiendo instrucciones en alguna especie de entrada de texto, o pueden utilizarse de una forma mucho más automatizada (archivo *batch*), leyendo órdenes desde un archivo de scripts.
+Las CLI pueden usarse de forma interactiva, escribiendo instrucciones, o de forma automatizada mediante archivos de script.
 
-Este tipo de interfaz existe casi desde los comienzos de la computación, superada en antigüedad solo por las tarjetas perforadas y mecanismos similares. Existen para diversos programas y sistemas operativos, para diverso hardware, y con distinta funcionalidad.
+Las CLI se utilizan en shells, lenguajes interpretados, gestores de bases de datos, clientes FTP y herramientas de ingeniería. Son especialmente frecuentes entre administradores de sistemas y desarrolladores que trabajan con sistemas Unix.
 
-Por ejemplo, las *CLI* son parte fundamental de los *shells* o *emuladores de terminal*. Aparecen en todas las interfaces de escritorio (**GNOME**, **KDE**, **Microsoft Windows**) como un método para ejecutar aplicaciones rápidamente. Aparecen como interfaz de lenguajes interpretados tales como **Java**, **Python**, **Ruby** o **Perl**. También se emplean en aplicaciones *cliente-servidor*, en gestores de bases de datos, en clientes **FTP**, etc. Las *CLI* son un elemento valioso en aplicaciones de ingeniería, tan importantes como **MATLAB** y **AutoCAD**.
-
-La contraparte de *CLI* es la interfaz gráfica de usuario (*GUI*) que ofrece una estética mejorada y una mayor simplificación, a costa de un mayor consumo de recursos computacionales, y, en general, de una reducción de la funcionalidad alcanzable. Asimismo aparece el problema de poder existir una mayor vulnerabilidad dada su complejidad.
-
-Estas son empleadas por muchos programadores y administradores de sistemas como herramienta primaria de trabajo, especialmente en sistemas operativos basados en Unix; en entornos científicos y de ingeniería, y un subconjunto más pequeño de usuarios domésticos avanzados.
+La contraparte de una CLI es la interfaz gráfica de usuario (*GUI*). Una GUI suele ser más fácil de aprender y permite visualizar acciones, pero no implica automáticamente menos funcionalidad ni mayor vulnerabilidad. La elección depende del tipo de tarea y de las preferencias del usuario.

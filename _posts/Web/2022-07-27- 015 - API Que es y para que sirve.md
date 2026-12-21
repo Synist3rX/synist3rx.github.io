@@ -9,43 +9,45 @@ page_id: 15
 
 {% assign _014_json = site.posts | where: "page_id", 14 | first %}
 
-**API** son las siglas de *Application Programming Interface* o *Interfaz de Programación de Aplicaciones* es un conjunto de subrutinas, funciones o métodos para ser utilizada por otro software como una capa de abstracción. Es la manera más simple de comunicar 2 componentes de software completamente distintos entre sí.
+Una **API** (*Application Programming Interface* o *Interfaz de Programación de Aplicaciones*) define cómo distintos componentes de software pueden comunicarse. Actúa como una interfaz: el cliente conoce las operaciones disponibles, pero no necesita conocer la implementación interna del servidor.
 
-La arquitectura de las *API* suele explicarse en términos de cliente y servidor. La aplicación que envía la solicitud se llama cliente, y la que envía la respuesta se llama servidor.
+La arquitectura de las APIs suele explicarse en términos de cliente y servidor. El cliente envía una solicitud y el servidor procesa la operación y devuelve una respuesta.
 
 <div id="Endpoint"></div>
 ### ¿Qué es un Endpoint?
 
-Los **Endpoints** son las *URLs* de un *API* o un *backend* que responden a una petición, ejemplo `/users`, `/users/{id}/gallery`, etc. Por otra parte, un *Entrypoint* es la *URL* que el visitante habrá ingresado en su navegador para ver su aplicación o sitio, ejemplo `home.html`, `gallery.html`, etc. Los mismos *Entrypoints* tienen que calzar con un *Endpoint* para existir.
+Un **endpoint** es una URL de una API que recibe peticiones, por ejemplo `/users` o `/users/{id}/gallery`. Cada endpoint suele aceptar uno o varios métodos HTTP y devolver una respuesta.
+
+Un **entrypoint** es el punto de entrada principal de una aplicación o sitio, por ejemplo `home.html`. No es equivalente a un endpoint: una página web puede mostrar datos obtenidos desde varios endpoints.
 
 <div id="Tipos de API"></div>
 ### ¿Cómo funcionan las API?
 
-Las *API* pueden funcionar de cuatro maneras diferentes, según el momento y el motivo de su creación.
+Las APIs pueden implementar diferentes estilos de comunicación. Los más conocidos son SOAP, RPC, WebSocket y REST.
 
 #### API de SOAP
 
-Estas *API* utilizan el protocolo simple de acceso a objetos. El cliente y el servidor intercambian mensajes mediante *XML*. Se trata de una *API* menos flexible que era más popular en el pasado.
+Las APIs SOAP intercambian mensajes estructurados mediante XML. Suelen usar contratos formales como WSDL y pueden incluir características avanzadas de seguridad y transacciones.
 
 #### API de RPC
 
-Estas *API* se denominan llamadas a procedimientos remotos. El cliente completa una función (o procedimiento) en el servidor, y el servidor devuelve el resultado al cliente.
+Las APIs RPC permiten ejecutar una función remota como si fuera una función local. El cliente envía el nombre del procedimiento y sus argumentos; el servidor devuelve el resultado.
 
 #### API de WebSocket
 
-La API de *WebSocket* es otro desarrollo moderno de la *API web* que utiliza *objetos* <a href="{{ _014_json.url }}">JSON</a> para pasar datos. Esta admite la comunicación bidireccional entre las aplicaciones cliente y el servidor. El servidor puede enviar mensajes de devolución de llamada a los clientes conectados, por lo que es más eficiente que la API de *REST*.
+WebSocket establece una conexión bidireccional persistente entre cliente y servidor. Permite enviar mensajes en cualquier dirección sin abrir una nueva conexión para cada petición. Puede transportar <a href="{{ _014_json.url }}">JSON</a>, texto o datos binarios.
 
 #### API de REST
 
-Estas son las *API* más populares y flexibles que se encuentran en la web actualmente. El cliente envía las solicitudes al servidor como datos. El servidor utiliza esta entrada del cliente para iniciar funciones internas y devuelve los datos de salida al cliente.
+Las APIs REST utilizan recursos identificados por URLs y métodos HTTP para representar operaciones. No son necesariamente más rápidas que WebSocket; se usan cuando el modelo petición-respuesta es suficiente.
 
 <div id="API REST"></div>
 ### ¿Qué son las API REST?
 
-**REST** son las siglas de *Representational State Transfer* o *Transferencia de Estado Representacional*. *REST* define un conjunto de funciones como *GET*, *POST*, *PUT*, *DELETE*, etc. que los clientes pueden utilizar para acceder a los datos del servidor. Los clientes y los servidores intercambian datos mediante *HTTP*.
+**REST** significa *Representational State Transfer* o *Transferencia de Estado Representacional*. Es un estilo arquitectónico basado en recursos, representaciones y métodos HTTP como `GET`, `POST`, `PUT` y `DELETE`.
 
-La principal característica de la API *REST* es la ausencia de estado. La ausencia de estado significa que los servidores no guardan los datos del cliente entre las solicitudes. Las solicitudes de los clientes al servidor son similares a las *URL* que se escriben en el navegador para visitar un sitio web. La respuesta del servidor son datos simples, sin la típica representación gráfica de una página web. La información se entrega por medio de *HTTP* en uno de estos formatos: <a href="{{ _014_json.url }}">JSON</a>, HTML, XLT, Python, PHP o texto sin formato.
+Una API REST suele ser sin estado: cada petición contiene la información necesaria para procesarla y el servidor no depende de una sesión creada por solicitudes anteriores. La respuesta puede usar <a href="{{ _014_json.url }}">JSON</a>, XML, texto o otro formato.
 
-*REST* no es un protocolo ni un estándar, sino más bien un conjunto de límites de arquitectura. Los desarrolladores de las *API* pueden implementarlo de distintas maneras.
+REST no es un protocolo ni un estándar único, sino un conjunto de restricciones arquitectónicas. Una API puede usar HTTP sin cumplir completamente el modelo REST.
 
-Cuando una *API* aplica *REST* se concidera que es una *API RESTful*.
+Una API que sigue las restricciones REST se considera **RESTful**.
