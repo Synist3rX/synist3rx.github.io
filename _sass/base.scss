@@ -206,13 +206,15 @@ h1, h2, h3, h4, h5, h6 {
 h2.post-title,
 h2.tag-head a,
 h2.category-head a,
-h3.archives-head a {
+h3.archives-head a,
+h4.archives-head a {
   color: #6fff00;
 }
 
 h2.tag-head a:hover,
 h2.category-head a:hover,
-h3.archives-head a:hover {
+h3.archives-head a:hover,
+h4.archives-head a:hover {
   color: #6fff00;
 }
 
