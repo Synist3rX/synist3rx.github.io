@@ -43,6 +43,10 @@
       </section>
     </div>
   </div>
+  <button type="button" class="scroll-top-button" data-scroll-top-button
+    aria-label="Volver arriba" title="Volver arriba" hidden>
+    <i class="fa fa-arrow-up" aria-hidden="true"></i>
+  </button>
   {% include paginator.html %}
   {% include footer.html %}
   {% if site.debug == false and site.google_analytics %}
@@ -57,6 +61,30 @@
       }
     </script>
   {% endif %}
+  <script>
+    (function () {
+      var button = document.querySelector("[data-scroll-top-button]");
+
+      if (!button) {
+        return;
+      }
+
+      function updateButtonVisibility() {
+        button.hidden = window.pageYOffset < 200;
+      }
+
+      button.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", updateButtonVisibility, { passive: true });
+      updateButtonVisibility();
+    })();
+  </script>
 </body>
 
 </html>
