@@ -35,6 +35,8 @@ Si quieres repasar cómo nacieron y evolucionaron estos intérpretes, puedes rev
 
 El primer paso es invocar una pseudoterminal usando **intérpretes que ya existan en el sistema** (*Living off the Land*). En los bloques siguientes, los comandos remotos llevan `$` y los que ejecutas en tu máquina atacante indican el contexto.
 
+La técnica adecuada depende del tipo de conexión. Una reverse shell creada con `nc` suele necesitar el procedimiento de `Ctrl+Z` y `stty`; una sesión creada con `socat` puede ya tener un PTY completo y no requiere esos pasos.
+
 ### 1. Comprobar qué intérprete está disponible
 
 Antes de disparar comandos al azar, verifica rápidamente si existe `python3`, `python`, `script` o `socat`.
@@ -48,7 +50,7 @@ $ which python3 python script perl socat 2>/dev/null
 
 ### 2. Spawnear una shell interactiva con Python
 
-Si hay `python3` (o `python`), es la vía más limpia y frecuente:
+Si hay `python3` (o `python`), este es un método común y directo:
 
 ```bash
 # Comando: generar un PTY con bash usando el módulo pty de Python 3
@@ -113,6 +115,8 @@ $ export TERM=xterm
 ```
 
 ### 2. Pasar la sesión a segundo plano y cambiar a modo `raw`
+
+Este procedimiento aplica principalmente a listeners clásicos como `nc` o `rlwrap`. Si tu sesión ya tiene un PTY completo, como en la variante de `socat` anterior, puedes omitirlo.
 
 1. En la sesión remota, pulsa **`Ctrl + Z`** para suspender tu listener (`nc` / `rlwrap`) y volver brevemente a tu terminal local.
 

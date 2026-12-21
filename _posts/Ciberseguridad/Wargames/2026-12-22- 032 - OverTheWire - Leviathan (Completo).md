@@ -406,10 +406,42 @@ $2 = 7123
 
 Cuando no tienes símbolos, el binario está ofuscado o la comparación no deja una constante trivial en el desensamblado, el espacio de 4 dígitos (`10 000` combinaciones) sigue siendo abordable con un bucle en Bash:
 
+#### Variante 1: detectar el éxito por bloqueo
+
 ```bash
 # Comando: fuerza bruta de 0000 a 9999 en Bash
 $ for PIN in {0000..9999}; do printf "Probando PIN: %s\r" "$PIN"; ./leviathan6 "$PIN" &>/dev/null; done
 ```
+
+Esta variante depende de que el PIN correcto abra una shell y deje el proceso en ejecución. El bucle se detiene cuando el programa queda esperando entrada, por lo que el último PIN mostrado suele ser el correcto.
+
+#### Variante 2: detectar el éxito con `timeout`
+
+Una opción más explícita es limitar el tiempo de ejecución de cada prueba y comprobar si `timeout` terminó el proceso:
+
+```bash
+# Comando: fuerza bruta con límite de tiempo y detección del PIN
+$ for PIN in {0000..9999}; do
+    printf "Probando PIN: %s\r" "$PIN"
+    timeout 1 ./leviathan6 "$PIN" >/dev/null 2>&1
+    status=$?
+
+    if [ "$status" -eq 124 ]; then
+        printf '\nPIN encontrado: %s\n' "$PIN"
+        break
+    fi
+done
+```
+
+**Cómo funciona:**
+
+* `timeout 1`: permite un segundo de ejecución por cada PIN.
+* Los PIN incorrectos terminan antes del límite y el programa devuelve un código distinto de `124`.
+* El PIN correcto abre una shell que permanece activa; `timeout` la termina y devuelve `124`.
+* `if [ "$status" -eq 124 ]`: reconoce ese bloqueo como el éxito de la prueba.
+* `break`: detiene el bucle al encontrar el PIN.
+
+Esta variante es más clara porque muestra el PIN encontrado y no requiere deducir el éxito por la shell bloqueada. Sin embargo, el código `124` depende de que `timeout` esté disponible y de que el binario no termine por sí mismo con ese código.
 
 El contraste entre ambos métodos resume bien el nivel: **la fuerza bruta funciona, pero la ingeniería inversa te da el `7123` en segundos y te explica por qué el diseño es frágil** (secreto *hardcodeado* en el código de máquina).
 

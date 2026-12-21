@@ -133,13 +133,13 @@ $ find /etc/cron* /etc/systemd/system /opt /srv -writable 2>/dev/null
 
 ```bash
 # Comando: buscar binarios SUID fuera de rutas estándar
-$ find / -perm -4000 -type f 2>/dev/null | grep -vE '^/(usr/)?bin/|^/(usr/)?sbin/'
+$ find /usr/local/bin /opt /srv -perm -4000 -type f 2>/dev/null
 /usr/local/bin/custom-helper
 ```
 
-**Desglose del comando `find / -perm -4000 -type f 2>/dev/null | grep -vE '^/(usr/)?bin/|^/(usr/)?sbin/'`:**
+**Desglose del comando `find /usr/local/bin /opt /srv -perm -4000 -type f 2>/dev/null`:**
 
-* `find /`: inicia la búsqueda desde la raíz del sistema de archivos.
+* `find /usr/local/bin /opt /srv`: limita la búsqueda a rutas donde suelen aparecer herramientas propias o aplicaciones, evitando recorrer todo el sistema.
 
 * `-perm -4000`: filtra archivos que tengan activo el bit **SUID** (`4000` en octal), lo que permite que se ejecuten con los privilegios del propietario del archivo (a menudo `root`).
 
@@ -147,7 +147,7 @@ $ find / -perm -4000 -type f 2>/dev/null | grep -vE '^/(usr/)?bin/|^/(usr/)?sbin
 
 * `2>/dev/null`: oculta los errores de *Permission denied* al recorrer directorios restringidos.
 
-* `| grep -vE '^/(usr/)?bin/|^/(usr/)?sbin/'`: excluye las rutas binarias estándar para quedarnos con binarios SUID fuera de lo habitual que valga la pena analizar.
+* Las rutas acotadas permiten revisar binarios SUID fuera de las ubicaciones estándar sin generar una lectura masiva de todo el sistema de archivos.
 
 **Análisis:** No podemos editar `app.py`, pero `backup.sh` pertenece al grupo `www-data` y tiene permisos de escritura (`-rw-rw-r--`). Si un `cron` o el propio servicio ejecuta ese script como `root`, ya tenemos una hipótesis clara de escalada de privilegios sin haber generado apenas ruido en el disco.
 

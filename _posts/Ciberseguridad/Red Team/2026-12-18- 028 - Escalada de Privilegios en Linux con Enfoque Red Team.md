@@ -35,7 +35,7 @@ Cuando tienes varias pistas sobre la mesa, conviene evaluarlas en este orden (de
 
 ## Caso práctico: validando vectores reales en `app-prod-01`
 
-Retomando el escenario de nuestra <a href="{{ _026_enum_ofensiva.url }}">entrada #32</a>, ya sabes que eres `www-data` y encontraste dos pistas interesantes: un script escribible (`/opt/internal-api/backup.sh`) y un binario con *capabilities* o reglas `sudo`. Veamos cómo validar y aprovechar cada vector con método.
+Retomando el escenario de nuestra <a href="{{ _026_enum_ofensiva.url }}">enumeración de bajo ruido</a>, ya sabes que eres `www-data` y encontraste dos pistas interesantes: un script escribible (`/opt/internal-api/backup.sh`) y un binario con *capabilities* o reglas `sudo`. Veamos cómo validar y aprovechar cada vector con método.
 
 ### 1. Tareas programadas (`cron`) y scripts escribibles
 
@@ -68,6 +68,8 @@ Si el script es invocado por `root` cada 5 minutos, puedes añadir una acción m
 
 Cuando un script o binario SUID se ejecuta como `root` y llama a un comando **sin ruta absoluta** (por ejemplo `tar` en vez de `/usr/bin/tar`), el sistema busca ese ejecutable siguiendo el orden de la variable `PATH`.
 
+En Linux, un script con bit SUID no conserva automáticamente los privilegios del propietario; el comportamiento depende del intérprete y de las restricciones del kernel. El secuestro de `PATH` es más fiable en binarios SUID escritos en C, en scripts ejecutados por `cron` o `systemd`, y en servicios que heredan una variable `PATH` controlable.
+
 ```bash
 # Comando: verificar el PATH en la configuración de cron o en el script
 $ grep -E "^PATH=" /etc/crontab
@@ -92,7 +94,7 @@ $ export PATH=/tmp:$PATH
 
 ### 3. Abuso de `sudo` y `LD_PRELOAD`
 
-Cuando `sudo -n -l` devuelve una regla permitida, revisa primero si existe `env_keep+=LD_PRELOAD`. Si puedes ejecutar **cualquier** binario dinámico compatible con `sudo` (por ejemplo `find` o `env`) y se conserva `LD_PRELOAD`, es posible cargar una biblioteca compartida (`.so`) en C que se ejecute con privilegios de `root` antes de que arranque el binario.
+Cuando `sudo -n -l` devuelve una regla permitida, revisa primero si existe `env_keep+=LD_PRELOAD`. Si puedes ejecutar un binario dinámico compatible con `sudo` (por ejemplo `find` o `env`) y `sudo` conserva `LD_PRELOAD`, es posible cargar una biblioteca compartida (`.so`) en C que se ejecute con privilegios de `root` antes de que arranque el binario.
 
 ```bash
 # Comando: verificar reglas de sudo sin pedir contraseña (no interactivo)
@@ -125,7 +127,7 @@ $ gcc -fPIC -shared -o /tmp/shell.so /tmp/shell.c -nostartfiles
 $ sudo LD_PRELOAD=/tmp/shell.so /usr/bin/env
 ```
 
-*(Nota: este es un ejemplo ilustrativo de laboratorio; en un entorno real su éxito depende de que `env_keep+=LD_PRELOAD` esté activo en `sudoers` y de que el binario permitido use el cargador dinámico de forma compatible.)*
+*(Nota: este es un ejemplo ilustrativo de laboratorio. Su éxito depende de que `env_keep+=LD_PRELOAD` esté activo en `sudoers`, de que el binario permitido use el cargador dinámico de forma compatible y de que la configuración de `sudo` no filtre `LD_PRELOAD`.)*
 
 Si no tienes un compilador (`gcc`) en el host víctima, puedes compilar la biblioteca en una máquina de pruebas con la misma arquitectura y subirla solo durante la validación, eliminándola apenas termines.
 
@@ -233,7 +235,7 @@ $ cat /etc/exports 2>/dev/null
 /srv/shared *(rw,sync,no_root_squash)
 ```
 
-En ese escenario (desde un host atacante donde ya eres `root`), podrías montar el recurso, copiar un binario con bit SUID y luego ejecutarlo desde tu sesión sin privilegios en el objetivo.
+En ese escenario (desde un host atacante donde ya eres `root`), podrías montar el recurso, copiar un binario con bit SUID y luego ejecutarlo desde tu sesión sin privilegios en el objetivo. El resultado depende también de que el montaje permita ejecución (`noexec` no debe estar activo) y de que no tenga el bit `nosuid`.
 
 ## Resumen rápido: Vector vs. Impacto vs. Mitigación
 

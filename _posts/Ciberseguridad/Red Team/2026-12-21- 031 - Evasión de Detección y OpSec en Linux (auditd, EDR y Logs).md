@@ -16,11 +16,13 @@ page_id: 31
 {% assign _029_persistencia_linux = site.posts | where: "page_id", 29 | first %}
 {% assign _030_pivoting = site.posts | where: "page_id", 30 | first %}
 
+> **Alcance de este post:** las técnicas aquí descritas son ejercicios de evaluación defensiva. Deben probarse únicamente en laboratorios propios o sistemas con autorización escrita. El objetivo es medir qué detecta el entorno y mejorar sus controles, no ocultar acciones en sistemas ajenos.
+
 ## Por qué la OpSec real no es "apagar las alarmas"
 
-A lo largo de esta serie —desde la <a href="{{ _026_enum_ofensiva.url }}">enumeración de bajo ruido</a>, la <a href="{{ _027_estabilizacion_shell.url }}">estabilización de shells</a> y la <a href="{{ _028_escalada_privilegios.url }}">escalada de privilegios</a> hasta la <a href="{{ _029_persistencia_linux.url }}">persistencia</a> y el <a href="{{ _030_pivoting.url }}">movimiento lateral</a>— repetimos una misma idea: **la verdadera OpSec consiste en integrarte en el comportamiento normal del sistema**, no en pelear contra las herramientas defensivas.
+A lo largo de esta serie —desde la <a href="{{ _026_enum_ofensiva.url }}">enumeración de bajo ruido</a>, la <a href="{{ _027_estabilizacion_shell.url }}">estabilización de shells</a> y la <a href="{{ _028_escalada_privilegios.url }}">escalada de privilegios</a> hasta la <a href="{{ _029_persistencia_linux.url }}">persistencia</a> y el <a href="{{ _030_pivoting.url }}">movimiento lateral</a>— repetimos una misma idea: **la verdadera OpSec comienza por comprender cómo una acción se integra en el comportamiento normal del sistema**, no por pelear contra las herramientas defensivas.
 
-Un error típico es pensar que la evasión en Linux significa detener `auditd`, borrar `/var/log/` o matar agentes EDR. En la práctica, esas acciones generan **las alertas de mayor severidad en un SOC**. Un operador de Red Team maduro primero entiende **qué está observando el defensor** y luego adapta su forma de ejecutar comandos para minimizar anomalías.
+Un error típico es pensar que la evasión en Linux significa detener `auditd`, borrar `/var/log/` o matar agentes EDR. En la práctica, esas acciones generan **las alertas de mayor severidad en un SOC**. Un operador de Red Team maduro primero entiende **qué está observando el defensor** y luego adapta su forma de ejecutar comandos para minimizar anomalías o diseña pruebas controladas para validar las detecciones.
 
 ## Qué telemetría recopila un defensor en Linux
 
@@ -54,7 +56,7 @@ Los EDRs y `auditd` suelen disparar reglas basadas en **cadenas de procesos** (*
 
 * **Leer archivos pequeños sin llamar a `cat`:** usa `while read -r line; do printf '%s\n' "$line"; done < /etc/hosts`.
 
-* **Leer procesos sin llamar a `ps`:** recorre `/proc/[0-9]*/cmdline` usando solo redirecciones y expansiones de Bash (tal como vimos en la <a href="{{ _026_enum_ofensiva.url }}">entrada #32</a>).
+* **Leer procesos sin llamar a `ps`:** recorre `/proc/[0-9]*/cmdline` usando solo redirecciones y expansiones de Bash (tal como vimos en la <a href="{{ _026_enum_ofensiva.url }}">enumeración de bajo ruido</a>).
 
 * **Comprobar un puerto sin `nmap` ni `nc`:** usa `/dev/tcp/<IP>/<PUERTO>` con `timeout`.
 

@@ -21,6 +21,8 @@ Después de completar la <a href="{{ _026_enum_ofensiva.url }}">enumeración de 
 
 En **Red Team**, la persistencia no consiste en llenar el sistema de *backdoors* ruidosas ni en abrir puertos evidentes. Consiste en **establecer un mecanismo de retorno mínimo, predecible, cifrado y reversible** que sobreviva a eventos esperados (como un reinicio) y que pueda documentarse y retirarse limpiamente al finalizar la evaluación.
 
+> **Alcance autorizado:** los ejemplos de este post deben ejecutarse únicamente en laboratorios propios o sistemas para los que tengas autorización escrita. Antes de probar una técnica, define el alcance, registra toda modificación y prepara la reversión.
+
 ## Principios antes de establecer persistencia
 
 Antes de tocar un archivo de configuración o registrar una tarea, evalúa tres criterios:
@@ -53,7 +55,7 @@ $ chmod 600 ~/.ssh/authorized_keys
 
 * `chmod 700 ~/.ssh` y `chmod 600 ~/.ssh/authorized_keys`: OpenSSH rechaza silenciosamente las llaves si el directorio o el archivo tienen permisos demasiado abiertos para el grupo u otros usuarios.
 
-* `-C "svc-backup@internal"`: el comentario de la llave queda al final de la línea; usar un formato coherente con las convenciones del entorno evita destacar a simple vista durante una revisión rápida.
+* `-C "svc-backup@internal"`: el comentario queda al final de la línea. Usa un identificador claro y documentado para que la llave pueda reconocerse y retirarse durante una revisión.
 
 * **Alternativa `AuthorizedKeysFile`:** en `/etc/ssh/sshd_config` es posible definir rutas adicionales de lectura de llaves, aunque modificar `sshd_config` y recargar el demonio `sshd` genera más eventos en registros de auditoría.
 
