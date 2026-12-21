@@ -28,7 +28,8 @@ body {
   display: none !important;
 }
 
-.scroll-top-button {
+.scroll-top-button,
+.scroll-bottom-button {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -45,8 +46,18 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
+.scroll-top-button {
+  bottom: 80px;
+}
+
+.scroll-top-button.is-alone {
+  bottom: 24px;
+}
+
 .scroll-top-button:hover,
-.scroll-top-button:focus-visible {
+.scroll-top-button:focus-visible,
+.scroll-bottom-button:hover,
+.scroll-bottom-button:focus-visible {
   background: #6fff00;
   color: #111119;
 }

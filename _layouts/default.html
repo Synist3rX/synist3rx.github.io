@@ -47,6 +47,10 @@
     aria-label="Volver arriba" title="Volver arriba" hidden>
     <i class="fa fa-arrow-up" aria-hidden="true"></i>
   </button>
+  <button type="button" class="scroll-bottom-button" data-scroll-bottom-button
+    aria-label="Ir al final" title="Ir al final">
+    <i class="fa fa-arrow-down" aria-hidden="true"></i>
+  </button>
   {% include paginator.html %}
   {% include footer.html %}
   {% if site.debug == false and site.google_analytics %}
@@ -63,20 +67,34 @@
   {% endif %}
   <script>
     (function () {
-      var button = document.querySelector("[data-scroll-top-button]");
+      var topButton = document.querySelector("[data-scroll-top-button]");
+      var bottomButton = document.querySelector("[data-scroll-bottom-button]");
 
-      if (!button) {
+      if (!topButton || !bottomButton) {
         return;
       }
 
       function updateButtonVisibility() {
-        button.hidden = window.pageYOffset < 200;
+        var isAtTop = window.pageYOffset < 200;
+        var distanceFromBottom = document.documentElement.scrollHeight
+          - window.innerHeight - window.pageYOffset;
+        topButton.hidden = isAtTop;
+        bottomButton.hidden = distanceFromBottom < 200;
+        topButton.classList.toggle("is-alone", bottomButton.hidden);
       }
 
-      button.addEventListener("click", function () {
+      topButton.addEventListener("click", function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
           top: 0,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      });
+
+      bottomButton.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
           behavior: reduceMotion ? "auto" : "smooth"
         });
       });
