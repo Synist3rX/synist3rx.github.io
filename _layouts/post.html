@@ -7,8 +7,20 @@ layout: default
 {% else %}
 <article>
 {% endif %}
-  <h2 class="post-title">{{ page.title }}</h2>
-  <time datetime="{{ page.date | date_to_xmlschema }}" class="by-line">{{ page.date | date_to_string }}</time>
+  <div class="post-header">
+    <h2 class="post-title">{{ page.title }}</h2>
+  </div>
+  <div class="post-date-row">
+    <time datetime="{{ page.date | date_to_xmlschema }}" class="by-line">{{ page.date | date_to_string }}</time>
+    <div class="post-header-actions">
+      <button type="button" class="btn share-post-button" data-share-post-button
+        aria-label="Copiar enlace de esta publicación">
+        <i class="fa fa-share-alt" aria-hidden="true"></i>
+        Compartir
+      </button>
+      <span class="share-post-status" data-share-post-status aria-live="polite"></span>
+    </div>
+  </div>
   <h4 class="post-tags">
     Categorías:
     {% for category in page.categories %}
@@ -26,3 +38,68 @@ layout: default
   <br>
   {{ content }}
 </article>
+
+<script>
+  (function () {
+    var button = document.querySelector("[data-share-post-button]");
+    var status = document.querySelector("[data-share-post-status]");
+    var statusTimeout;
+
+    if (!button || !status) {
+      return;
+    }
+
+    function showStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle("is-error", isError);
+      window.clearTimeout(statusTimeout);
+      statusTimeout = window.setTimeout(function () {
+        status.textContent = "";
+        status.classList.remove("is-error");
+      }, 2000);
+    }
+
+    function copyWithFallback(text) {
+      var textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.setAttribute("readonly", "");
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      var copied = false;
+      try {
+        copied = typeof document.execCommand === "function"
+          && document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+
+      document.body.removeChild(textArea);
+      return copied;
+    }
+
+    function handleCopyResult(copied) {
+      if (copied) {
+        showStatus("Enlace copiado", false);
+      } else {
+        showStatus("No se pudo copiar el enlace", true);
+      }
+    }
+
+    button.addEventListener("click", function () {
+      var url = window.location.href;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () {
+          handleCopyResult(true);
+        }).catch(function () {
+          handleCopyResult(copyWithFallback(url));
+        });
+      } else {
+        handleCopyResult(copyWithFallback(url));
+      }
+    });
+  })();
+</script>

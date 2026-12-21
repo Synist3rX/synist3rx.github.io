@@ -215,6 +215,34 @@ h4.archives-head a {
   color: #6fff00;
 }
 
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.post-header .post-title {
+  flex: 1;
+  margin: 0;
+}
+
+.post-header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  margin-left: auto;
+}
+
+.post-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
 h2.tag-head a:hover,
 h2.category-head a:hover,
 h3.archives-head a:hover,
@@ -616,6 +644,26 @@ hr {
 
 .btn:hover {
   background: -webkit-linear-gradient(top, rgba(40, 40, 40, 0.6), rgba(35, 35, 35, 0.6) 50%, rgba(10, 10, 10, 0.8) 50%, rgba(0, 0, 0, 0.8));
+}
+
+.share-post-button {
+  cursor: pointer;
+  margin: 0;
+  padding: 5px 12px;
+  font-size: 11px;
+}
+
+.share-post-status {
+  position: absolute;
+  top: calc(100%);
+  right: 3px;
+  color: #52b797;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.share-post-status.is-error {
+  color: #ff6b6b;
 }
 
 .btn .icon {
