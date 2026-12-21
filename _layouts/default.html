@@ -69,6 +69,9 @@
     (function () {
       var topButton = document.querySelector("[data-scroll-top-button]");
       var bottomButton = document.querySelector("[data-scroll-bottom-button]");
+      var framePending = false;
+      var previousState = "";
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (!topButton || !bottomButton) {
         return;
@@ -78,13 +81,31 @@
         var isAtTop = window.pageYOffset < 200;
         var distanceFromBottom = document.documentElement.scrollHeight
           - window.innerHeight - window.pageYOffset;
+        var state = isAtTop ? "top" : (distanceFromBottom < 200 ? "bottom" : "middle");
+
+        if (state === previousState) {
+          return;
+        }
+
+        previousState = state;
         topButton.hidden = isAtTop;
         bottomButton.hidden = distanceFromBottom < 200;
         topButton.classList.toggle("is-alone", bottomButton.hidden);
       }
 
+      function scheduleButtonUpdate() {
+        if (framePending) {
+          return;
+        }
+
+        framePending = true;
+        window.requestAnimationFrame(function () {
+          framePending = false;
+          updateButtonVisibility();
+        });
+      }
+
       topButton.addEventListener("click", function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
           top: 0,
           behavior: reduceMotion ? "auto" : "smooth"
@@ -92,14 +113,14 @@
       });
 
       bottomButton.addEventListener("click", function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
           top: document.documentElement.scrollHeight,
           behavior: reduceMotion ? "auto" : "smooth"
         });
       });
 
-      window.addEventListener("scroll", updateButtonVisibility, { passive: true });
+      window.addEventListener("scroll", scheduleButtonUpdate, { passive: true });
+      window.addEventListener("resize", scheduleButtonUpdate, { passive: true });
       updateButtonVisibility();
     })();
   </script>
