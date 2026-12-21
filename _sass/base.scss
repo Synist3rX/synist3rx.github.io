@@ -218,6 +218,75 @@ h4.archives-head a:hover {
   color: #6fff00;
 }
 
+.site-search {
+  float: right;
+  width: min(540px, 100%);
+  margin: 6px 0 12px 24px;
+  text-align: right;
+}
+
+.site-search.search-page-search {
+  margin-top: -6px;
+}
+
+.search-page-content {
+  clear: both;
+}
+
+.archive-results {
+  clear: both;
+  padding-top: 0;
+}
+
+.site-search-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.site-search input,
+.site-search button {
+  border: 1px solid #6fff00;
+  border-radius: 8px;
+  background: #111119;
+  color: #d4ffff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.site-search input {
+  width: 100%;
+  padding: 8px 10px;
+}
+
+.site-search button {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.site-search button:hover {
+  background: #6fff00;
+  color: #111119;
+}
+
+.site-search-status {
+  margin: 6px 0 0;
+  color: #69857f;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .site-search {
+    float: none;
+    width: 100%;
+    margin: 0 0 24px;
+    text-align: left;
+  }
+
+  .site-search.search-page-search {
+    margin-top: 0;
+  }
+}
+
 h4.post-tags {
   color: #51d100;
 }

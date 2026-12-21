@@ -1,0 +1,263 @@
+<div class="site-search {{ include.wrapper_class }}" role="search">
+  <div class="site-search-controls">
+    <input
+      id="{{ include.input_id | default: "site-search-input" }}"
+      type="search"
+      placeholder="{{ include.placeholder | default: "Título, 2026, diciembre, 20, #32 o torvalds,stallman" }}"
+      autocomplete="off"
+      aria-label="{{ include.aria_label | default: "Buscar" }}"
+      aria-describedby="{{ include.status_id | default: "site-search-status" }}"
+    >
+    <button id="{{ include.clear_id | default: "site-search-clear" }}" type="button" hidden>Limpiar</button>
+  </div>
+  <p id="{{ include.status_id | default: "site-search-status" }}" class="site-search-status" aria-live="polite"></p>
+</div>
+
+<script>
+  (function () {
+    function init() {
+    var input = document.getElementById({{ include.input_id | default: "site-search-input" | jsonify }});
+    var clearButton = document.getElementById({{ include.clear_id | default: "site-search-clear" | jsonify }});
+    var status = document.getElementById({{ include.status_id | default: "site-search-status" | jsonify }});
+    var entrySelector = {{ include.entry_selector | default: ".search-entry" | jsonify }};
+    var groupSelector = {{ include.group_selector | default: ".search-group" | jsonify }};
+    var indexSelector = {{ include.index_selector | default: "" | jsonify }};
+    var entries = Array.prototype.slice.call(document.querySelectorAll(entrySelector));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(groupSelector));
+    var indexItems = indexSelector
+      ? Array.prototype.slice.call(document.querySelectorAll(indexSelector))
+      : [];
+    var resultSingular = {{ include.result_singular | default: "resultado" | jsonify }};
+    var resultPlural = {{ include.result_plural | default: "resultados" | jsonify }};
+    var monthAliases = {
+      "enero": "01", "ene": "01", "january": "01", "jan": "01",
+      "febrero": "02", "feb": "02", "february": "02",
+      "marzo": "03", "mar": "03", "march": "03",
+      "abril": "04", "abr": "04", "april": "04", "apr": "04",
+      "mayo": "05", "may": "05",
+      "junio": "06", "jun": "06", "june": "06",
+      "julio": "07", "jul": "07", "july": "07",
+      "agosto": "08", "ago": "08", "august": "08", "aug": "08",
+      "septiembre": "09", "sep": "09", "september": "09",
+      "octubre": "10", "oct": "10", "october": "10",
+      "noviembre": "11", "nov": "11", "november": "11",
+      "diciembre": "12", "dic": "12", "december": "12", "dec": "12"
+    };
+    var monthNames = {
+      "01": ["enero", "january"],
+      "02": ["febrero", "february"],
+      "03": ["marzo", "march"],
+      "04": ["abril", "april"],
+      "05": ["mayo", "may"],
+      "06": ["junio", "june"],
+      "07": ["julio", "july"],
+      "08": ["agosto", "august"],
+      "09": ["septiembre", "september"],
+      "10": ["octubre", "october"],
+      "11": ["noviembre", "november"],
+      "12": ["diciembre", "december"]
+    };
+
+    function normalize(value) {
+      return value
+        .toString()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function getMonthNumber(value) {
+      if (monthAliases[value]) {
+        return monthAliases[value];
+      }
+
+      if (value.length < 3) {
+        return null;
+      }
+
+      var matches = Object.keys(monthNames).filter(function (monthNumber) {
+        return monthNames[monthNumber].some(function (monthName) {
+          return monthName.indexOf(value) === 0;
+        });
+      });
+
+      return matches.length === 1 ? matches[0] : null;
+    }
+
+    function splitSearchGroups(query) {
+      var protectedQuery = query.replace(/#[\d,-]+/g, function (value) {
+        return value.replace(/,/g, "\u001f");
+      });
+
+      return protectedQuery.split(",").map(function (group) {
+        return group
+          .replace(/\u001f/g, ",")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+      });
+    }
+
+    function matchesPageId(pageId, term) {
+      if (term === "#" || term === "#-") {
+        return true;
+      }
+
+      if (/^\#\d+$/.test(term)) {
+        return pageId === term.slice(1);
+      }
+
+      var rangeListMatch = term.match(/^#([\d,-]+)$/);
+      if (rangeListMatch) {
+        var rangeParts = rangeListMatch[1].split(",");
+        var numericPageId = Number(pageId);
+
+        return rangeParts.some(function (rangePart) {
+          if (/^\d+$/.test(rangePart)) {
+            return pageId === rangePart;
+          }
+
+          var rangeMatch = rangePart.match(/^(\d*)-(\d*)$/);
+          if (!rangeMatch) {
+            return false;
+          }
+
+          var hasRangeStart = rangeMatch[1] !== "";
+          var hasRangeEnd = rangeMatch[2] !== "";
+
+          if (!hasRangeStart && !hasRangeEnd) {
+            return true;
+          }
+
+          var rangeStart = hasRangeStart ? Number(rangeMatch[1]) : null;
+          var rangeEnd = hasRangeEnd ? Number(rangeMatch[2]) : null;
+
+          if (rangeStart !== null && rangeEnd !== null) {
+            var rangeMin = Math.min(rangeStart, rangeEnd);
+            var rangeMax = Math.max(rangeStart, rangeEnd);
+            return numericPageId >= rangeMin && numericPageId <= rangeMax;
+          }
+
+          if (rangeStart === null) {
+            return numericPageId <= rangeEnd;
+          }
+
+          return numericPageId >= rangeStart;
+        });
+      }
+
+      return null;
+    }
+
+    function filterEntries() {
+      var query = normalize(input.value);
+      var textGroups = splitSearchGroups(query);
+      var hasTrailingComma = query.slice(-1) === ",";
+      var visibleCount = 0;
+
+      entries.forEach(function (entry) {
+        var searchText = normalize(entry.dataset.search);
+        var matches = textGroups.some(function (terms) {
+          if (terms.length === 0) {
+            return true;
+          }
+
+          return terms.every(function (term) {
+            var parts = term.split(":");
+            var prefix = parts[0];
+            var value = parts.slice(1).join(":");
+
+            if (prefix === "ano" || prefix === "year") {
+              return entry.dataset.year === value;
+            }
+            if (prefix === "mes" || prefix === "month") {
+              return entry.dataset.month === (getMonthNumber(value) || value);
+            }
+            if (prefix === "dia" || prefix === "day") {
+              return entry.dataset.day === value;
+            }
+            if (prefix === "post" || prefix === "numero" || prefix === "number") {
+              return entry.dataset.pageId === value;
+            }
+            var monthNumber = getMonthNumber(term);
+            if (monthNumber) {
+              return entry.dataset.month === monthNumber;
+            }
+            var pageIdMatch = matchesPageId(entry.dataset.pageId, term);
+            if (pageIdMatch !== null) {
+              return pageIdMatch;
+            }
+
+            return searchText.indexOf(term) !== -1;
+          });
+        });
+
+        entry.hidden = !matches;
+        if (matches) {
+          visibleCount += 1;
+        }
+      });
+
+      if (indexItems.length > 0) {
+        var visibleIndexKeys = {};
+        entries.forEach(function (entry) {
+          if (!entry.hidden) {
+            (entry.dataset.indexKeys || "").split("|").forEach(function (key) {
+              if (key) {
+                visibleIndexKeys[key] = true;
+              }
+            });
+          }
+        });
+
+        indexItems.forEach(function (item) {
+          item.hidden = !visibleIndexKeys[item.dataset.indexKey];
+        });
+      }
+
+      groups.sort(function (first, second) {
+        function depth(element) {
+          var value = 0;
+          while (element.parentElement) {
+            value += 1;
+            element = element.parentElement;
+          }
+          return value;
+        }
+        return depth(second) - depth(first);
+      }).forEach(function (group) {
+        var hasVisibleEntry = Array.prototype.some.call(
+          group.querySelectorAll(entrySelector),
+          function (entry) {
+            return !entry.hidden;
+          }
+        );
+        group.hidden = !hasVisibleEntry;
+      });
+
+      clearButton.hidden = query.length === 0;
+      status.textContent = query.length === 0
+        ? ""
+        : hasTrailingComma
+          ? ""
+          : visibleCount + " " + (visibleCount === 1 ? resultSingular : resultPlural);
+    }
+
+    input.addEventListener("input", filterEntries);
+    clearButton.addEventListener("click", function () {
+      input.value = "";
+      filterEntries();
+      input.focus();
+    });
+
+      filterEntries();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  }());
+</script>

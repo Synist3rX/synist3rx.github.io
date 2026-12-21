@@ -6,11 +6,25 @@ description: Lista de Tags.
 page_id: 0
 ---
 
+{% include search-filter.html
+  input_id="tags-search-input"
+  clear_id="tags-search-clear"
+  status_id="tags-search-status"
+  placeholder="Tag1, Tag2, 2026, diciembre, 16, #10,21,26-31"
+  entry_selector=".search-entry"
+  group_selector=".search-group"
+  index_selector=".search-index-entry"
+  wrapper_class="search-page-search"
+  result_singular="resultado encontrado"
+  result_plural="resultados encontrados"
+%}
+
 {% assign site_tags_sort = site.tags | sort %}
+<div class="search-page-content">
 <p class="tabs-textcolor">Tags:</p>
 <ul class="tag-column-list-3">
   {% for tag in site_tags_sort %}
-    <li class="tags-link-mark">
+    <li class="tags-link-mark search-index-entry" data-index-key="{{ tag | first | slugize }}">
       <a href="#{{tag | first }}" class="tags-link-capsule">
         {{ tag | first }}
       </a>
@@ -18,8 +32,9 @@ page_id: 0
   {% endfor %}
 </ul>
 <div><br><hr><br></div>
+</div>
 {% for tag in site_tags_sort %}
-  <div class="tags-group">
+  <div class="tags-group search-group">
     {% capture tag_name %}{{ tag | first }}{% endcapture %}
     <div id="{{ tag_name | slugize }}"><br></div>
     <h2 class="tag-head">
@@ -32,7 +47,15 @@ page_id: 0
       {% for post in site.tags[tag_name] %}
         {% assign post_date = post.date | date: '%s' | plus: 0 %}
         {% if site_time >= post_date or site.debug == true %}
-          <li>
+          <li
+            class="search-entry"
+            data-search="{{ tag_name | downcase }} {{ post.title | downcase }} {{ post.date | date: '%Y %m %d %Y-%m-%d %B %b' | downcase }} post {{ post.page_id }}"
+            data-index-keys="{{ tag_name | slugize }}"
+            data-year="{{ post.date | date: '%Y' }}"
+            data-month="{{ post.date | date: '%m' }}"
+            data-day="{{ post.date | date: '%d' }}"
+            data-page-id="{{ post.page_id }}"
+          >
             <h3>
                 <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}" class="tags-link-capsule tags-link-capsule-content">
                   {{post.title}}
