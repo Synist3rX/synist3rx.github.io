@@ -22,11 +22,24 @@
     var entrySelector = {{ include.entry_selector | default: ".search-entry" | jsonify }};
     var groupSelector = {{ include.group_selector | default: ".search-group" | jsonify }};
     var indexSelector = {{ include.index_selector | default: "" | jsonify }};
+    var paginationSelector = {{ include.pagination_selector | default: "" | jsonify }};
+    var pageSize = Number({{ include.page_size | default: 0 | jsonify }});
+    var currentPage = Number({{ include.current_page | default: 1 | jsonify }});
     var entries = Array.prototype.slice.call(document.querySelectorAll(entrySelector));
-    var groups = Array.prototype.slice.call(document.querySelectorAll(groupSelector));
+    var groups = groupSelector
+      ? Array.prototype.slice.call(document.querySelectorAll(groupSelector))
+      : [];
     var indexItems = indexSelector
       ? Array.prototype.slice.call(document.querySelectorAll(indexSelector))
       : [];
+    var paginationElements = paginationSelector
+      ? Array.prototype.slice.call(document.querySelectorAll(paginationSelector))
+      : [];
+    var paginationOriginalHtml = paginationElements.map(function (element) {
+      return element.innerHTML;
+    });
+    var filterPage = 1;
+    var lastQuery = "";
     var resultSingular = {{ include.result_singular | default: "resultado" | jsonify }};
     var resultPlural = {{ include.result_plural | default: "resultados" | jsonify }};
     var monthAliases = {
@@ -152,6 +165,10 @@
 
     function filterEntries() {
       var query = normalize(input.value);
+      if (query.length > 0 && lastQuery.length === 0) {
+        filterPage = 1;
+      }
+      lastQuery = query;
       var textGroups = splitSearchGroups(query);
       var hasTrailingComma = query.slice(-1) === ",";
       var visibleCount = 0;
@@ -199,6 +216,33 @@
         }
       });
 
+      if (paginationElements.length > 0 && pageSize > 0) {
+        var filteredEntries = entries.filter(function (entry) {
+          return !entry.hidden;
+        });
+        var pageCount = Math.ceil(filteredEntries.length / pageSize);
+
+        if (query.length === 0) {
+          filterPage = currentPage;
+          entries.forEach(function (entry) {
+            entry.hidden = entry.dataset.serverPage !== currentPage.toString();
+          });
+          paginationElements.forEach(function (element, index) {
+            element.hidden = false;
+            element.innerHTML = paginationOriginalHtml[index];
+          });
+        } else {
+          filterPage = Math.min(Math.max(filterPage, 1), Math.max(pageCount, 1));
+          var pageStart = (filterPage - 1) * pageSize;
+          var pageEnd = pageStart + pageSize;
+
+          filteredEntries.forEach(function (entry, index) {
+            entry.hidden = index < pageStart || index >= pageEnd;
+          });
+          renderPagination(pageCount);
+        }
+      }
+
       if (indexItems.length > 0) {
         var visibleIndexKeys = {};
         entries.forEach(function (entry) {
@@ -242,6 +286,66 @@
         : hasTrailingComma
           ? ""
           : visibleCount + " " + (visibleCount === 1 ? resultSingular : resultPlural);
+    }
+
+    function renderPagination(pageCount) {
+      paginationElements.forEach(function (element) {
+        var html = "";
+        var pageInit = Math.max(filterPage - 5, 1);
+        var pageEnd = Math.min(filterPage + 5, pageCount);
+
+        if (pageCount === 1) {
+          element.hidden = false;
+          element.innerHTML =
+            '<span class="pagination-change-mark">&nbsp;&laquo;&nbsp;&lsaquo;&nbsp;</span>' +
+            '<span>1</span>' +
+            '<span class="pagination-change-mark">&nbsp;&rsaquo;&nbsp;&raquo;&nbsp;</span>';
+          return;
+        }
+
+        if (pageCount <= 0) {
+          element.hidden = true;
+          element.innerHTML = "";
+          return;
+        }
+
+        element.hidden = false;
+
+        if (filterPage === 1) {
+          html += '<span class="pagination-change-mark"> &nbsp;&laquo;&nbsp;&lsaquo;&nbsp; </span>';
+        } else {
+          html += '<a class="pagination-change-mark" href="#" data-filter-page="1"> &nbsp;&laquo; </a>';
+          html += '<a class="pagination-change-mark" href="#" data-filter-page="' + (filterPage - 1) + '"> &lsaquo;&nbsp; </a>';
+        }
+
+        for (var page = pageInit; page <= pageEnd; page += 1) {
+          if (page === filterPage) {
+            if (filterPage === pageCount) {
+              html += '<span>' + page + ' </span>';
+            } else {
+              html += '<span>' + page + '</span>';
+            }
+          } else {
+            html += '<a href="#" data-filter-page="' + page + '"> ' + page + ' </a>';
+          }
+        }
+
+        if (filterPage === pageCount) {
+          html += '<span class="pagination-change-mark">&nbsp;&rsaquo;&nbsp;&raquo;&nbsp; </span>';
+        } else {
+          html += '<a class="pagination-change-mark" href="#" data-filter-page="' + (filterPage + 1) + '"> &nbsp;&rsaquo; </a>';
+          html += '<a class="pagination-change-mark" href="#" data-filter-page="' + pageCount + '"> &raquo;&nbsp; </a>';
+        }
+
+        element.innerHTML = html;
+        Array.prototype.forEach.call(element.querySelectorAll("[data-filter-page]"), function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            filterPage = Number(link.dataset.filterPage);
+            filterEntries();
+          });
+        });
+      });
     }
 
     input.addEventListener("input", filterEntries);

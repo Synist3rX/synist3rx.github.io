@@ -5,12 +5,24 @@ description: Blog de Informática y Ciberseguridad
 page_id: 0
 ---
 
+<div class="search-page-content">
 <ul>
   {% assign site_time = site.time | date: '%s' | plus: 0 %}
-  {% for post in paginator.posts %}
+  {% for post in site.posts %}
     {% assign post_date = post.date | date: '%s' | plus: 0 %}
+    {% assign server_page = forloop.index0 | divided_by: site.paginate | plus: 1 %}
     {% if site_time >= post_date or site.debug == true %}
-      <li id="element">
+      <li
+        id="element"
+        class="home-entry"
+        data-search="{{ post.title | downcase }} {{ post.date | date: '%Y %m %d %Y-%m-%d %B %b' | downcase }} post {{ post.page_id }}"
+        data-year="{{ post.date | date: '%Y' }}"
+        data-month="{{ post.date | date: '%m' }}"
+        data-day="{{ post.date | date: '%d' }}"
+        data-page-id="{{ post.page_id }}"
+        data-server-page="{{ forloop.index0 | divided_by: site.paginate | plus: 1 }}"
+        {% if server_page != paginator.page %}hidden{% endif %}
+      >
         <h2>
           <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
             {{ post.title }}
@@ -47,8 +59,9 @@ page_id: 0
           {% assign content = content_clean | truncate: len_content, "" %}
           <p>{{ content }}...</p>
         {% endif %}
+        <br>
       </li>
     {% endif %}
-    <br>
   {% endfor %}
 </ul>
+</div>

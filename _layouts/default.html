@@ -9,6 +9,22 @@
 {% endif %}
   <div id="wrapper">
     {% include header.html %}
+    {% if paginator %}
+      {% include search-filter.html
+        input_id="home-search-input"
+        clear_id="home-search-clear"
+        status_id="home-search-status"
+        placeholder="Título1, Título2, 2026, diciembre, 16, #10,21,26-31"
+        entry_selector=".home-entry"
+        group_selector=""
+        pagination_selector=".pagination"
+        page_size=site.paginate
+        current_page=paginator.page
+        wrapper_class="search-page-search"
+        result_singular="publicación encontrada"
+        result_plural="publicaciones encontradas"
+      %}
+    {% endif %}
     {% include paginator.html %}
     <div class="container">
       <section id="main_content">

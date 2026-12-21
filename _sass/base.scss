@@ -24,6 +24,10 @@ body {
   font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* General & 'Reset' Stuff */
 
 .container {
@@ -219,10 +223,9 @@ h4.archives-head a:hover {
 }
 
 .site-search {
-  float: right;
   width: min(540px, 100%);
-  margin: 6px 0 12px 24px;
-  text-align: right;
+  margin: 6px auto 12px;
+  text-align: center;
 }
 
 .site-search.search-page-search {
@@ -276,9 +279,8 @@ h4.archives-head a:hover {
 
 @media (max-width: 640px) {
   .site-search {
-    float: none;
-    width: 100%;
-    margin: 0 0 24px;
+    width: calc(100% - 24px);
+    margin: 0 auto 24px;
     text-align: left;
   }
 
@@ -679,6 +681,7 @@ a:active, a:focus {
 
 .pagination {
   line-height: 80px;
+  clear: both;
 }
 
 footer {
