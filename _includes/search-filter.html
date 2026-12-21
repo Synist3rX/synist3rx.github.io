@@ -25,6 +25,7 @@
     var paginationSelector = {{ include.pagination_selector | default: "" | jsonify }};
     var pageSize = Number({{ include.page_size | default: 0 | jsonify }});
     var currentPage = Number({{ include.current_page | default: 1 | jsonify }});
+    var pageSizeControl = document.getElementById({{ include.page_size_control_id | default: "" | jsonify }});
     var entries = Array.prototype.slice.call(document.querySelectorAll(entrySelector));
     var groups = groupSelector
       ? Array.prototype.slice.call(document.querySelectorAll(groupSelector))
@@ -38,7 +39,7 @@
     var paginationOriginalHtml = paginationElements.map(function (element) {
       return element.innerHTML;
     });
-    var filterPage = 1;
+    var filterPage = currentPage;
     var lastQuery = "";
     var resultSingular = {{ include.result_singular | default: "resultado" | jsonify }};
     var resultPlural = {{ include.result_plural | default: "resultados" | jsonify }};
@@ -216,13 +217,17 @@
         }
       });
 
+      if (pageSizeControl) {
+        pageSize = Math.max(Number(pageSizeControl.value) || 1, 1);
+      }
+
       if (paginationElements.length > 0 && pageSize > 0) {
         var filteredEntries = entries.filter(function (entry) {
           return !entry.hidden;
         });
         var pageCount = Math.ceil(filteredEntries.length / pageSize);
 
-        if (query.length === 0) {
+        if (query.length === 0 && !pageSizeControl) {
           filterPage = currentPage;
           entries.forEach(function (entry) {
             entry.hidden = entry.dataset.serverPage !== currentPage.toString();
@@ -349,8 +354,17 @@
     }
 
     input.addEventListener("input", filterEntries);
+    if (pageSizeControl) {
+      pageSizeControl.addEventListener("input", function () {
+        filterPage = 1;
+        filterEntries();
+      });
+    }
     clearButton.addEventListener("click", function () {
       input.value = "";
+      if (pageSizeControl) {
+        filterPage = 1;
+      }
       filterEntries();
       input.focus();
     });

@@ -20,10 +20,21 @@
         pagination_selector=".pagination"
         page_size=site.paginate
         current_page=paginator.page
+        page_size_control_id="home-page-size"
         wrapper_class="search-page-search"
         result_singular="publicación encontrada"
         result_plural="publicaciones encontradas"
       %}
+      <div class="home-page-size-control">
+        <label for="home-page-size">Posts por página:</label>
+        <select id="home-page-size">
+          {% assign page_size_options = "3,5,7,10,15,20,30,50" | split: "," %}
+          {% capture current_page_size %}{{ site.paginate }}{% endcapture %}
+          {% for option in page_size_options %}
+            <option value="{{ option }}" {% if option == current_page_size %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
     {% endif %}
     {% include paginator.html %}
     <div class="container">
