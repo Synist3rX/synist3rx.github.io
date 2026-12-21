@@ -3,7 +3,6 @@ title: ¿Qué es el Flujo de Datos Alternativo (ADS)?
 category: Informática
 tags: [Windows, ADS, PowerShell, CMD, Sistemas Operativos]
 date: 2023-05-06 21:00
-show_words: 44
 published: true
 page_id: 22
 ---

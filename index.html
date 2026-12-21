@@ -46,18 +46,29 @@ page_id: 0
         {% if post.description %}
           <p>{{ post.description }}</p>
         {% else %}
-          {% assign truncatewords = 64 %}
-          {% if post.show_words %}
-            {% assign truncatewords = post.show_words %}
-          {% endif %}
-          {% assign content_clean = post.content | strip_html | truncatewords: truncatewords, "" %}
-          {% assign endswith_special_char = content_clean | endswith: ".", ",", ":", ";" %}
-          {% assign len_content = content_clean | size %}
-          {% if endswith_special_char %}
-            {% assign len_content = content_clean | size | minus: 1 %}
-          {% endif %}
-          {% assign content = content_clean | truncate: len_content, "" %}
-          <p>{{ content }}...</p>
+          {% assign summary_target = 64 %}
+          {% assign content_clean = post.content | strip_html | truncatewords: 100, "" | replace: ": ", ". " %}
+          {% assign sentence_parts = content_clean | split: ". " %}
+          {% assign summary_finished = false %}
+          {% assign summary_words = "" %}
+          {% assign summary_word_count = 0 %}
+          {% for sentence in sentence_parts %}
+            {% unless summary_finished %}
+              {% if summary_words == "" %}
+                {% assign summary_words = sentence %}
+              {% else %}
+                {% assign summary_words = summary_words | append: " " | append: sentence %}
+              {% endif %}
+              {% assign summary_word_count = summary_words | split: " " | size %}
+              {% if summary_word_count >= 40 %}
+                {% assign summary_finished = true %}
+              {% endif %}
+            {% endunless %}
+          {% endfor %}
+          {% unless summary_finished %}
+            {% assign summary_words = content_clean | truncatewords: summary_target, "" %}
+          {% endunless %}
+          <p>{{ summary_words | strip }}...</p>
         {% endif %}
         <br>
       </li>

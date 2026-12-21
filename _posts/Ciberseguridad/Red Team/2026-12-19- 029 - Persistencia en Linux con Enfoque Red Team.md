@@ -3,7 +3,6 @@ title: "Persistencia en Linux con Enfoque Red Team"
 categories: [Ciberseguridad, Red Team]
 tags: [Linux, Persistencia, Post Explotación, OpSec]
 date: 2026-12-19 21:00
-show_words: 85
 published: true
 page_id: 29
 ---

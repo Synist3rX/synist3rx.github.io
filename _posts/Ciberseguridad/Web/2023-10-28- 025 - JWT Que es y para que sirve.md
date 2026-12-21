@@ -3,7 +3,6 @@ title: "JWT: ¿Qué es y para qué sirve?"
 categories: Ciberseguridad Web
 tags: JWT Tokens Autenticación Seguridad API
 date: 2023-10-28 21:00
-show_words: 66
 published: true
 page_id: 25
 ---

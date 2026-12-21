@@ -3,7 +3,6 @@ title: "Escalada de Privilegios en Linux con Enfoque Red Team"
 categories: [Ciberseguridad, Red Team]
 tags: [Linux, Escalada, Post Explotación, OpSec]
 date: 2026-12-18 21:00
-show_words: 84
 published: true
 page_id: 28
 ---

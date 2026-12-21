@@ -4,7 +4,6 @@ category: Programación
 permalink: /informática/024-MongoDB-Que-es-y-como-funciona
 tags: [MongoDB, Bases de Datos, NoSQL, Tutorial]
 date: 2023-10-21 21:00
-show_words: 85
 published: true
 page_id: 24
 ---

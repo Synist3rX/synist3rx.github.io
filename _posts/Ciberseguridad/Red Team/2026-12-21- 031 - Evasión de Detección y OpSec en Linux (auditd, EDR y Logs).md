@@ -3,7 +3,6 @@ title: "Evasión de Detección y OpSec en Linux (auditd, EDR y Logs)"
 categories: [Ciberseguridad, Red Team]
 tags: Linux OpSec Evasión Defensa
 date: 2026-12-21 21:00
-show_words: 61
 published: true
 page_id: 31
 ---
