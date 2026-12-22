@@ -53,13 +53,13 @@ vault_groups:
 <ul class="collection-index">
   {% for group in page.vault_groups %}
     <li class="categories-link-mark search-index-entry" data-index-key="{{ group.title | slugize }}">
-      <a href="#{{ group.title }}" class="categories-link-capsule">
+      <a href="#{{ group.title | slugize }}" class="categories-link-capsule">
         {{ group.title }}
       </a>
       <ul>
         {% for collection in group.collections %}
           <li class="categories-link-mark search-index-entry" data-index-key="{{ collection.title | slugize }}">
-            <a href="#{{ collection.title }}" class="categories-link-capsule">
+            <a href="#{{ collection.title | slugize }}" class="categories-link-capsule">
               {{ collection.title }}
             </a>
           </li>
@@ -68,6 +68,54 @@ vault_groups:
     </li>
   {% endfor %}
 </ul>
+<script>
+  (function () {
+    function highlightSelectedCollection() {
+      var selectedElements = document.querySelectorAll(
+        ".category-head.is-selected, .categories-link-mark.is-selected"
+      );
+      for (var i = 0; i < selectedElements.length; i++) {
+        selectedElements[i].classList.remove("is-selected");
+        selectedElements[i].querySelector("a").removeAttribute("aria-current");
+      }
+
+      var collectionSlug = decodeURIComponent(window.location.hash.slice(1));
+      if (!collectionSlug) {
+        return;
+      }
+
+      var target = document.getElementById(collectionSlug);
+      var selectedHeading = target && target.nextElementSibling;
+      var indexEntries = document.querySelectorAll("[data-index-key]");
+      var selectedIndex = null;
+
+      for (var i = 0; i < indexEntries.length; i++) {
+        if (indexEntries[i].dataset.indexKey === collectionSlug) {
+          selectedIndex = indexEntries[i];
+          break;
+        }
+      }
+
+      if (selectedHeading && selectedHeading.classList.contains("category-head")) {
+        selectedHeading.classList.add("is-selected");
+        selectedHeading.querySelector("a").setAttribute("aria-current", "true");
+      } else {
+        selectedHeading = null;
+      }
+      if (selectedIndex) {
+        selectedIndex.classList.add("is-selected");
+        selectedIndex.querySelector("a").setAttribute("aria-current", "true");
+      }
+    }
+
+    window.addEventListener("hashchange", highlightSelectedCollection);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", highlightSelectedCollection);
+    } else {
+      highlightSelectedCollection();
+    }
+  })();
+</script>
 
 <div><br><hr><br></div>
 </div>
@@ -75,17 +123,17 @@ vault_groups:
 {% assign site_time = site.time | date: '%s' | plus: 0 %}
 {% for group in page.vault_groups %}
   <div class="category-group search-group">
-    <div id="{{ group.title }}"><br></div>
+    <div id="{{ group.title | slugize }}"><br></div>
     <h2 class="category-head">
-      <a href="#{{ group.title }}" class="categories-link-capsule categories-link-capsule-title">
+      <a href="#{{ group.title | slugize }}" class="categories-link-capsule categories-link-capsule-title">
         {{ group.title }}
       </a>
     </h2>
     {% for collection in group.collections %}
       <div class="search-group">
-        <div id="{{ collection.title }}"><br></div>
+        <div id="{{ collection.title | slugize }}"><br></div>
         <h3 class="category-head">
-          <a href="#{{ collection.title }}" class="categories-link-capsule categories-link-capsule-title">
+          <a href="#{{ collection.title | slugize }}" class="categories-link-capsule categories-link-capsule-title">
             {{ collection.title }}
           </a>
         </h3>

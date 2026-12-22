@@ -25,12 +25,66 @@ page_id: 0
 <ul class="tag-column-list-2">
   {% for category in site_categories_sort %}
     <li class="categories-link-mark search-index-entry" data-index-key="{{ category | first | slugize }}">
-      <a href="#{{category | first }}" class="categories-link-capsule">
+      <a href="#{{ category | first | slugize }}" class="categories-link-capsule">
         {{category | first }}
       </a>
     </li>
   {% endfor %}
 </ul>
+<script>
+  (function () {
+    var selectedHeading;
+    var selectedIndex;
+
+    function highlightSelectedCategory() {
+      if (selectedHeading) {
+        selectedHeading.classList.remove("is-selected");
+        selectedHeading.querySelector("a").removeAttribute("aria-current");
+      }
+      if (selectedIndex) {
+        selectedIndex.classList.remove("is-selected");
+        selectedIndex.querySelector("a").removeAttribute("aria-current");
+      }
+
+      var categorySlug = decodeURIComponent(window.location.hash.slice(1));
+      if (!categorySlug) {
+        selectedHeading = null;
+        selectedIndex = null;
+        return;
+      }
+
+      var target = document.getElementById(categorySlug);
+      selectedHeading = target && target.nextElementSibling;
+      selectedIndex = null;
+      var indexEntries = document.querySelectorAll("[data-index-key]");
+
+      for (var i = 0; i < indexEntries.length; i++) {
+        if (indexEntries[i].dataset.indexKey === categorySlug) {
+          selectedIndex = indexEntries[i];
+          break;
+        }
+      }
+
+      if (selectedHeading && selectedHeading.classList.contains("category-head")) {
+        selectedHeading.classList.add("is-selected");
+        selectedHeading.querySelector("a").setAttribute("aria-current", "true");
+      } else {
+        selectedHeading = null;
+      }
+      if (selectedIndex) {
+        selectedIndex.classList.add("is-selected");
+        selectedIndex.querySelector("a").setAttribute("aria-current", "true");
+      }
+    }
+
+    window.addEventListener("hashchange", highlightSelectedCategory);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", highlightSelectedCategory);
+    } else {
+      highlightSelectedCategory();
+    }
+  })();
+</script>
 <div><br><hr><br></div>
 </div>
 {% for category in site_categories_sort %}
