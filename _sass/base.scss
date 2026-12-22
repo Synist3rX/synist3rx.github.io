@@ -464,6 +464,18 @@ article ul.collection-index ul {
   background-color: #001212;
 }
 
+.tags-link-mark.is-selected a {
+  background-color: #22223a;
+  color: #b7ffff;
+  box-shadow: 0 0 4px #63c0f5;
+}
+
+.tag-head.is-selected a {
+  background-color: #001212;
+  color: #6fff00;
+  box-shadow: 0 0 8px rgba(111, 255, 0, 0.65);
+}
+
 .categories-link-capsule-content,
 .tags-link-capsule-content {
   background-color: #202035;
