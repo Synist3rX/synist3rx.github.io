@@ -2,15 +2,16 @@
 
 ## Archivo
 
-**Publicaciones: *32***
-* **2026: *7***
+**Publicaciones: *35***
+* **2026: *10***
 * **2023: *8***
 * **2022: *17***
 
-*Nota: las publicaciones futuras aparecerán por las noches.*
-
 ### 2026
 
+* **#035 - *25 Dec 2026* - [OverTheWire: Bandit (Niveles 21 al 33)](https://synist3rx.github.io/ciberseguridad/wargames/035-OverTheWire-Bandit-(Niveles-21-al-33))**
+* **#034 - *24 Dec 2026* - [OverTheWire: Bandit (Niveles 11 al 20)](https://synist3rx.github.io/ciberseguridad/wargames/034-OverTheWire-Bandit-(Niveles-11-al-20))**
+* **#033 - *23 Dec 2026* - [OverTheWire: Bandit (Niveles 0 al 10)](https://synist3rx.github.io/ciberseguridad/wargames/033-OverTheWire-Bandit-(Niveles-0-al-10))**
 * **#032 - *22 Dec 2026* - [OverTheWire: Leviathan (Completo)](https://synist3rx.github.io/ciberseguridad/wargames/032-OverTheWire-Leviathan-(Completo))**
 * **#031 - *21 Dec 2026* - [Evasión de Detección y OpSec en Linux (auditd, EDR y Logs)](https://synist3rx.github.io/ciberseguridad/red%20team/031-Evasi%C3%B3n-de-Detecci%C3%B3n-y-OpSec-en-Linux-(auditd,-EDR-y-Logs))**
 * **#030 - *20 Dec 2026* - [Movimiento Lateral y Pivoting en Redes Linux](https://synist3rx.github.io/ciberseguridad/red%20team/030-Movimiento-Lateral-y-Pivoting-en-Redes-Linux)**

@@ -2,7 +2,7 @@
 title: "OverTheWire: Leviathan (Completo)"
 categories: [Ciberseguridad, Wargames]
 tags: [OverTheWire, Leviathan, Linux, Writeup, Ingeniería Inversa, gdb]
-date: 2026-12-22 21:00
+date: 2026-12-22
 published: true
 page_id: 32
 ---
@@ -29,6 +29,7 @@ En este *writeup* cubrimos los 8 niveles (`leviathan0` a `leviathan7`) combinand
 | **Servidor SSH** | `leviathan.labs.overthewire.org` (Puerto `2223`) |
 | **Acceso inicial** | Usuario: `leviathan0` / Contraseña: `leviathan0` |
 | **Ruta de contraseñas** | `/etc/leviathan_pass/leviathanX` |
+| **Nota de laboratorio** | Evitar dejar archivos temporales en `~`; usar `/tmp` o `mktemp -d` cuando haga falta |
 
 * **Análisis dinámico:** `ltrace`, `gdb`.
 
