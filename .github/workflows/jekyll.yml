@@ -5,13 +5,10 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  schedule:
-    - cron: "30 0 * * *"
-  workflow_dispatch:
 
 jobs:
   build:
-    if: github.event_name != 'schedule'
+
     runs-on: ubuntu-latest
 
     steps:
@@ -26,15 +23,3 @@ jobs:
         "chmod -R 777 /srv/jekyll \
         && bundle install \
         && bundle exec jekyll build"
-
-  request-pages-build:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-
-    steps:
-    - name: Request a GitHub Pages build
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
