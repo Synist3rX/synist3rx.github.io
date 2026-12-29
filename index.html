@@ -46,8 +46,8 @@ page_id: 0
         {% if post.description %}
           <p>{{ post.description }}</p>
         {% else %}
-          {% assign summary_target = 64 %}
-          {% assign content_clean = post.content | strip_html | truncatewords: 100, "" | replace: ": ", ". " %}
+          {% assign summary_target = 72 %}
+          {% assign content_clean = post.content | strip_html | truncatewords: 128, "" | replace: ": ", ". " %}
           {% assign sentence_parts = content_clean | split: ". " %}
           {% assign summary_finished = false %}
           {% assign summary_words = "" %}
@@ -60,7 +60,7 @@ page_id: 0
                 {% assign summary_words = summary_words | append: " " | append: sentence %}
               {% endif %}
               {% assign summary_word_count = summary_words | split: " " | size %}
-              {% if summary_word_count >= 40 %}
+              {% if summary_word_count >= 64 %}
                 {% assign summary_finished = true %}
               {% endif %}
             {% endunless %}

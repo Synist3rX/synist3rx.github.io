@@ -2,13 +2,14 @@
 
 ## Archivo
 
-**Publicaciones: *35***
-* **2026: *10***
+**Publicaciones: *36***
+* **2026: *11***
 * **2023: *8***
 * **2022: *17***
 
 ### 2026
 
+* **#036 - *29 Dec 2026* - [Nmap Avanzado: Temporizado, NSE, Evasión y Salidas Estructuradas](https://synist3rx.github.io/ciberseguridad/red%20team/036-Nmap-Avanzado-Temporizado-NSE-Evasion-y-Salidas-Estructuradas)**
 * **#035 - *25 Dec 2026* - [OverTheWire: Bandit (Niveles 21 al 33)](https://synist3rx.github.io/ciberseguridad/wargames/035-OverTheWire-Bandit-(Niveles-21-al-33))**
 * **#034 - *24 Dec 2026* - [OverTheWire: Bandit (Niveles 11 al 20)](https://synist3rx.github.io/ciberseguridad/wargames/034-OverTheWire-Bandit-(Niveles-11-al-20))**
 * **#033 - *23 Dec 2026* - [OverTheWire: Bandit (Niveles 0 al 10)](https://synist3rx.github.io/ciberseguridad/wargames/033-OverTheWire-Bandit-(Niveles-0-al-10))**
