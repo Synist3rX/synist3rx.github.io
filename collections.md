@@ -8,7 +8,8 @@ vault_groups:
   - title: "RedVault"
     collections:
       - title: "Especialización en Linux para Red Team"
-        ids: [26, 27, 28, 29, 30, 31]
+        ids: [26, 27, 28, 29, 30, 31,
+              36, 37, 38, 39, 40]
       - title: "OverTheWire Writeups"
         ids: [32, 33, 34, 35]
   - title: "LinuxPath"
