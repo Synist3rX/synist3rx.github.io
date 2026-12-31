@@ -2,14 +2,15 @@
 
 ## Archivo
 
-**Publicaciones: *40***
-* **2027: *3***
+**Publicaciones: *41***
+* **2027: *4***
 * **2026: *12***
 * **2023: *8***
 * **2022: *17***
 
 ### 2027
 
+* **#041 - *04 Ene 2027* - [Escapes en Contenedores Modernos: cgroup v2, core_pattern y Límites de Seccomp](https://synist3rx.github.io/ciberseguridad/red%20team/041-Escapes-en-Contenedores-Modernos)**
 * **#040 - *03 Ene 2027* - [Escapes de Contenedores y Namespaces en Linux: de cap_sys_admin a cgroups y eBPF](https://synist3rx.github.io/ciberseguridad/red%20team/040-Escapes-de-Contenedores-y-Namespaces-en-Linux)**
 * **#039 - *02 Ene 2027* - [Abuso de Capabilities de Linux y Namespaces en Escalada de Privilegios](https://synist3rx.github.io/ciberseguridad/red%20team/039-Abuso-de-Capabilities-de-Linux-y-Namespaces-en-Escalada-de-Privilegios)**
 * **#038 - *01 Ene 2027* - [Abuso de Sockets Unix e IPC Local en Linux: Cuando No Hay Puertos Abiertos](https://synist3rx.github.io/ciberseguridad/red%20team/038-Abuso-de-Sockets-Unix-e-IPC-Local-en-Linux)**
