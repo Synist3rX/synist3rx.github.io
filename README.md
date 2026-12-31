@@ -11,9 +11,9 @@
 ### 2027
 
 * **#046 - *09 Ene 2027* - [Pivoting y Túneles Avanzados en Linux: ligolo-ng, chisel y socat frente a SSH](https://synist3rx.github.io/ciberseguridad/red%20team/046-Pivoting-y-Tuneles-Avanzados-en-Linux)**
-* **#045 - *08 Ene 2027* - [Enumeración y Abuso de Servicios Internos en Linux: NFS, SMB, SNMP y Redis](https://synist3rx.github.io/ciberseguridad/red%20team/045-Enumeracion-y-Abuso-de-Servicios-Internos-en-Linux-NFS-SMB-SNMP-y-Redis)**
+* **#045 - *08 Ene 2027* - [Enumeración y Abuso de Servicios Internos en Linux: NFS, SMB, SNMP y Redis](https://synist3rx.github.io/ciberseguridad/red%20team/045-Enumeracion-y-Abuso-de-Servicios-Internos-en-Linux)**
 * **#044 - *07 Ene 2027* - [Hijacking de Ejecución en Linux: LD_PRELOAD, RPATH/RUNPATH y Abuso de Carga Dinámica](https://synist3rx.github.io/ciberseguridad/red%20team/044-Hijacking-de-Ejecucion-en-Linux)**
-* **#043 - *06 Ene 2027* - [Abuso de cron y systemd Timers en Linux: Más Allá de la Persistencia Básica](https://synist3rx.github.io/ciberseguridad/red%20team/043-Abuso-de-cron-y-systemd-Timers-en-Linux-Mas-Alla-de-la-Persistencia-Basica)**
+* **#043 - *06 Ene 2027* - [Abuso de cron y systemd Timers en Linux: Más Allá de la Persistencia Básica](https://synist3rx.github.io/ciberseguridad/red%20team/043-Abuso-de-cron-y-systemd-Timers-en-Linux)**
 * **#042 - *05 Ene 2027* - [Evasión de Restricted Shells en Linux: De rbash y lshell a Ejecución Completa](https://synist3rx.github.io/ciberseguridad/red%20team/042-Evasion-de-Restricted-Shells-en-Linux)**
 * **#041 - *04 Ene 2027* - [Escapes en Contenedores Modernos: cgroup v2, core_pattern y Límites de Seccomp](https://synist3rx.github.io/ciberseguridad/red%20team/041-Escapes-en-Contenedores-Modernos)**
 * **#040 - *03 Ene 2027* - [Escapes de Contenedores y Namespaces en Linux: de cap_sys_admin a cgroups y eBPF](https://synist3rx.github.io/ciberseguridad/red%20team/040-Escapes-de-Contenedores-y-Namespaces-en-Linux)**
