@@ -1,5 +1,7 @@
 User-agent: *
-Disallow: /contact.html
+Disallow: /About
 
 User-agent: Twitterbot
 Disallow:
+
+Sitemap: https://synist3rx.github.io/sitemap.xml

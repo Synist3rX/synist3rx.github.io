@@ -186,7 +186,7 @@ Nos autenticamos como `bandit14` usando `-i sshkey.private` para leer `/etc/band
 
 ### 3. Lección del Nivel
 
-La autenticación SSH con clave privada es estándar en entornos reales; comprometer una clave sin *passphrase* equivale a acceso directo al usuario destino.
+La autenticación SSH con clave privada es estándar en entornos reales; una clave sin *passphrase* que queda disponible para un usuario permite autenticarse como el destino sujeto a las opciones configuradas en `authorized_keys`.
 
 <br>
 
@@ -242,7 +242,7 @@ Al establecer el túnel SSL/TLS con `ncat --ssl` y enviar la credencial de `band
 ### 2. `nc` vs. `ncat`
 
 * **`nc` (*Netcat* clásico):** Herramienta tradicional de red para leer y escribir datos sobre conexiones TCP o UDP en texto plano. Aunque existen variantes (como *netcat-openbsd* o *GNU netcat*), el `nc` clásico no ofrece soporte nativo directo y uniforme para túneles SSL/TLS como bandera estándar de conexión cifrada.
-* **`ncat` (suite *Nmap*):** Implementación moderna y reescrita de Netcat que incorpora funciones avanzadas como cifrado nativo SSL/TLS (`--ssl`), control de acceso por IP, *broker* de chat, *proxying* y autenticación, lo que permite conectarse directamente a servicios TLS sin depender de envoltorios externos.
+* **`ncat` (suite *Nmap*):** Implementación moderna de Netcat que incorpora funciones avanzadas como cifrado SSL/TLS (`--ssl`), control de acceso por IP, *broker* de chat, *proxying* y autenticación. Permite conectarse directamente a servicios TLS sin envolver `nc` con otra herramienta.
 
 ### 3. Lección del nivel
 
@@ -376,7 +376,7 @@ Cuando pasamos un comando directamente en la línea de `ssh` (en lugar de abrir 
 -rw-r-----   1 bandit19 bandit18   33 Oct 25 13:37 readme
 ```
 
-Para leer `readme` y obtener la contraseña de `bandit19`, podemos ejecutarlo directamente o solicitar una `bash` con la bandera `-p`:
+Para leer `readme` y obtener la contraseña de `bandit19`, podemos ejecutar `cat` directamente o solicitar una `bash` con la bandera `-p`:
 
 * **Opción 1 (ejecución directa de `cat readme` vía SSH):**
 

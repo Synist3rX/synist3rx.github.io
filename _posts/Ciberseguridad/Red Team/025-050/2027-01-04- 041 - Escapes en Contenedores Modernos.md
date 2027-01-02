@@ -11,7 +11,7 @@ page_id: 41
 {% assign _039_capabilities_namespaces = site.posts | where: "page_id", 39 | first %}
 {% assign _040_escapes_contenedores_namespaces = site.posts | where: "page_id", 40 | first %}
 
-En <a href="{{ _040_escapes_contenedores_namespaces.url }}" target="_blank" rel="noopener noreferrer">Escapes de Contenedores y Namespaces en Linux</a> cubrimos el arco clásico: `cap_sys_admin`, *ambient capabilities* y el abuso de `release_agent` en **cgroup v1**. Sin embargo, si hoy auditas un host Debian 12+, Ubuntu 22.04+, Fedora o un nodo Kubernetes reciente, lo más probable es que ese vector clásico **ya no exista**.
+En <a href="{{ _040_escapes_contenedores_namespaces.url }}" target="_blank" rel="noopener noreferrer">Escapes de Contenedores y Namespaces en Linux</a> cubrimos el arco clásico: `cap_sys_admin`, *ambient capabilities* y el abuso de `release_agent` en **cgroup v1**. Sin embargo, en hosts modernos que usan **cgroup v2**, ese vector clásico no existe.
 
 Este artículo funciona como la continuación directa en entornos modernos: qué cambia estructuralmente al pasar a **cgroup v2**, cómo opera por dentro el vector de **`/proc/sys/kernel/core_pattern`**, cómo evaluar los límites reales de **`seccomp`** desde dentro del contenedor y cómo construir detección de alta fidelidad con **`auditd`** y **`eBPF`**.
 
@@ -103,11 +103,11 @@ Aunque `release_agent` desapareció, un contenedor con **`--privileged`**, **`CA
 
 ## 3. Abuso de `/proc/sys/kernel/core_pattern`: ejecución en el host sin `release_agent`
 
-Cuando un contenedor no tiene `cgroup v1` pero sí cuenta con escritura sobre **`/proc/sys/kernel/core_pattern`** (por ejemplo, un montaje de `procfs` sin restricciones, un contenedor privilegiado o un fallo de permisos sobre `sysctl`), existe un mecanismo del propio kernel muy directo: el **manejador de *core dumps***.
+Cuando un contenedor cuenta con escritura sobre **`/proc/sys/kernel/core_pattern`** (por ejemplo, un montaje de `procfs` sin restricciones o una configuración privilegiada), existe un mecanismo del propio kernel que puede ejecutar un manejador de *core dumps*. Es una exposición de alto impacto y no debe confundirse con una configuración normal de contenedores.
 
 ### Cómo funciona internamente
 
-Normalmente, `core_pattern` define el nombre del archivo donde se vuelca la memoria de un proceso que falla (*crash*), usando especificadores como `%p` (PID), `%e` (nombre del ejecutable) o `%u` (UID). Sin embargo, si el contenido de `core_pattern` empieza con el carácter pipe **`|`**, **el kernel utiliza `call_usermodehelper()` para ejecutar ese comando con privilegios de `root` directamente en el contexto (y *namespaces*) del host** cada vez que cualquier proceso sufre un *crash* fatal (por ejemplo, al recibir `SIGSEGV`).
+Normalmente, `core_pattern` define el nombre del archivo donde se vuelca la memoria de un proceso que falla (*crash*), usando especificadores como `%p` (PID), `%e` (nombre del ejecutable) o `%u` (UID). Sin embargo, si el contenido empieza con el carácter pipe **`|`**, el kernel puede invocar un manejador mediante `call_usermodehelper()` cuando ocurre un fallo. El programa resultante se ejecuta con privilegios elevados y en un contexto administrado por el kernel; la ruta usada debe existir en el espacio de archivos visible por ese manejador.
 
 ```text
 [Proceso en contenedor] --(SIGSEGV)--> [Kernel Linux] --(lee |cmd en core_pattern)--> [Ejecuta cmd como root en el HOST]
@@ -115,8 +115,8 @@ Normalmente, `core_pattern` define el nombre del archivo donde se vuelca la memo
 
 ### Condiciones necesarias (y por qué falla en contenedores endurecidos)
 
-1. Permiso de **escritura** sobre `/proc/sys/kernel/core_pattern` (en contenedores estándar con Docker/containerd, `/proc/sys` se monta como **solo lectura**).
-2. Conocer la **ruta real en el host** del *script* o binario que se quiere ejecutar (en contenedores basados en `overlay2`, suele encontrarse consultando `upperdir=` dentro de `/proc/self/mountinfo`).
+1. Permiso de **escritura** sobre `/proc/sys/kernel/core_pattern` (en contenedores estándar con Docker/containerd, `/proc/sys` se monta como **solo lectura** y el sysctl suele estar protegido por el namespace de usuario).
+2. Conocer la **ruta real en el host** del *script* o binario que se quiere ejecutar (en contenedores basados en `overlay2`, puede encontrarse consultando `upperdir=` dentro de `/proc/self/mountinfo`).
 
 ### Verificación paso a paso en laboratorio
 
@@ -173,7 +173,7 @@ Seccomp_filters:  1
 
 No necesitas intentar un exploit completo para saber si un filtro está funcionando: basta con probar una llamada inofensiva que devuelva **`EPERM`** (bloqueada por *seccomp* o falta de privilegios) frente a **`EINVAL`/`ENOENT`** (el kernel sí recibió la *syscall*, lo que significa que *seccomp* no la bloqueó):
 
-* Si `unshare -r` devuelve `Operation not permitted` inmediatamente en un contenedor con *capabilities*, es muy probable que `seccomp` (o `AppArmor`) esté interceptando la *syscall*.
+* Si `unshare -r` devuelve `Operation not permitted` inmediatamente en un contenedor con *capabilities*, puede indicar que `seccomp`, `AppArmor` o la falta de una capacidad requerida están bloqueando la operación. La interpretación debe contrastarse con el perfil aplicado y con una prueba controlada de la misma llamada.
 
 ### Por qué `seccomp` no es una bala de plata
 

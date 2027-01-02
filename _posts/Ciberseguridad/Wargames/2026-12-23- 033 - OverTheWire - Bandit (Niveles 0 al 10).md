@@ -51,7 +51,7 @@ Antes de entrar en ingeniería inversa con `gdb` o explotación de binarios SUID
 
 * **Consulta de documentación:** Ante un comando desconocido, revisar su manual con `man <comando>` (navegación con `/` y salida con `q`) o `help <comando>` si es un *built-in* de la <a href="{{ _001_shell.url }}">shell</a> (`cd`, `export`, etc.).
 
-* **Persistencia de credenciales:** Las contraseñas de cada nivel no se guardan automáticamente y pueden rotar periódicamente, por lo que conviene almacenarlas localmente junto con las notas técnicas.
+* **Persistencia de credenciales:** Las contraseñas de cada nivel no se guardan automáticamente y pueden cambiar; en una prueba local conviene registrar cada credencial junto con las notas técnicas.
 
 * **Nota para máquinas virtuales (NAT):** Si ocurre un error de tipo *"broken pipe"* al conectar por SSH desde una VM en modo NAT, añadir `IPQoS throughput` en `/etc/ssh/ssh_config` o cambiar el adaptador de red a modo puente (*Bridged*).
 

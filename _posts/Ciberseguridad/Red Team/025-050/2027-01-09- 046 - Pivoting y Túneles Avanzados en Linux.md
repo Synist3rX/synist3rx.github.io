@@ -58,7 +58,7 @@ El proxy SOCKS5 con `ssh -D 1080` funciona muy bien para tráfico HTTP/TCP puntu
 
 ## 2. `ligolo-ng`: enrutamiento nativo de subredes (sin `proxychains`)
 
-**`ligolo-ng`** crea una interfaz virtual **`TUN`** en tu máquina atacante y transporta el tráfico TCP/UDP/ICMP a través de un agente ligero ejecutado en el host pivote. **No requiere privilegios de `root` en el host comprometido.**
+**`ligolo-ng`** crea una interfaz virtual **`TUN`** en tu máquina atacante y transporta el tráfico TCP/UDP/ICMP a través de un agente ligero ejecutado en el host pivote. El agente no requiere `root` para sus operaciones básicas, pero la máquina atacante sí necesita crear y administrar la interfaz TUN y las rutas.
 
 ```bash
 # En tu máquina atacante: crear la interfaz TUN y levantar el proxy
@@ -124,7 +124,7 @@ Si comprometes `172.16.10.15` y descubres que tiene acceso a una tercera red ais
 
 ## 4. `chisel`: túneles inversos sobre HTTP/WebSockets
 
-Cuando el *firewall* saliente inspecciona protocolos o solo permite tráfico web (`80`/`443`), **`chisel`** encapsula túneles TCP/SOCKS dentro de conexiones HTTP/WebSockets cifradas:
+Cuando el *firewall* saliente inspecciona protocolos o solo permite tráfico web (`80`/`443`), **`chisel`** encapsula túneles TCP/SOCKS dentro de conexiones HTTP/WebSockets. El cifrado depende de cómo se configure el transporte: puede usar HTTPS/TLS o, si se configura un transporte HTTP sin TLS, el tráfico no estará cifrado end-to-end.
 
 ```bash
 # En tu máquina atacante: levantar el servidor en modo reverse con autenticación
@@ -167,7 +167,7 @@ La opción `reuseaddr` evita errores de *address already in use* al reiniciar el
 
 ## 6. Detección en red (`auditd` / NetFlow / Zeek) y *hardening*
 
-Como repasamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, todo túnel deja patrones observables tanto en el host como en la red:
+Como repasamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, los túneles pueden dejar patrones observables tanto en el host como en la red:
 
 * **Conexiones persistentes salientes de larga duración:** especialmente desde servidores que normalmente no inician sesiones externas o hacia puertos no estándar (`11601`, `8443`).
 * **Tráfico *east-west* anómalo:** un único host pivote abriendo conexiones TCP/UDP hacia decenas de IPs internas distintas en pocos segundos (patrón típico de escaneo enrutado).
@@ -179,6 +179,10 @@ Como repasamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de D
 # Detectar ejecuciones desde directorios temporales (donde suelen subirse agentes)
 -a always,exit -F arch=b64 -S execve -F dir=/tmp -k exec_from_tmp
 -a always,exit -F arch=b64 -S execve -F dir=/dev/shm -k exec_from_shm
+
+# Tambien podría ser con:
+-w /tmp/ -p x -k exec_from_tmp
+-w /dev/shm/ -p x -k exec_from_shm
 ```
 
 **Contramedidas clave:** segmentación estricta de red entre VLANs, *egress filtering* por host (solo puertos/destinos estrictamente necesarios), monitoreo de flujos internos (NetFlow / Zeek) y alertas sobre creación inesperada de *sockets* en escucha (`ss -tulpn`).

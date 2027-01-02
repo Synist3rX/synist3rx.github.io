@@ -14,7 +14,7 @@ page_id: 42
 
 Al conseguir acceso inicial a un servidor bastión, un entorno de soporte o un laboratorio endurecido, es frecuente caer en una **Restricted Shell** (`rbash`, `rksh`, `rzsh` o *wrappers* en Python como `lshell`). Intentas ejecutar `cd /tmp`, invocar `/bin/sh` o redirigir salida con `>` y el sistema devuelve un error inmediato.
 
-Sin embargo, una *restricted shell* rara vez es un límite de seguridad real: **la restricción solo vive dentro del proceso de la shell actual**. En cuanto ejecutas un binario permitido capaz de invocar `execve()` o `system()`, el proceso hijo arranca en un entorno completamente normal. En este manual de campo analizamos cómo restringen realmente estos entornos, las técnicas de escape organizadas por categoría, su huella en logs y por qué no deben usarse como única barrera defensiva.
+Sin embargo, una *restricted shell* rara vez debe considerarse un límite de seguridad autónomo: **sus restricciones pertenecen al proceso de la shell**. Si un binario permitido puede invocar `execve()` o `system()`, el proceso hijo puede no heredar todas esas restricciones. En este manual de campo analizamos cómo funcionan estos entornos, las técnicas de escape organizadas por categoría, su huella en logs y por qué no deben usarse como única barrera defensiva.
 
 > **Aviso de laboratorio:** Todas las pruebas y comandos de este artículo deben ejecutarse únicamente en entornos propios, laboratorios controlados o sistemas con autorización explícita por escrito.
 
@@ -49,7 +49,7 @@ No todas las shells restringidas funcionan igual. Entender su mecanismo interno 
 
 ### Shells nativas restringidas (`rbash`, `rksh`, `rzsh`)
 
-Cuando Bash se invoca como `rbash` (o con `bash -r`), impone un conjunto fijo de restricciones **después** de leer los archivos de inicio (`/etc/profile`, `~/.bash_profile`, `~/.bashrc`):
+Cuando Bash se invoca como `rbash` (o con `bash -r`), impone restricciones antes de presentar el prompt; los archivos de inicio se leen con la misma instancia restringida y pueden contener comandos limitados por ese modo:
 
 * Bloquea **`cd`** (no puedes cambiar de directorio).
 * Bloquea el uso de **`/`** en nombres de comandos (no puedes ejecutar `/bin/sh`).
@@ -57,7 +57,7 @@ Cuando Bash se invoca como `rbash` (o con `bash -r`), impone un conjunto fijo de
 * Desactiva las redirecciones de salida (**`>`**, **`>>`**, **`>|`**, **`&>`**).
 * Impide el uso de **`exec`** para reemplazar la shell y prohíbe usar `command -p` o `set +r`.
 
-**¿Por qué falla este modelo?** Porque las banderas de restricción son **estado interno del proceso `rbash`**, no un control del kernel (como `seccomp` o `AppArmor`). Cualquier binario externo permitido en `PATH` que lance `/bin/sh` creará un proceso hijo **sin el flag `-r`**.
+**¿Por qué puede fallar este modelo?** Las banderas de restricción son **estado interno del proceso `rbash`**, no un control del kernel (como `seccomp` o `AppArmor`). Un binario permitido que lance `/bin/sh` puede crear un proceso hijo sin el flag `-r`; el resultado depende de cómo se invoque la shell y de las políticas externas aplicadas.
 
 ### Wrappers en espacio de usuario (`lshell`, *scripts* propios)
 
@@ -120,7 +120,7 @@ Son la vía más limpia y frecuente porque muchos administradores los dejan perm
 !/bin/sh
 ```
 
-* **Si `vim` está restringido (`rvim` o `vim -Z`):** la ejecución con `:!` estará deshabilitada, pero aún puedes comprobar si fue compilado con soporte de intérpretes integrados (`:python3 import os; os.system("/bin/sh")` o `:perl system("/bin/sh")`).
+* **Si `vim` está restringido (`rvim` o `vim -Z`):** la ejecución con `:!` puede estar deshabilitada. Comprueba también si el binario incluye funciones de scripting que no estén bloqueadas por las restricciones de la distribución.
 * **Si `less` se cierra solo:** ocurre cuando el archivo cabe en una sola pantalla. Pásale un archivo más largo (por ejemplo `/etc/passwd`) o usa `man` sobre cualquier comando existente.
 
 ### Categoría B: Intérpretes (`python3`, `perl`, `ruby`, `awk`, `sed`)
@@ -180,7 +180,7 @@ En *wrappers* que filtran por cadenas prohibidas (`;`, `|`, `&`, `sh`, `/`), los
 
 ### Categoría E: El truco de `PATH` al salir y estabilización
 
-Una vez fuera de `rbash`, recuerda que tu nueva shell puede haber heredado un `PATH` recortado. Restáuralo y aplica los pasos de <a href="{{ _027_estabilizacion_shells.url }}">Estabilización de Shells y Control de Sesión en Linux</a>:
+Una vez fuera de `rbash`, recuerda que tu nueva shell puede haber heredado un `PATH` recortado. En un laboratorio autorizado puedes restablecerlo y aplicar los pasos de <a href="{{ _027_estabilizacion_shells.url }}">Estabilización de Shells y Control de Sesión en Linux</a>:
 
 ```bash
 ❯ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -195,7 +195,7 @@ Una vez fuera de `rbash`, recuerda que tu nueva shell puede haber heredado un `P
 
 ## 4. Escape en conexiones SSH antes de que cargue la shell
 
-Si tienes credenciales SSH válidas contra una cuenta asignada a `rbash` (y `sshd_config` **no** impone un `ForceCommand` estricto), puedes **evitar que la shell restringida llegue a ejecutarse** solicitando a SSH que lance directamente otra shell o salte los archivos de perfil:
+Si tienes credenciales SSH válidas contra una cuenta asignada a `rbash` (y `sshd_config` **no** impone un `ForceCommand` estricto), puedes solicitar a SSH que lance directamente otra shell u omita los archivos de perfil:
 
 ```bash
 # Solicitar PTY y lanzar bash ignorando perfiles donde podría activarse la restricción
@@ -228,7 +228,7 @@ Como analizamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de 
 -w /etc/lshell.conf -p wa -k lshell_config_change
 ```
 
-Desde el lado defensivo con **`eBPF`**, resulta aún más efectivo correlacionar el **árbol de procesos (`parent_comm` → `comm`)** para alertar cuando binarios como `less`, `vim`, `awk` o `find` generan un hijo `/bin/sh` o `/bin/bash` en usuarios marcados como restringidos.
+Desde el lado defensivo con **`eBPF`**, puede ser útil correlacionar el **árbol de procesos (`parent_comm` → `comm`)** para investigar cuando binarios como `less`, `vim`, `awk` o `find` generan un hijo `/bin/sh` o `/bin/bash` en usuarios marcados como restringidos. La alerta debe validarse contra el rol normal de la cuenta para evitar falsos positivos.
 
 Desde el lado ofensivo, en una auditoría real conviene **enumerar primero con `echo "$PATH"` y `type`**, elegir una única vía coherente con el rol del usuario y ejecutarla en un solo intento.
 

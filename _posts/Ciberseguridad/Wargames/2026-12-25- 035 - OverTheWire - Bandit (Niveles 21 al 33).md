@@ -140,7 +140,7 @@ bandit22@bandit:~$ cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 
 ### 3. Lección del Nivel
 
-La seguridad por oscuridad (nombrar archivos temporales con un *hash* predecible) falla por completo cuando el algoritmo es visible o determinista.
+Nombrar archivos temporales con un *hash* predecible (seguridad por oscuridad) no aporta seguridad cuando el algoritmo y los datos de entrada son visibles. El resultado puede ser reproducido por cualquier usuario que conozca la lógica.
 
 <br>
 
@@ -209,7 +209,7 @@ bandit23@bandit:/tmp/tmp.RjoF1uahnM$ cat bandit24_password.log
 
 ### 3. Lección del Nivel
 
-Si una tarea privilegiada ejecuta archivos ubicados en un directorio donde otros usuarios pueden escribir, equivale a ejecución directa de código con los privilegios del propietario del `cron`.
+Si una tarea privilegiada ejecuta archivos ubicados en un directorio donde otros usuarios pueden escribir, el contenido colocado allí puede ejecutarse con los privilegios del propietario del `cron`, siempre que el *script* no aplique controles adicionales.
 
 <br>
 
@@ -673,7 +673,7 @@ sh: 1: /BIN/BASH: not found
 
 ### 2. Escape Mediante el Parámetro Especial `$0` y Obtención de la Contraseña
 
-Dado que el filtro solo transforma letras a mayúsculas y no altera símbolos ni dígitos, enviamos `$0` (el parámetro posicional de `sh` que almacena el nombre/ruta del propio intérprete en ejecución, típicamente `sh` o `/bin/sh`). Al evaluarse sin conversión de mayúsculas, se lanza una instancia limpia de `sh` con los privilegios efectivos de `bandit33`, permitiéndonos leer `/etc/bandit_pass/bandit33`:
+Dado que el filtro transforma letras a mayúsculas y deja símbolos sin modificar, enviamos `$0`, un parámetro especial de la shell cuyo valor suele ser el nombre o la ruta del intérprete en ejecución. Al expandirse, puede iniciar otra instancia de `sh` y permitir leer `/etc/bandit_pass/bandit33` con los privilegios del usuario de ese proceso:
 
 ```bash
 >> $0

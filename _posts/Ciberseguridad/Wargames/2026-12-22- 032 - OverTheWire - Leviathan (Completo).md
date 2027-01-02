@@ -140,7 +140,7 @@ puts("Wrong password, Good Bye ..."Wrong password, Good Bye ...
 +++ exited (status 0) +++
 ```
 
-El binario lee los primeros 3 caracteres con `getchar()` y los compara directamente con `"sex"` mediante `strcmp()`.
+El binario lee los primeros 3 caracteres con `getchar()` y los compara con `"sex"` mediante `strcmp()`. El comportamiento observado depende de la entrada y de la implementación concreta del reto.
 
 ### 3. Explotación
 
@@ -212,7 +212,7 @@ Aquí aparecen dos fallos encadenables:
 
 ### 3. Explotación
 
-Tenemos un archivo de texto llamado `levi` y ahora crearemos un enlace simbólico llamado `file` apuntando a `/etc/leviathan_pass/leviathan3` y finalmente creamos un tercer archivo con el nombre de ambos separados por un espacio: `"file levi"`. Desde el binario `access()` aprueba el archivo `"file levi"` porque es nuestro, pero `system("/bin/cat file levi")` divide la cadena en dos argumentos y lee ambos archivos como `leviathan3`, primero el enlace simbólico `file` y luego el archivo de texto `levi`:
+Tenemos un archivo de texto llamado `levi` y ahora crearemos un enlace simbólico llamado `file` apuntando a `/etc/leviathan_pass/leviathan3` y finalmente creamos un tercer archivo con el nombre de ambos separados por un espacio: `"file levi"`. Desde el binario `access()` aprueba el archivo `"file levi"` porque es nuestro, pero `system("/bin/cat file levi")` divide la cadena en dos nombres de archivo. La shell interpreta `file` como el enlace simbólico al archivo protegido y `levi` como el archivo de texto propio:
 
 ```bash
 # Comando: crear enlace simbólico y archivo con espacio
@@ -399,7 +399,7 @@ $1 = (void *) 0xffffd27c
 $2 = 7123
 ```
 
-*(Matiz técnico: en una depuración más fina también puedes romper en `*0x804921a` para inspeccionar `%eax` ya convertido por `atoi` justo antes del `cmp`; usar `*0x804925a` funciona como atajo de inspección post-ejecución porque el marco de `ebp` sigue intacto).*
+*(Matiz técnico: en una depuración más fina también puedes romper en `*0x804921a` para inspeccionar `%eax` ya convertido por `atoi` justo antes del `cmp`. Usar `*0x804925a` funciona como atajo de inspección post-ejecución porque el marco de `ebp` sigue intacto; las direcciones exactas pueden variar si el binario cambia).*
 
 <div id="nivel-6-bruteforce"></div>
 ### 3. Método B: Fuerza bruta (`0000`–`9999`) como alternativa
@@ -443,7 +443,7 @@ done
 
 Esta variante es más clara porque muestra el PIN encontrado y no requiere deducir el éxito por la shell bloqueada. Sin embargo, el código `124` depende de que `timeout` esté disponible y de que el binario no termine por sí mismo con ese código.
 
-El contraste entre ambos métodos resume bien el nivel: **la fuerza bruta funciona, pero la ingeniería inversa te da el `7123` en segundos y te explica por qué el diseño es frágil** (secreto *hardcodeado* en el código de máquina).
+El contraste entre ambos métodos resume bien el nivel: **la fuerza bruta puede resolver el espacio de 4 dígitos, pero la ingeniería inversa permite identificar la constante y explica por qué el diseño es frágil** (secreto *hardcodeado* en el código de máquina).
 
 ### 4. Explotación
 

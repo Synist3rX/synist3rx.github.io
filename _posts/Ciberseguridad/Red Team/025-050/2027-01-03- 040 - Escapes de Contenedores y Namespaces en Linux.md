@@ -14,7 +14,7 @@ page_id: 40
 
 Un contenedor en Linux **no es una máquina virtual**: es un proceso normal del host envuelto en **namespaces**, **cgroups**, **capabilities** y filtros **Seccomp/LSM** que limitan qué puede ver y qué *syscalls* puede invocar.
 
-Cuando esa frontera se configura mal —por ejemplo, combinando `--privileged`, `CAP_SYS_ADMIN`, *mounts* compartidos o herencia descuidada de *ambient capabilities*— el aislamiento deja de ser una barrera de seguridad real y se convierte en un paso trivial hacia el **`root` del host**.
+Cuando esa frontera se configura mal —por ejemplo, combinando `--privileged`, `CAP_SYS_ADMIN`, *mounts* compartidos o herencia descuidada de *ambient capabilities*— el aislamiento puede quedar comprometido y permitir acciones sobre el **host**. El resultado concreto depende de los namespaces, el *user namespace*, los dispositivos expuestos y la configuración del kernel.
 
 > **Aviso de laboratorio:** Todas las pruebas, comandos y ejemplos de este artículo deben ejecutarse únicamente en entornos propios, laboratorios controlados o sistemas con autorización explícita por escrito.
 
@@ -54,11 +54,11 @@ Para saber si es posible escapar de un contenedor, primero hay que entender **qu
 
 | Mecanismo | Qué aísla realmente | Qué pasa si se comparte o relaja |
 | :--- | :--- | :--- |
-| **`pid` namespace** | Visibilidad y numeración de procesos (`PID 1`). | Con `--pid=host` puedes ver procesos, variables de entorno (`/proc/<pid>/environ`) y abusar de `ptrace` si tienes capacidad. |
+| **`pid` namespace** | Visibilidad y numeración de procesos (`PID 1`). | Con `--pid=host` puedes ver procesos y recursos de `/proc`; usar `ptrace` también depende de capacidades, `ptrace_scope` y restricciones de LSM. |
 | **`mnt` namespace** | Árbol de puntos de montaje y sistema de archivos. | Con `CAP_SYS_ADMIN` y montajes inseguros puedes montar discos del host o manipular `cgroups`. |
 | **`net` namespace** | Interfaces de red, rutas y *abstract sockets*. | Con `--network=host` ves servicios en `localhost` y *abstract sockets* del anfitrión. |
 | **`user` namespace** | Mapeo de `UID`/`GID` entre contenedor y host. | Sin `userns` (`0 -> 0`), el `root` del contenedor es el **`root` real del host**. |
-| **`cgroup` namespace** | Límites de CPU/memoria y jerarquía de grupos de control. | En `cgroup v1` con `CAP_SYS_ADMIN`, `release_agent` permite ejecutar comandos directamente en el host. |
+| **`cgroup` namespace** | Límites de CPU/memoria y jerarquía de grupos de control. | En determinadas configuraciones de `cgroup v1`, `CAP_SYS_ADMIN` y permisos de escritura pueden permitir abusar de `release_agent`; no existe esa ruta en `cgroup v2`. |
 
 Tal como detallamos en <a href="{{ _039_capabilities_namespaces.url }}" target="_blank" rel="noopener noreferrer">Abuso de Capabilities de Linux y Namespaces en Escalada de Privilegios</a>, el verdadero alcance de cualquier capacidad siempre debe evaluarse junto con `uid_map`, `Seccomp` y `NoNewPrivs`.
 
@@ -156,7 +156,7 @@ En sistemas que aún utilizan **`cgroup v1`** (o modo híbrido), el archivo `rel
 ❯ sh -c "echo \$\$ > /tmp/cgrp/x/cgroup.procs"
 ```
 
-*Nota:* en **`cgroup v2` puro** (por defecto en la mayoría de distribuciones modernas), `release_agent` **no existe**, cerrando por diseño este vector específico. Sin embargo, otros abusos derivados de `CAP_SYS_ADMIN` o montajes compartidos siguen siendo viables.
+*Nota:* en **`cgroup v2` puro** (por defecto en muchas distribuciones modernas), `release_agent` **no existe**, cerrando por diseño este vector específico. Sin embargo, otros abusos derivados de `CAP_SYS_ADMIN`, montajes compartidos o sysctls escribibles siguen siendo viables.
 
 <br>
 
@@ -194,7 +194,7 @@ Las herramientas basadas en **`eBPF`** (como Falco, Tracee o Tetragon) permiten 
 
 <div id="hardening-cierre"></div>
 
-## 6. Checklist de *hardening* y cierre
+## 6. Checklist de *hardening*
 
 | Medida defensiva | Qué vector bloquea | Implementación típica |
 | :--- | :--- | :--- |
@@ -203,5 +203,7 @@ Las herramientas basadas en **`eBPF`** (como Falco, Tracee o Tetragon) permiten 
 | **Migrar a `cgroup v2`** | Elimina por diseño el abuso de `release_agent`. | Configurado por defecto en kernels y distros modernas. |
 | **Habilitar `user namespaces`** | Evita que `uid=0` dentro del contenedor sea `root` real del host. | *Rootless* Docker/Podman o mapeo en `/etc/subuid`. |
 | **Filtrar con `Seccomp`** | Reduce la superficie de *syscalls* peligrosas (`mount`, `ptrace`, `unshare`). | Perfil `seccomp` por defecto (nunca `unconfined`). |
+
+# Cierre
 
 Los escapes de contenedores raramente dependen de un *zero-day* de kernel: en la inmensa mayoría de auditorías reales, el problema es una **combinación de permisos excesivos** (`CAP_SYS_ADMIN`, *user namespace* compartido, `cgroup v1` o un *socket* montado). Auditar siempre las fronteras en conjunto —y vigilar las *syscalls* con `auditd` y `eBPF`— marca la diferencia entre un aislamiento real y una ilusión de seguridad.

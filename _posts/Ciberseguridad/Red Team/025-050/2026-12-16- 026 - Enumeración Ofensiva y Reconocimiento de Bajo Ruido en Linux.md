@@ -25,7 +25,7 @@ Antes de tocar el sistema o lanzar consultas, conviene definir qué información
 
 * **Contexto de ejecución:** qué usuario eres, qué grupo o privilegios efectivos tienes y qué tipo de sesión o <a href="{{ _001_shell.url }}">Shell</a> estás usando.
 
-* **Entorno y rutas:** variables de entorno, rutas con permisos de escritura anómalos y herramientas o intérpretes disponibles.
+* **Entorno y rutas:** variables de entorno, rutas con permisos de escritura inusuales y herramientas o intérpretes disponibles.
 
 * **Superficie local y de red:** procesos activos, servicios en ejecución, tareas programadas y puertos en escucha interna o externa.
 
@@ -64,7 +64,7 @@ HOME=/var/www
 
 * `^(PATH|SHELL|USER|HOME|SUDO_USER)=`: el símbolo `^` asegura que la coincidencia empiece al inicio de la línea, los paréntesis agrupan las variables que nos interesan separadas por `|` (*OR*), y el `=` final evita falsos positivos con otras variables de nombres parecidos.
 
-**Análisis:** Somos un usuario estándar de servicio sin grupos privilegiados y con una shell limitada (`/bin/sh`). El `PATH` no tiene rutas anómalas, así que descartamos manipulación directa del entorno y pasamos a observar qué procesos están vivos.
+**Análisis:** Somos un usuario estándar de servicio sin grupos privilegiados y con una shell limitada (`/bin/sh`). El `PATH` no tiene rutas anómalas en este ejemplo, así que descartamos manipulaciones obvias del entorno y pasamos a observar qué procesos están vivos.
 
 ### 2. Inspeccionar procesos y puertos internos
 
@@ -365,5 +365,7 @@ En lugar de intentar limpiar huellas a mitad del camino, conviene aplicar **háb
 ## Huella y mirada defensiva
 
 Aunque este flujo reduce drásticamente el volumen de eventos frente a un script automático, no es invisible. La ejecución de `curl` hacia puertos internos, lecturas sobre rutas en `/opt` o modificaciones en scripts compartidos pueden quedar registradas en auditoría de kernel (`auditd`) o en los logs de la propia aplicación.
+
+## Cierre
 
 En entornos que aplican controles de integridad de archivos o técnicas de ocultamiento como <a href="{{ _022_ads.url }}">Flujos de Datos Alternativos (ADS)</a>, el defensor busca precisamente coherencia entre el proceso que ejecuta una acción, el usuario asociado y el patrón de acceso. Entender esa huella desde el lado ofensivo permite afinar la **OpSec** y, al mismo tiempo, diseñar mejores detecciones en **Blue Team**.

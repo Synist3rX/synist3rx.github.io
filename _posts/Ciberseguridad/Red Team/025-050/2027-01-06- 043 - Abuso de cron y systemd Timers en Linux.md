@@ -12,7 +12,7 @@ page_id: 43
 {% assign _029_persistencia_linux = site.posts | where: "page_id", 29 | first %}
 {% assign _031_evasion_deteccion_opsec = site.posts | where: "page_id", 31 | first %}
 
-Cuando se habla de `cron` y `systemd timers` en seguridad ofensiva, la mayoría de guías los reducen a mecanismos de persistencia. Sin embargo, en auditorías reales sobre servidores Linux, **abusar de tareas programadas legítimas que ya corren como `root` o un usuario de servicio** es uno de los vectores de escalada de privilegios más frecuentes, fiables y silenciosos.
+Cuando se habla de `cron` y `systemd timers` en seguridad ofensiva, la mayoría de guías los reducen a mecanismos de persistencia. Sin embargo, en auditorías reales sobre servidores Linux, **las tareas programadas legítimas que corren como `root` o como una cuenta de servicio** pueden convertirse en vectores de escalada si sus scripts, rutas, variables de entorno o permisos están mal configurados.
 
 En este manual de campo repasamos cómo enumerar tareas sin hacer ruido (incluyendo procesos efímeros no visibles en `/etc/crontab`), explotar fallos reales (*wildcard injection*, *PATH hijacking*, scripts y directorios padre escribibles, *race conditions*), aprovechar directivas específicas de `systemd` y aplicar detección con `auditd` / `eBPF` y *hardening* verificable.
 
@@ -55,7 +55,7 @@ Como extensión directa de <a href="{{ _026_enum_ofensiva.url }}">Enumeración O
 ❯ systemctl list-timers --all --no-pager
 ❯ systemctl --user list-timers --all --no-pager 2>/dev/null
 
-# 3. Localizar unidades .service/.timer personalizadas o escribibles por tu usuario
+# 3. Localizar unidades .service/.timer personalizadas
 ❯ find /etc/systemd/system /usr/local/lib/systemd -type f \( -name "*.service" -o -name "*.timer" \) 2>/dev/null
 ❯ find /etc/cron* /etc/systemd/system /etc/anacrontab -writable 2>/dev/null
 ```
@@ -135,7 +135,7 @@ Qué buscar dentro de un `.service` que corre como `root`:
 * **`WorkingDirectory=`:** relevante si el servicio ejecuta rutas relativas (`./cleanup.sh`).
 * **`PrivateTmp=no` (o ausente):** permite que el servicio comparta `/tmp` con el resto de usuarios del sistema.
 
-Si tienes permisos para modificar el propio archivo `.service` (o un *drop-in* en `/etc/systemd/system/<unidad>.service.d/override.conf`), se convierte en ejecución directa como `root` tras `systemctl daemon-reload` o el siguiente disparo del timer (muy similar al uso en <a href="{{ _029_persistencia_linux.url }}">Persistencia en Linux con Enfoque Red Team</a>).
+Si tienes permisos para modificar el propio archivo `.service` (o un *drop-in* en `/etc/systemd/system/<unidad>.service.d/override.conf`), puedes alterar qué comando ejecuta la unidad y bajo qué identidad. La modificación debe pasar por `systemctl daemon-reload` y el siguiente disparo o reinicio aplicable (muy similar al uso descrito en <a href="{{ _029_persistencia_linux.url }}">Persistencia en Linux con Enfoque Red Team</a>).
 
 <br>
 
@@ -157,7 +157,7 @@ Un fallo sutil ocurre cuando un *script* privilegiado crea un archivo temporal c
 
 ## 5. Detección con `auditd` / `eBPF` y *hardening* verificable
 
-Tal como destacamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, vigilar las rutas de automatización produce alertas de altísima señal con muy pocos falsos positivos:
+Tal como destacamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, vigilar las rutas de automatización puede producir alertas de alta fidelidad, siempre que se establezca una línea base de cambios y ejecuciones legítimos:
 
 ### Reglas `auditd`
 
@@ -176,7 +176,7 @@ Tal como destacamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión
 
 1. **Rutas absolutas siempre:** tanto para el *script* como para cada binario invocado dentro del *script*, evitando confiar en `PATH`.
 2. **Fin de los comodines sin `--`:** usar `tar -czf backup.tar.gz -- ./*` o rutas explícitas para neutralizar *wildcard injection*.
-3. **Permisos estrictos en toda la cadena de rutas:** validar con `namei -l` que ni el *script* (`0750` o `0700`) ni sus directorios padre sean escribibles por usuarios no privilegiados.
+3. **Permisos estrictos en toda la cadena de rutas:** validar con `namei -l` que ni el *script* (`0750` o `0700`) ni sus directorios padre sean escribibles por usuarios no privilegiados. Además, el propietario y el grupo deben corresponder al rol que ejecuta la tarea.
 4. **Endurecimiento nativo en `systemd`:** aplicar `PrivateTmp=yes`, `ProtectSystem=strict`, `NoNewPrivileges=yes`, `CapabilityBoundingSet=` y `ReadWritePaths=` mínimos necesarios.
 
 <br>

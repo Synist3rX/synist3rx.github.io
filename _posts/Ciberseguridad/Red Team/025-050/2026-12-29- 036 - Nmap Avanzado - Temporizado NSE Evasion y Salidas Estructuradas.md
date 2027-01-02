@@ -19,13 +19,20 @@ Este artículo complementa lo cubierto en **<a href="{{ _026_enum_ofensiva.url }
 
 > **Aviso de laboratorio:** Todas las pruebas y técnicas descritas aquí deben ejecutarse únicamente en entornos propios, laboratorios controlados o redes con autorización explícita por escrito.
 
+### Método recomendado antes de escanear
+
+1. Define el alcance: IPs, puertos, ventanas de prueba y criterios de aceptación.
+2. Empieza con un barrido pequeño y conserva `--reason` o `--packet-trace` para confirmar la interpretación de los estados.
+3. Valida los hallazgos con una segunda pasada o una herramienta independiente antes de reportarlos.
+4. Guarda los resultados y registra la versión de Nmap utilizada; una ejecución reproducible incluye también el objetivo y los parámetros exactos.
+
 ### 📋 Ficha Técnica
 
 | Atributo | Detalle |
 | :--- | :--- |
 | **Herramienta** | `nmap` (y `ndiff` para comparación histórica de XML) |
 | **Entorno** | Linux (GNU/Linux CLI) |
-| **Privilegios** | `root` para *raw sockets* (`-sS`, `-sU`, `-sA`, `-O`, `-f`); usuario estándar para `-sT` |
+| **Privilegios** | `root` para escaneos que usan *raw sockets* (`-sS`, `-sU`, `-sA`, `-O`, `-f`); `-sT` puede ejecutarse como usuario estándar |
 | **Enfoque** | Control de paquetes, fiabilidad, UDP, *pivoting*, NSE, evasión y *pipelines* |
 
 ## Índice
@@ -120,7 +127,7 @@ Los escaneos **NULL** (`-sN`, sin flags), **FIN** (`-sF`, solo flag `FIN`) y **X
 <div id="escaneo-udp"></div>
 ## 3. Escaneo UDP sin perder el día
 
-Muchas auditorías ignoran **UDP** porque es notoriamente lento. La razón no es un fallo de Nmap, sino la **limitación de tasa de mensajes ICMP** que imponen los *kernels* (en Linux suele rondar 1 mensaje *ICMP Port Unreachable* por segundo en ciertos escenarios): escanear los 65.535 puertos UDP completos puede tardar horas.
+Muchas auditorías ignoran **UDP** porque es notoriamente lento. La razón no es necesariamente un fallo de Nmap: algunos sistemas limitan la tasa de respuestas ICMP por puerto o por host. En sistemas Linux antiguos o configuraciones concretas puede haber una respuesta *ICMP Port Unreachable* por segundo; el valor exacto depende del kernel y de su configuración. Escanear los 65.535 puertos UDP completos puede tardar horas.
 
 La estrategia correcta es acotar primero a los servicios de alto valor (`53/DNS`, `67-68/DHCP`, `69/TFTP`, `123/NTP`, `161-162/SNMP`, `500/ISAKMP`, `514/Syslog`) o a `--top-ports`:
 
@@ -168,7 +175,7 @@ Detrás de un *reverse proxy*, balanceador de carga o WAF, el TTL y las opciones
 
 Las plantillas `-T0` a `-T5` agrupan múltiples límites internos de espera, paralelismo y retraso entre sondas:
 
-| Plantilla | Nombre | *Scan delay* | *Max RTT timeout* | Uso práctico |
+| Plantilla | Nombre | *Initial / minimum scan delay* | *Max RTT timeout* | Uso práctico |
 | :--- | :--- | :--- | :--- | :--- |
 | `-T0` | *Paranoid* | `5m` | `5m` | Escaneo serial extremo para evadir IDS simples (inviable en rangos grandes). |
 | `-T1` | *Sneaky* | `15s` | `10s` | Muy lento; útil solo sobre pocos puertos críticos. |
@@ -176,6 +183,8 @@ Las plantillas `-T0` a `-T5` agrupan múltiples límites internos de espera, par
 | `-T3` | *Normal* | `0` | `10s` | Valor por defecto; equilibrio conservador. |
 | `-T4` | *Aggressive* | `0` | `1250ms` | Estándar en redes LAN estables y laboratorios. |
 | `-T5` | *Insane* | `0` | `300ms` | Puede descartar respuestas legítimas si la latencia sube unos milisegundos. |
+
+Los valores de esta tabla son de referencia y pueden variar entre versiones de Nmap. Las plantillas son puntos de partida: una opción fina posterior en la línea de comandos suele anular el valor equivalente de la plantilla. Por ejemplo, `-T4 --max-retries 2` conserva las optimizaciones menores de `-T4`, pero fija el máximo de reintentos en dos.
 
 Cuando necesitas **precisión y velocidad predecible** en lugar de una plantilla ciega, conviene ajustar los parámetros por separado (incluyendo el tamaño de grupo de hosts con `--min-hostgroup` / `--max-hostgroup` para rangos amplios):
 
@@ -198,7 +207,7 @@ Si un barrido rápido (`--min-rate 3000` o superior) devuelve menos puertos de l
 <div id="nse"></div>
 ## 6. NSE (Nmap Scripting Engine) en tres pasos
 
-El verdadero salto de productividad en Nmap está en **NSE** (`/usr/share/nmap/scripts/`). Los *scripts* se organizan por categorías (`safe`, `discovery`, `default`, `auth`, `vuln`, `exploit`, `dos`, `intrusive`, `broadcast`). Ejecutar `--script vuln` a ciegas puede generar ruido excesivo o incluso afectar la estabilidad de un servicio en producción.
+El verdadero salto de productividad en Nmap está en **NSE** (`/usr/share/nmap/scripts/`). Los *scripts* se organizan por categorías: `auth`, `broadcast`, `default`, `discovery`, `dos`, `exploit`, `external`, `fuzzer`, `intrusive`, `malware`, `safe`, `version` y `vuln`. NSE no ejecuta scripts dentro de un entorno aislado; ejecutar `--script vuln`, `exploit` o `dos` a ciegas puede generar ruido excesivo, consultar servicios externos o afectar la estabilidad de un servicio.
 
 ### Paso 1: localizar, actualizar e inspeccionar antes de ejecutar
 
@@ -261,6 +270,8 @@ Como profundizamos en **<a href="{{ _031_evasion_deteccion_opsec.url }}">Evasió
 2. Un volumen elevado de paquetes con puerto origen `53` y *payloads* aleatorios destaca inmediatamente en cualquier SIEM o regla de correlación.
 3. Los señuelos (`-D`) no ocultan tu IP real: solo la mezclan con otras (y además requieren cuidado para no enviar tráfico no deseado hacia terceros).
 
+Además, `--badsum` no es una técnica de evasión útil en sí misma: es una prueba diagnóstica. Al enviar paquetes con checksum inválido, Nmap comprueba si algún dispositivo intermedio responde pese a que el destino debería descartarlos. Una respuesta puede indicar una implementación o un dispositivo que no valida correctamente esos paquetes.
+
 <br>
 
 ---
@@ -273,6 +284,7 @@ Cuando necesitas enumerar una subred interna desde un punto de pivote mediante S
 * **Obligatorio `-sT`:** los *proxies* SOCKS solo reenvían conexiones TCP completas (`connect()`), no *raw sockets*. Por tanto `-sS`, `-sU`, `-O` y `-f` no funcionan a través de `proxychains`.
 * **Obligatorio `-Pn` y `-n`:** el *ping* ICMP no atraviesa el túnel SOCKS y la resolución DNS local suele fallar o fugarse fuera del túnel.
 * **Acota puertos y concurrencia:** escanear `-p-` por `proxychains` es extremadamente lento; apunta primero a puertos críticos (`22,80,443,445,3306,3389,5432,8080`).
+* **Comprueba la resolución DNS del proxy:** `-n` evita que Nmap resuelva nombres de destino, pero no garantiza por sí solo que una cadena de herramientas se comporte de forma coherente. Activa y verifica la configuración de DNS de `proxychains` si realmente necesitas resolver desde el otro extremo del túnel.
 
 ```bash
 # Escaneo compatible con proxychains a través de un túnel SOCKS
@@ -301,6 +313,7 @@ Leer cientos de líneas de salida estándar a mano es lento y propenso a errores
 
 # Extraer únicamente la lista de puertos abiertos separada por comas
 ❯ PORTS=$(grep -oE '[0-9]+/open' scans/fase1_puertos.gnmap | cut -d/ -f1 | sort -nu | paste -sd, -)
+❯ test -n "$PORTS" || { echo "No se encontraron puertos TCP abiertos"; exit 1; }
 
 # Fase 2: enumeración profunda solo sobre los puertos confirmados
 ❯ sudo nmap -sV --version-intensity 5 -sC -Pn -n -p "$PORTS" -oA scans/fase2_servicios 10.10.10.10
@@ -325,7 +338,7 @@ Cuando auditas una red en diferentes fechas o tras aplicar reglas de *hardening*
 ---
 
 <div id="resumen"></div>
-## 10. Tabla de decisión rápida y cierre
+## 10. Tabla de decisión rápida
 
 | Objetivo | Combinación recomendada | Qué evitar |
 | :--- | :--- | :--- |
@@ -336,5 +349,7 @@ Cuando auditas una red en diferentes fechas o tras aplicar reglas de *hardening*
 | **Escaneo vía túnel / SOCKS** | `proxychains -q nmap -sT -Pn -n` (puertos clave) | Intentar `-sS`, `-sU`, `-O` o `-f` sobre SOCKS |
 | **Enumeración con NSE** | `--script-help` → categorías `safe` / `discovery` | Ejecutar `vuln` o `intrusive` sin revisar alcance |
 | **Trazabilidad e informes** | `-oA <nombre>` + pipeline `.gnmap` + `ndiff` | Copiar y pegar solo texto plano sin respaldo XML |
+
+## Cierre
 
 Dominar **Nmap** no consiste en memorizar la bandera más agresiva ni la lista más larga de opciones, sino en entender qué paquetes estás enviando, cómo los interpreta la red intermedia y cómo conservar resultados reproducibles y comparables.

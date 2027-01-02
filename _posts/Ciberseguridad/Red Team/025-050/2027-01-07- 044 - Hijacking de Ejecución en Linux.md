@@ -14,7 +14,7 @@ page_id: 44
 
 Cuando un binario Linux no tiene permisos de escritura y las tareas programadas (`cron`/`systemd`) están limpias, todavía queda una capa muy potente antes de rendirse: **cómo resuelve e inyecta sus bibliotecas compartidas (`.so`) en tiempo de ejecución**.
 
-El *dynamic linker* (`ld-linux.so`) sigue un orden estricto para localizar dependencias. Si un binario fue compilado con un `RPATH` o `RUNPATH` inseguro, si `sudo` preserva `LD_PRELOAD`, o si existe una ruta escribible en `/etc/ld.so.conf.d/`, **puedes ejecutar código arbitrario antes incluso de que empiece `main()`**. En este manual de campo vemos la mecánica interna, cómo auditar binarios con seguridad (`readelf`, `LD_DEBUG=libs`, `strace`), los vectores reales de explotación, el efecto de `AT_SECURE` y cómo detectarlo con `auditd`.
+El *dynamic linker* (`ld-linux.so`) sigue un orden definido para localizar dependencias. Si un binario fue compilado con un `RPATH` o `RUNPATH` inseguro, si `sudo` preserva `LD_PRELOAD`, o si existe una ruta escribible en `/etc/ld.so.conf.d/`, **puede ser posible ejecutar código antes de que empiece `main()`**. En este manual de campo vemos la mecánica interna, cómo auditar binarios con seguridad (`readelf`, `LD_DEBUG=libs`, `strace`), los vectores reales de abuso, el efecto de `AT_SECURE` y cómo detectarlo con `auditd`.
 
 > **Aviso de laboratorio:** Todas las pruebas y comandos de este artículo deben ejecutarse únicamente en entornos propios, laboratorios controlados o sistemas con autorización explícita por escrito.
 
@@ -89,7 +89,7 @@ Como complemento a <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva 
 
 ## 3. Abuso de `LD_PRELOAD` (y el caso clásico de `sudo`)
 
-Si `sudo -l` muestra `env_keep+=LD_PRELOAD` junto con cualquier binario que puedas ejecutar como `root`, la escalada es inmediata (tal como se ve en <a href="{{ _028_escalada_priv.url }}">Escalada de Privilegios en Linux</a>):
+Si `sudo -l` muestra `env_keep+=LD_PRELOAD` junto con un binario que puedes ejecutar como `root`, existe una condición relevante para inyectar una librería: el valor debe llegar al proceso dinámico bajo una política que realmente preserve esa variable. El impacto debe validarse en el laboratorio, como se explica en <a href="{{ _028_escalada_priv.url }}">Escalada de Privilegios en Linux</a>:
 
 ```c
 // /tmp/shell.c — Constructor ELF que se ejecuta antes que main()
@@ -129,7 +129,7 @@ Compilación y ejecución en laboratorio:
 Muchos binarios compilados internamente en empresas incluyen rutas relativas (`.`, `../lib`) o rutas temporales (`/opt/build/lib`) en `RPATH` o `RUNPATH`:
 
 * **Rutas escribibles o inexistentes (`ENOENT`):** si el binario corre con privilegios (por ejemplo vía `cron` o `systemd` como `root`) y busca `libcustom.so` primero en una ruta escribible por tu usuario, basta con colocar tu `.so` compilado con el mismo nombre y el *constructor* anterior.
-* **Diferencia práctica:** un `DT_RPATH` tiene prioridad sobre `LD_LIBRARY_PATH`, mientras que `DT_RUNPATH` cede ante `LD_LIBRARY_PATH`. Por eso `RUNPATH` puede ser aún más fácil de manipular cuando puedes influir en las variables de entorno del proceso.
+* **Diferencia práctica:** un `DT_RPATH` se busca antes que `LD_LIBRARY_PATH` y puede propagarse a dependencias. Un `DT_RUNPATH` se evalúa después de `LD_LIBRARY_PATH` y no se propaga automáticamente a sus dependencias.
 * **Uso de `$ORIGIN`:** el *dynamic linker* expande `$ORIGIN` al directorio donde reside el binario. Si ese directorio es escribible por un usuario no privilegiado, es posible plantar una librería falsa al lado del ejecutable.
 
 <br>
@@ -159,7 +159,7 @@ Cuando el kernel ejecuta un binario **SUID**, **SGID** o con *file capabilities*
 * `LD_DEBUG`
 * `LD_PRELOAD` (salvo librerías con bit SUID ubicadas en rutas estándar del sistema)
 
-Sin embargo, **`AT_SECURE` no invalida un `RPATH`/`RUNPATH` escribible ni un `/etc/ld.so.conf.d/` mal configurado**, por lo que esos errores de compilación o despliegue siguen siendo explotables incluso en binarios privilegiados.
+Sin embargo, **`AT_SECURE` no invalida por sí solo un `RPATH`/`RUNPATH` escribible ni un `/etc/ld.so.conf.d/` mal configurado**, por lo que esos errores de compilación o despliegue pueden seguir siendo explotables incluso en binarios privilegiados.
 
 <br>
 
@@ -197,7 +197,7 @@ Como repasamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de D
 
 | Vector | Cómo detectarlo | Afectado por `AT_SECURE` | Mitigación principal |
 | :--- | :--- | :--- | :--- |
-| **`LD_PRELOAD` en `sudo`** | `sudo -l` (`env_keep+=LD_PRELOAD`) | No (sudo reinyecta explícitamente) | Eliminar `env_keep+=LD_PRELOAD` de `sudoers`. |
+| **`LD_PRELOAD` en `sudo`** | `sudo -l` (`env_keep+=LD_PRELOAD`) | Depende de cómo sudo preserve o filtre la variable | Eliminar `env_keep+=LD_PRELOAD` de `sudoers` y revisar reglas relacionadas. |
 | **`RPATH` / `RUNPATH` escribible** | `readelf -d <bin>` + `strace -e openat` | **No** | Compilar sin rutas relativas/temporales y asegurar permisos. |
 | **`$ORIGIN` en dir escribible** | `readelf -d <bin>` + `ls -ld <dir>` | **No** | Hacer el directorio del binario propiedad de `root` (`0755`). |
 | **`/etc/ld.so.conf.d/` inseguro** | `cat /etc/ld.so.conf.d/*` + permisos | **No** | Rutas de solo lectura y auditoría periódica con `auditd`. |

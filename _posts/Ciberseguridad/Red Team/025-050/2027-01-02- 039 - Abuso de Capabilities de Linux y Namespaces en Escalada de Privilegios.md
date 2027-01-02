@@ -14,7 +14,7 @@ page_id: 39
 
 Tradicionalmente, al auditar un sistema Linux en busca de vectores de escalada de privilegios, el primer instinto es buscar binarios con el bit **SUID** activo (`find / -perm -4000`). Sin embargo, en sistemas modernos muchos administradores reemplazan SUID por **Linux Capabilities** con la idea de aplicar el principio de mínimo privilegio.
 
-En la práctica, asignar una capacidad equivocada a un binario legítimo (como `python3`, `tar`, `perl`, `vim` o `gdb`) equivale exactamente a otorgar **`root` completo**, pero con una ventaja adicional desde la perspectiva ofensiva: **no aparece en las búsquedas clásicas de SUID** y suele pasar desapercibido en auditorías superficiales.
+En la práctica, asignar una capacidad equivocada a un binario legítimo (como `python3`, `tar`, `perl`, `vim` o `gdb`) puede conceder privilegios capaces de escalar a `root` o de comprometer el sistema. Además, **no aparece en las búsquedas clásicas de SUID** y puede pasar desapercibido en auditorías superficiales.
 
 > **Aviso de laboratorio:** Todas las pruebas y comandos de este artículo deben ejecutarse únicamente en entornos propios, laboratorios controlados o sistemas con autorización explícita por escrito.
 
@@ -57,8 +57,8 @@ A nivel de proceso y archivo existen **cinco conjuntos** clave:
 ### ¿Cuál es la diferencia práctica entre `+ep`, `+p` y `+ei`?
 
 * **`= cap_setuid+ep`:** la capacidad está en *Permitted* y *Effective* desde el arranque del binario; puede usarse de inmediato.
-* **`= cap_setuid+p` (sin `+e`):** **sigue siendo explotable** en intérpretes como Python, Perl o binarios propios, porque el proceso tiene permiso para *elevar* esa capacidad de `Permitted` a `Effective` usando la llamada al sistema `capset()`.
-* **`= cap_setuid+ei`:** depende de si el proceso padre la hereda en su conjunto correspondiente.
+* **`= cap_setuid+p` (sin `+e`):** puede seguir siendo relevante en programas que pueden activar capacidades por sí mismos mediante `capset()`, pero el binario debe ofrecer una vía para hacerlo; no todas las aplicaciones pueden convertir `Permitted` en `Effective`.
+* **`= cap_setuid+ei`:** permite que el conjunto *Inheritable* se preserve en determinadas cadenas de `execve()`, siempre que el proceso padre y el binario siguiente estén preparados para recibirla.
 
 En disco, Linux no guarda estos permisos en los bits clásicos `rwx`, sino en un atributo extendido (`xattr`) llamado **`security.capability`**. Si un archivo se copia con `cp` normal (sin `-a` o `--preserve=xattr`), pierde sus *capabilities*.
 
@@ -94,7 +94,7 @@ En contenedores mínimos (Alpine/BusyBox) o servidores endurecidos donde `libcap
 ❯ grep -E '^(Cap|NoNewPrivs|Seccomp)' /proc/self/status
 ```
 
-Si `NoNewPrivs` es `1`, el kernel impedirá que el proceso o sus hijos adquieran nuevos privilegios mediante SUID o *file capabilities*. Por su parte, si `Seccomp` es `2` (modo filtro), ciertas *syscalls* pueden estar bloqueadas aunque tengas la capacidad nominalmente activa.
+Si `NoNewPrivs` es `1`, el kernel impedirá que el proceso o sus hijos adquieran nuevos privilegios mediante SUID o *file capabilities*. Por su parte, si `Seccomp` es `2` (modo filtro), ciertas *syscalls* pueden estar bloqueadas aunque el proceso tenga una capacidad nominalmente activa.
 
 Para decodificar una máscara hexadecimal obtenida de `CapEff` o `CapBnd`:
 
@@ -151,11 +151,11 @@ Permite abrir *raw sockets* para inspeccionar tráfico de red en la interfaz del
 
 ### `cap_sys_ptrace` (inyección en procesos)
 
-Permite depurar e inspeccionar la memoria de otros procesos del sistema (incluso de `root`). Si un binario como `gdb` o `python3` tiene `cap_sys_ptrace` en un entorno sin aislamiento de PID, es posible adjuntarse a un proceso privilegiado y ejecutar código en su contexto.
+Permite depurar e inspeccionar la memoria de otros procesos del sistema, sujetos además a restricciones como `ptrace_scope`, los namespaces de usuario/PID y las políticas de LSM. Si un binario como `gdb` o `python3` tiene `cap_sys_ptrace` en un entorno sin aislamiento adecuado, puede ser posible adjuntarse a un proceso privilegiado y ejecutar código en su contexto.
 
 ### `cap_sys_admin` (el "mini-root")
 
-Históricamente ha concentrado decenas de operaciones privilegiadas: montar sistemas de archivos (`mount`), manipular *namespaces*, gestionar `cgroups` y acceder a funciones críticas del kernel. En muchos contextos equivale prácticamente a tener privilegios completos de `root`.
+Concentra operaciones privilegiadas como montar sistemas de archivos (`mount`), manipular *namespaces*, gestionar `cgroups` y acceder a funciones críticas del kernel. Su impacto depende del contexto de namespaces y del kernel; no debe considerarse automáticamente equivalente a `root` en el host.
 
 <br>
 

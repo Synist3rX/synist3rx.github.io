@@ -27,11 +27,11 @@ Un error típico es pensar que la evasión en Linux significa detener `auditd`, 
 
 Antes de decidir cómo ejecutar una acción, conviene conocer las tres fuentes principales de visibilidad en servidores Linux modernos:
 
-* **`auditd` (Linux Audit Framework):** intercepta llamadas al sistema (*syscalls*) directamente en el kernel, registrando ejecuciones (`execve`), cambios de permisos (`chmod`, `chown`), escrituras en archivos críticos y el **AUID** (*Audit UID*), que conserva tu identidad original incluso después de hacer `su` o `sudo`.
+* **`auditd` (Linux Audit Framework):** puede registrar llamadas al sistema (*syscalls*) seleccionadas por reglas de auditoría, incluidas ejecuciones (`execve`) y cambios en rutas críticas. El **AUID** (*Audit UID*) conserva la identidad de auditoría cuando está disponible y cuando la sesión se inició con soporte de PAM; no todas las sesiones o contenedores lo rellenan de forma útil.
 
 * **Registros del sistema (`journald` / `rsyslog`):** concentran eventos de autenticación (`auth.log` / `secure`), servicios web, tareas `cron` y mensajes del kernel.
 
-* **EDRs y sensores eBPF:** herramientas modernas usan **eBPF** para observar creación de procesos, conexiones de red, cargas de bibliotecas compartidas y lecturas de memoria con mínimo impacto de rendimiento y sin depender del historial de la <a href="{{ _001_shell.url }}">Shell</a>.
+* **EDRs y sensores eBPF:** herramientas modernas pueden usar **eBPF** para observar creación de procesos, conexiones de red y cargas de bibliotecas compartidas. Su cobertura depende del producto, del kernel y de los programas cargados; no sustituyen todas las fuentes de registro ni dependen del historial de la <a href="{{ _001_shell.url }}">Shell</a>.
 
 ## 1. Reconocer qué defensas están activas (sin tocarlas)
 
@@ -45,11 +45,11 @@ $ ps -eo user,pid,cmd | grep -iE 'auditd|falco|osquery|wazuh|crowdstrike|sentine
 $ auditctl -l 2>/dev/null
 ```
 
-**Análisis:** Si ves `auditd`, `wazuh-agent` o sensores basados en eBPF (`falco`), asume que **cada binario que ejecutas desde disco** (`execve`) y cada conexión saliente inusual está siendo registrada y correlacionada fuera del host en un SIEM.
+**Análisis:** Ver `auditd`, `wazuh-agent` o sensores basados en eBPF indica que existe telemetría potencial, pero no demuestra qué reglas o filtros están activos. Comprueba los eventos disponibles y evita asumir que todo `execve` o toda conexión se centraliza en un SIEM.
 
 ## 2. Disciplina de ejecución: reducir llamadas `execve` innecesarias
 
-Los EDRs y `auditd` suelen disparar reglas basadas en **cadenas de procesos** (*parent-child anomalies*) y en el uso repetitivo de binarios externos. Aplicar **builtins de Bash** reduce drásticamente el volumen de eventos `execve`:
+Los EDRs y `auditd` pueden usar reglas basadas en **cadenas de procesos** (*parent-child anomalies*) y en el uso repetitivo de binarios externos. Aplicar **builtins de Bash** puede reducir llamadas `execve`, pero no elimina la lectura de archivos ni la actividad de red:
 
 * **Listar archivos sin llamar a `ls`:** usa `echo *` o `printf "%s\n" /opt/*`.
 
@@ -65,9 +65,9 @@ Los EDRs y `auditd` suelen disparar reglas basadas en **cadenas de procesos** (*
 
 Muchos controles de integridad y EDRs vigilan especialmente la creación y ejecución de archivos en **`/tmp`**, **`/var/tmp`** y **`/dev/shm`**.
 
-* **Evitar dejar scripts en disco:** cuando necesites ejecutar una prueba rápida en Python o Perl, usa `python3 -c '...'` o pásalo por `stdin` en lugar de escribir un `.py` en `/tmp`.
+* **Evitar dejar scripts innecesarios en disco:** cuando necesites ejecutar una prueba rápida en Python o Perl, considera `python3 -c '...'` o pasar el contenido por `stdin`. El argumento en línea puede quedar visible en `ps`, `auditd` o el registro de procesos.
 
-* **Cuidado con *fileless execution* (`memfd_create`):** aunque en Linux existen técnicas para cargar binarios ELF directamente en memoria mediante `memfd_create`, los EDRs modernos con eBPF ya monitorizan esta *syscall*. Úsala solo si entiendes exactamente qué telemetría genera y si aporta un beneficio real frente a usar herramientas nativas del sistema.
+* **Cuidado con la ejecución en memoria (`memfd_create`):** Linux permite crear archivos anónimos respaldados por memoria y ejecutar contenido desde ellos, pero esto deja señales propias (`/proc/<pid>/exe`, syscalls y relaciones de procesos). Valida el beneficio y la telemetría en el entorno autorizado.
 
 * **Limpieza inmediata de artefactos:** si durante una evaluación autorizada tuviste que subir una herramienta temporal (como `chisel`), bórrala apenas termines la fase y verifica que no quede ningún proceso huérfano corriendo.
 
@@ -91,7 +91,7 @@ $  id
 
 Si en una prueba autorizada necesitas mantener un script de apoyo o un túnel ligero:
 
-* **Evita nombres obvios:** un proceso llamado `./nmap`, `./chisel`, `./linpeas.sh` o `./reverse.sh` dispara alertas por nombre de binario en cuestión de segundos.
+* **No confíes en renombrar binarios:** cambiar el nombre de `nmap`, `chisel` o una shell puede evitar una firma literal, pero no convierte la actividad en legítima. El proceso, los argumentos, la relación padre-hijo y la red siguen dejando señales.
 
 * **Respeta rutas y horarios:** lanzar transferencias masivas de datos a las 03:00 AM desde una cuenta de servicio que solo responde tráfico web es una anomalía estadística inmediata para cualquier SIEM.
 
@@ -103,7 +103,7 @@ Si en una prueba autorizada necesitas mantener un script de apoyo o un túnel li
 | :--- | :--- | :--- |
 | **Borrar `/var/log/` o `~/.bash_history`** | Alerta crítica inmediata en SIEM y pérdida de contexto | `unset HISTFILE` al iniciar sesión; no tocar logs |
 | **Detener `auditd` o un agente EDR** | Genera alerta de *tampering* de alta severidad | Operar con *Living off the Land* asumiendo visibilidad |
-| **Subir scripts automáticos a `/tmp`** | Alerta de escritura/ejecución en rutas temporales | Consultas puntuales en memoria o *builtins* de Bash |
+| **Subir scripts automáticos a `/tmp`** | Posible alerta de escritura/ejecución en rutas temporales | Consultas puntuales en memoria o *builtins* de Bash, siempre que sean apropiados |
 | **Cadenas de procesos raras (`nginx` -> `nc`)** | Firma clásica de post-explotación en EDR | Minimizar shells redundantes y reutilizar canales legítimos |
 
 ## Huella y mirada defensiva

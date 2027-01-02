@@ -123,7 +123,7 @@ Muchos administradores habilitan **SNMP v1/v2c** con *community strings* por def
 ❯ snmpwalk -v2c -c public 10.10.10.20 1.3.6.1.2.1.4.20.1.1
 ```
 
-En auditorías reales, la tabla de parámetros de procesos (`hrSWRunParameters`) frecuentemente expone **contraseñas pasadas por línea de comandos**, rutas de *scripts* internos y *tokens* de servicio sin necesidad de autenticarse en el servidor. Además, las tablas de red ayudan a descubrir **subredes internas adicionales** antes de hacer *pivoting*.
+En auditorías reales, la tabla de parámetros de procesos (`hrSWRunParameters`) puede exponer **argumentos sensibles pasados por línea de comandos**, rutas de *scripts* internos y datos de servicio sin necesidad de autenticarse en el servidor. Además, las tablas de red ayudan a descubrir **subredes internas adicionales** antes de hacer *pivoting*. El contenido exacto depende de las OIDs expuestos y de los permisos de la comunidad SNMP.
 
 <br>
 
@@ -148,7 +148,7 @@ Redis está diseñado para redes confiables y con frecuencia se despliega en `12
 
 ### Impacto crítico: escritura de archivos con `CONFIG SET`
 
-Si Redis corre con un usuario con permisos de escritura (por ejemplo `root` o un usuario con `/home`), los comandos `CONFIG SET dir <ruta>`, `CONFIG SET dbfilename <archivo>` y `SAVE` permiten volcar una llave pública SSH en `authorized_keys` o un archivo en `/etc/cron.d/` en entornos de laboratorio:
+Si Redis corre bajo una cuenta con permisos de escritura sobre una ruta concreta, los comandos `CONFIG SET dir <ruta>`, `CONFIG SET dbfilename <archivo>` y `SAVE` pueden permitir escribir archivos en esa ruta. Por ejemplo, en un laboratorio autorizado se puede probar si una configuración controla el destino de escritura; el impacto real depende de la identidad del proceso, los permisos del sistema de archivos y las versiones o políticas que restringen `CONFIG`.
 
 ```bash
 # Solo verificación en entorno de laboratorio: comprobar si el comando CONFIG está habilitado
@@ -164,7 +164,7 @@ Si Redis corre con un usuario con permisos de escritura (por ejemplo `root` o un
 
 ## 5. Detección (`auditd` / red) y matriz rápida de verificación y *hardening*
 
-Como analizamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, monitorear los archivos de configuración y el acceso lateral a estos puertos permite detectar abuso con muy pocos falsos positivos:
+Como analizamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, monitorear los archivos de configuración y el acceso lateral a estos puertos puede ayudar a detectar abuso con una línea base adecuada:
 
 ```bash
 # Reglas auditd para vigilar cambios en exportaciones NFS y configuración de Samba/SNMP/Redis

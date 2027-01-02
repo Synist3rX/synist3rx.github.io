@@ -13,7 +13,7 @@ page_id: 38
 
 Después de escanear la red externa con técnicas como las de <a href="{{ _036_nmap_avanzado.url }}" target="_blank" rel="noopener noreferrer">Nmap Avanzado</a> y conseguir acceso a una máquina Linux, es muy común encontrarse con un panorama aparentemente limpio: `ss -tulnp` no muestra servicios internos interesantes, no hay binarios SUID obvios y `sudo -l` está vacío.
 
-Sin embargo, muchos *daemons* modernos no se comunican por TCP/UDP, sino mediante **Unix Domain Sockets (UDS)** e **IPC local** (comunicación entre procesos). Un archivo `.sock` con permisos demasiado amplios —o un *abstract socket* sin validación de credenciales— puede ofrecer exactamente la misma capacidad de control o ejecución como `root` que una API expuesta sin autenticación.
+Sin embargo, muchos *daemons* modernos no se comunican por TCP/UDP, sino mediante **Unix Domain Sockets (UDS)** e **IPC local** (comunicación entre procesos). Un archivo `.sock` con permisos demasiado amplios —o un *abstract socket* sin validación de credenciales— puede permitir que un usuario local controle acciones de un servicio que se ejecuta con más privilegios.
 
 > **Aviso de laboratorio:** Todas las pruebas y técnicas de este artículo deben ejecutarse únicamente en entornos propios, laboratorios controlados o sistemas con autorización explícita por escrito.
 
@@ -46,7 +46,7 @@ Sin embargo, muchos *daemons* modernos no se comunican por TCP/UDP, sino mediant
 
 Un **Unix Domain Socket (`AF_UNIX`)** funciona como un canal bidireccional entre procesos dentro del mismo host. A diferencia de un *socket* TCP:
 
-* **No usa IP ni puerto:** se representa como un archivo especial (tipo `s`) en el sistema de archivos (por ejemplo, `/run/docker.sock` o `/tmp/app.sock`).
+* **No usa IP ni puerto:** en el caso de los *filesystem sockets*, se representa como un archivo especial (tipo `s`) en el sistema de archivos (por ejemplo, `/run/docker.sock` o `/tmp/app.sock`). Los *abstract sockets* existen sin esa entrada en disco.
 * **No atraviesa la pila de red TCP/IP:** evita firewalls de red (`iptables`/`nftables`) y no aparece en ningún barrido de Nmap.
 * **Su control de acceso por defecto es el sistema de archivos:** quien tenga permisos de lectura y escritura (`rw`) sobre el archivo `.sock` (por usuario, grupo o ACL) suele poder enviar comandos al servicio que escucha detrás.
 
@@ -85,7 +85,7 @@ Linux soporta un tipo especial de *socket* Unix llamado **abstract namespace soc
 ❯ awk '$8 ~ /^@/ {print $8}' /proc/net/unix
 ```
 
-Como no tienen un archivo asociado, **no heredan permisos del sistema de archivos (`chmod`/`chown`)**: cualquier usuario local dentro del mismo *network namespace* puede conectarse a ellos, por lo que dependen por completo de que el programa valide al cliente en código (por ejemplo con `SO_PEERCRED`).
+Como no tienen un archivo asociado, **no heredan permisos del sistema de archivos (`chmod`/`chown`)**. Su visibilidad depende del *network namespace* y de la política aplicada por el servicio; por ello, una aplicación que exponga acciones sensibles debe validar al cliente en código (por ejemplo con `SO_PEERCRED`) o aplicar otro mecanismo de autorización.
 
 ### Qué priorizar en la revisión
 
@@ -193,7 +193,7 @@ Es muy común encontrar el *socket* montado dentro de un contenedor de CI/CD, *d
 
 ### Variantes modernas: `containerd.sock`, `crio.sock` y `podman.sock`
 
-En clústeres Kubernetes o hosts modernos donde Docker ya no es el *runtime* principal, la misma lógica aplica a **`/run/containerd/containerd.sock`**, **`/run/crio/crio.sock`** o **`/run/podman/podman.sock`**. Si un contenedor o usuario tiene escritura sobre cualquiera de estos *sockets*, puede manipular contenedores privilegiados, leer secretos montados o acceder al sistema de archivos del nodo.
+En clústeres Kubernetes o hosts modernos donde Docker ya no es el *runtime* principal, conviene revisar también **`/run/containerd/containerd.sock`**, **`/run/crio/crio.sock`** y **`/run/podman/podman.sock`**. El impacto exacto depende del *runtime*, de su API y de la configuración del socket; el acceso no siempre equivale directamente al control total del nodo.
 
 <br>
 
@@ -247,7 +247,7 @@ pid, uid, gid = struct.unpack("3i", creds)
 
 <div id="resumen-ipc"></div>
 
-## 7. Tabla de verificación rápida y cierre
+## 7. Tabla de verificación rápida
 
 | Paso | Comando / Acción | Objetivo |
 | :--- | :--- | :--- |

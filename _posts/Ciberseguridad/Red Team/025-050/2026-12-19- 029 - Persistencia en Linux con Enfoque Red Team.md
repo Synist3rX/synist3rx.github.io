@@ -18,7 +18,7 @@ page_id: 29
 
 Después de completar la <a href="{{ _026_enum_ofensiva.url }}">enumeración de bajo ruido</a>, lograr una <a href="{{ _027_estabilizacion_shell.url }}">shell estable</a> y validar una ruta de <a href="{{ _028_escalada_privilegios.url }}">escalada de privilegios</a>, surge una realidad operativa: **el acceso inicial es frágil**. Un reinicio del servidor, la rotación de un contenedor, un parche de emergencia o la caída de la red pueden cerrar tu sesión y obligarte a empezar desde cero.
 
-En **Red Team**, la persistencia no consiste en llenar el sistema de *backdoors* ruidosas ni en abrir puertos evidentes. Consiste en **establecer un mecanismo de retorno mínimo, predecible, cifrado y reversible** que sobreviva a eventos esperados (como un reinicio) y que pueda documentarse y retirarse limpiamente al finalizar la evaluación.
+En **Red Team**, la persistencia no consiste en llenar el sistema de *backdoors* ruidosas ni en abrir puertos evidentes. Consiste en **establecer un mecanismo de retorno mínimo, controlado y reversible** que sobreviva a eventos previstos (como un reinicio) y que pueda documentarse y retirarse limpiamente al finalizar la evaluación.
 
 > **Alcance autorizado:** los ejemplos de este post deben ejecutarse únicamente en laboratorios propios o sistemas para los que tengas autorización escrita. Antes de probar una técnica, define el alcance, registra toda modificación y prepara la reversión.
 
@@ -30,7 +30,7 @@ Antes de tocar un archivo de configuración o registrar una tarea, evalúa tres 
 
 * **Reversibilidad garantizada:** lleva un registro exacto de cada ruta, hash original, línea agregada y cuenta involucrada para poder revertir todo sin dejar residuos.
 
-* **Coherencia con el entorno:** en un servidor con SSH expuesto hacia la red interna, una llave pública en `authorized_keys` suele generar mucho menos ruido que abrir un puerto nuevo en el firewall.
+* **Coherencia con el entorno:** en un servidor con SSH expuesto hacia la red interna, una llave pública en `authorized_keys` puede ser menos visible que abrir un puerto nuevo, pero sigue modificando autenticación y debe registrarse y retirarse.
 
 ## 1. Persistencia basada en SSH (`authorized_keys` y opciones de restricción)
 
@@ -75,7 +75,7 @@ $ echo '*/30 * * * * root /usr/local/bin/health-sync.sh' | tee /etc/cron.d/healt
 $ chmod 644 /etc/cron.d/health-sync
 ```
 
-**Tip de OpSec:** una ejecución cada 30 o 60 minutos genera muchísimo menos ruido de red y menos registros que una tarea ejecutándose cada minuto (`* * * * *`).
+**Nota operativa:** una ejecución cada 30 o 60 minutos puede generar menos tráfico y registros que una tarea cada minuto (`* * * * *`). La frecuencia debe ajustarse al propósito de la prueba y a la línea base del entorno.
 
 ### `systemd` Timers (nivel usuario y sistema)
 

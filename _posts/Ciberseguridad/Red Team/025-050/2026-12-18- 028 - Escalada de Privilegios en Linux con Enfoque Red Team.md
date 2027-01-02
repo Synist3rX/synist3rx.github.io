@@ -38,7 +38,7 @@ Retomando el escenario de nuestra <a href="{{ _026_enum_ofensiva.url }}">enumera
 
 ### 1. Tareas programadas (`cron`) y scripts escribibles
 
-Que un script tenga permisos de escritura para tu grupo no garantiza nada por sí solo: **tienes que confirmar que un usuario privilegiado lo ejecuta y cómo lo invoca**.
+Que un script tenga permisos de escritura para tu grupo no garantiza una escalada por sí solo: **tienes que confirmar que un usuario privilegiado lo ejecuta, cómo lo invoca y qué restricciones afectan a esa ejecución**.
 
 ```bash
 # Comando: buscar referencias a backup.sh en tareas cron del sistema
@@ -65,7 +65,7 @@ Si el script es invocado por `root` cada 5 minutos, puedes añadir una acción m
 
 ### 2. Hijacking de `PATH` en scripts o binarios SUID
 
-Cuando un script o binario SUID se ejecuta como `root` y llama a un comando **sin ruta absoluta** (por ejemplo `tar` en vez de `/usr/bin/tar`), el sistema busca ese ejecutable siguiendo el orden de la variable `PATH`.
+Cuando un script o binario ejecutado como `root` llama a un comando **sin ruta absoluta** (por ejemplo `tar` en vez de `/usr/bin/tar`), el sistema busca ese ejecutable siguiendo la variable `PATH` heredada por el proceso.
 
 En Linux, un script con bit SUID no conserva automáticamente los privilegios del propietario; el comportamiento depende del intérprete y de las restricciones del kernel. El secuestro de `PATH` es más fiable en binarios SUID escritos en C, en scripts ejecutados por `cron` o `systemd`, y en servicios que heredan una variable `PATH` controlable.
 
@@ -93,7 +93,7 @@ $ export PATH=/tmp:$PATH
 
 ### 3. Abuso de `sudo` y `LD_PRELOAD`
 
-Cuando `sudo -n -l` devuelve una regla permitida, revisa primero si existe `env_keep+=LD_PRELOAD`. Si puedes ejecutar un binario dinámico compatible con `sudo` (por ejemplo `find` o `env`) y `sudo` conserva `LD_PRELOAD`, es posible cargar una biblioteca compartida (`.so`) en C que se ejecute con privilegios de `root` antes de que arranque el binario.
+Cuando `sudo -n -l` devuelve una regla permitida, revisa primero si existe `env_keep+=LD_PRELOAD`. Si puedes ejecutar un binario dinámico compatible con `sudo` y la configuración conserva `LD_PRELOAD`, puede ser posible cargar una biblioteca compartida (`.so`) en C que se ejecute con privilegios elevados antes de que arranque el binario. La configuración debe validar que `sudo` no filtre la variable.
 
 ```bash
 # Comando: verificar reglas de sudo sin pedir contraseña (no interactivo)
@@ -198,7 +198,7 @@ Pertenecer a ciertos grupos en Linux equivale prácticamente a ser `root`, aunqu
 $ docker run -v /:/mnt --rm -it alpine chroot /mnt sh
 ```
 
-* **Grupo `adm`:** suele dar acceso de lectura a logs en `/var/log/`, donde a veces se filtran tokens, rutas internas o credenciales en texto plano.
+* **Grupo `adm`:** puede dar acceso de lectura a logs en `/var/log/`, donde a veces aparecen tokens, rutas internas o datos sensibles. El acceso exacto depende de permisos y reglas de rotación.
 
 * **Grupo `disk`:** permite leer bloques crudos del disco (`/dev/sda1`, etc.), lo cual hace posible extraer archivos sensibles como `/etc/shadow` o llaves privadas SSH usando utilidades como `debugfs`.
 

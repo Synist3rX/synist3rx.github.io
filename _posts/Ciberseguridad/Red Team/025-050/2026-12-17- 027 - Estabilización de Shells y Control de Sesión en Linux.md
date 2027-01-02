@@ -20,13 +20,13 @@ Antes de avanzar con la <a href="{{ _026_enum_ofensiva.url }}">enumeración de b
 
 ## ¿Por qué se siente "rota" una reverse shell básica?
 
-Una *shell* inversa estándar suele conectar tu terminal con un proceso remoto usando flujos simples (`stdin`, `stdout`, `stderr`) sin asignar una **pseudoterminal (PTY)**. Eso provoca tres limitaciones inmediatas:
+Una *shell* inversa estándar suele conectar tu terminal con un proceso remoto usando flujos simples (`stdin`, `stdout`, `stderr`) sin asignar una **pseudoterminal (PTY)**. Eso puede provocar tres limitaciones:
 
-* **Sin control de señales:** `Ctrl+C` (`SIGINT`) se interpreta en tu máquina local y cierra tu listener (`nc`), en vez de enviarse al proceso remoto.
+* **Sin control de señales:** `Ctrl+C` (`SIGINT`) puede quedar en la terminal local y no llegar a la shell remota, dependiendo de cómo esté configurado el listener.
 
 * **Sin programas interactivos:** utilidades como `su`, `sudo`, `ssh` o `nano` exigen un TTY real para ocultar contraseñas o manejar la pantalla.
 
-* **Sin edición de línea ni tamaño:** no funcionan las flechas de dirección, el autocompletado con `Tab`, ni se ajusta el ancho de líneas largas en la salida de comandos.
+* **Sin edición de línea ni tamaño:** pueden faltar las flechas de dirección, el autocompletado con `Tab` y el ajuste del tamaño de la terminal.
 
 Si quieres repasar cómo nacieron y evolucionaron estos intérpretes, puedes revisar <a href="{{ _002_origenes_shell.url }}">Orígenes de las Shell que conocemos</a>.
 
@@ -159,13 +159,13 @@ En ejercicios de Red Team, no siempre conviene quedarse colgado de una *reverse 
 
 * **Usar `rlwrap` en tu listener local:** si por alguna razón no puedes hacer el paso de `stty raw`, iniciar tu listener con `rlwrap nc -lvnp 4444` te da historial y flechas de forma inmediata sin ejecutar nada extra en la víctima.
 
-* **Cuidar cambios de usuario (`su` / `sudo -i`):** una vez estabilizado el PTY, ya podrás usar `su - usuario` o `sudo -i` sin errores de *no tty present*. Ten en cuenta que al abrir una subshell como otro usuario se hereda el tamaño de pantalla, pero conviene validar `id` y `export TERM=xterm` si notas desajustes.
+* **Cuidar cambios de usuario (`su` / `sudo -i`):** una vez estabilizado el PTY, podrás usar `su - usuario` o `sudo -i` si tu autorización y el entorno lo permiten. Ten en cuenta que al abrir una subshell como otro usuario se hereda el tamaño de pantalla, pero conviene validar `id` y `export TERM=xterm` si notas desajustes.
 
 * **Mantener el historial controlado:** si estás en un laboratorio y no quieres ensuciar `~/.bash_history`, desactiva el volcado al inicio de la sesión con `unset HISTFILE` en lugar de borrar archivos después.
 
 * **Evitar sesiones redundantes:** abrir múltiples *reverse shells* paralelas aumenta las conexiones TCP activas y el ruido en registros de red. Una sola sesión bien estabilizada vale más que cuatro inestables.
 
-* **Aprovechar llaves SSH (si es válido en tu alcance):** en algunos escenarios, si obtienes una llave privada legítima o acceso autorizado para persistencia, moverte a una sesión SSH real te da TTY nativo, cifrado y estabilidad superior.
+* **Aprovechar llaves SSH (si es válido en tu alcance):** si cuentas con autorización y una identidad legítima, moverte a una sesión SSH real puede proporcionar TTY nativo, cifrado y estabilidad superior.
 
 ## ¿Qué hacer si la shell se cierra o se corrompe tu terminal?
 
