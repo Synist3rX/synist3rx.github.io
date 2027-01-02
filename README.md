@@ -10,6 +10,7 @@
 
 ### 2027
 
+* **#048 - *11 Ene 2027* - [Recolección y Abuso de Credenciales en Linux: PAM, SSH Agents, Keyrings y Memoria](https://synist3rx.github.io/ciberseguridad/red%20team/048-Recoleccion-y-Abuso-de-Credenciales-en-Linux)**
 * **#047 - *10 Ene 2027* - [Persistencia Sigilosa en Linux: Más Allá de rc.local y Crontab](https://synist3rx.github.io/ciberseguridad/red%20team/047-Persistencia-Sigilosa-en-Linux)**
 * **#046 - *09 Ene 2027* - [Pivoting y Túneles Avanzados en Linux: ligolo-ng, chisel y socat frente a SSH](https://synist3rx.github.io/ciberseguridad/red%20team/046-Pivoting-y-Tuneles-Avanzados-en-Linux)**
 * **#045 - *08 Ene 2027* - [Enumeración y Abuso de Servicios Internos en Linux: NFS, SMB, SNMP y Redis](https://synist3rx.github.io/ciberseguridad/red%20team/045-Enumeracion-y-Abuso-de-Servicios-Internos-en-Linux)**
