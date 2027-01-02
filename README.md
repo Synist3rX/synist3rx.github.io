@@ -2,14 +2,15 @@
 
 ## Archivo
 
-**Publicaciones: *46***
-* **2027: *9***
+**Publicaciones: *47***
+* **2027: *10***
 * **2026: *12***
 * **2023: *8***
 * **2022: *17***
 
 ### 2027
 
+* **#047 - *10 Ene 2027* - [Persistencia Sigilosa en Linux: Más Allá de rc.local y Crontab](https://synist3rx.github.io/ciberseguridad/red%20team/047-Persistencia-Sigilosa-en-Linux)**
 * **#046 - *09 Ene 2027* - [Pivoting y Túneles Avanzados en Linux: ligolo-ng, chisel y socat frente a SSH](https://synist3rx.github.io/ciberseguridad/red%20team/046-Pivoting-y-Tuneles-Avanzados-en-Linux)**
 * **#045 - *08 Ene 2027* - [Enumeración y Abuso de Servicios Internos en Linux: NFS, SMB, SNMP y Redis](https://synist3rx.github.io/ciberseguridad/red%20team/045-Enumeracion-y-Abuso-de-Servicios-Internos-en-Linux)**
 * **#044 - *07 Ene 2027* - [Hijacking de Ejecución en Linux: LD_PRELOAD, RPATH/RUNPATH y Abuso de Carga Dinámica](https://synist3rx.github.io/ciberseguridad/red%20team/044-Hijacking-de-Ejecucion-en-Linux)**
