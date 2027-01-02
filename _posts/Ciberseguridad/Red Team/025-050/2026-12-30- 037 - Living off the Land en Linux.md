@@ -50,7 +50,7 @@ Subir un binario compilado o un *script* a `/tmp`, `/dev/shm` o `/var/tmp` puede
 2. **Reputación y *hashes*:** detección por firma, reglas YARA o anomalías en el inventario de binarios (como `AIDE` o `osquery`).
 3. **Ejecución inusual:** procesos nacidos desde `/tmp`, `/dev/shm` o `/var/tmp` (una de las reglas clásicas más fiables en cualquier SIEM).
 
-Usar utilidades legítimas (`/usr/bin/python3`, `/usr/bin/curl`, `/usr/bin/awk`, `/usr/bin/tar`, `/usr/bin/openssl`) puede evitar escribir un ejecutable nuevo en disco. Sin embargo, **no elimina la acción ni vuelve invisible el proceso**: la llamada al sistema `execve` puede registrar el binario, los argumentos completos, el usuario (`uid`/`euid`) y el proceso padre (`ppid`), tal como detallamos en <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>.
+Usar utilidades legítimas (`/usr/bin/python3`, `/usr/bin/curl`, `/usr/bin/awk`, `/usr/bin/tar`, `/usr/bin/openssl`) puede evitar escribir un ejecutable nuevo en disco. Sin embargo, **no elimina la acción ni vuelve invisible el proceso**: la llamada al sistema `execve` puede registrar el binario, los argumentos completos, el usuario (`uid`/`euid`) y el proceso padre (`ppid`), tal como detallamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>.
 
 <br>
 
@@ -187,7 +187,7 @@ En servidores auditados, leer rutas críticas (`/etc/shadow`, llaves SSH o archi
 
 ## 5. Ejecución, abuso de contexto y *wildcard injection* (GTFOBins con criterio)
 
-**GTFOBins** documenta cómo binarios legítimos pueden romper restricciones de `sudo`, `SUID`, *capabilities* o *restricted shells*. Más allá de memorizar una entrada concreta, conviene entender los **patrones de abuso** y probarlos únicamente en un laboratorio autorizado (en línea con <a href="{{ _028_escalada_priv.url }}" target="_blank" rel="noopener noreferrer">Escalada de Privilegios en Linux</a>):
+**GTFOBins** documenta cómo binarios legítimos pueden romper restricciones de `sudo`, `SUID`, *capabilities* o *restricted shells*. Más allá de memorizar una entrada concreta, conviene entender los **patrones de abuso** y probarlos únicamente en un laboratorio autorizado (en línea con <a href="{{ _028_escalada_priv.url }}">Escalada de Privilegios en Linux</a>):
 
 ### Patrón 1: binarios que lanzan subprocesos (`find`, `tar`, `env`)
 
@@ -256,7 +256,7 @@ Elegir un *LOLBin* no elimina la telemetría; cambia **qué eventos puede observ
 -a always,exit -F arch=b64 -S memfd_create -k fileless_memfd
 ```
 
-Vigilar `python3` o `curl` por sí solos en un servidor web puede generar muchos falsos positivos. En cambio, correlacionar contexto como **`euid=0` + `execve` inusual**, **`memfd_create`** o conexiones salientes iniciadas por **`bash`/`sh`** puede mejorar la fidelidad de una alerta, pero el resultado depende de la línea base y de las reglas disponibles. La utilidad defensiva de este análisis está en establecer una línea base y validar qué comportamientos detecta el entorno, como vimos en <a href="{{ _026_enum_ofensiva.url }}" target="_blank" rel="noopener noreferrer">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>.
+Vigilar `python3` o `curl` por sí solos en un servidor web puede generar muchos falsos positivos. En cambio, correlacionar contexto como **`euid=0` + `execve` inusual**, **`memfd_create`** o conexiones salientes iniciadas por **`bash`/`sh`** puede mejorar la fidelidad de una alerta, pero el resultado depende de la línea base y de las reglas disponibles. La utilidad defensiva de este análisis está en establecer una línea base y validar qué comportamientos detecta el entorno, como vimos en <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>.
 
 <br>
 

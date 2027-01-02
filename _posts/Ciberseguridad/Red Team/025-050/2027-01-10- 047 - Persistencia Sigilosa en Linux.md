@@ -12,7 +12,7 @@ page_id: 47
 {% assign _043_abuso_cron_systemd_timers = site.posts | where: "page_id", 43 | first %}
 {% assign _044_hijacking_ejecucion_ld_preload_rpath = site.posts | where: "page_id", 44 | first %}
 
-En <a href="{{ _029_persistencia_linux.url }}" target="_blank" rel="noopener noreferrer">Persistencia en Linux con Enfoque Red Team</a> revisamos las bases clásicas (`crontab`, `rc.local`, llaves SSH) y en <a href="{{ _043_abuso_cron_systemd_timers.url }}" target="_blank" rel="noopener noreferrer">Abuso de cron y systemd Timers</a> vimos cómo las tareas programadas pueden convertirse en vectores de escalada. Sin embargo, en auditorías sobre entornos monitoreados, **los mecanismos clásicos suelen ser los primeros que revisa un analista** al buscar cambios de persistencia.
+En <a href="{{ _029_persistencia_linux.url }}">Persistencia en Linux con Enfoque Red Team</a> revisamos las bases clásicas (`crontab`, `rc.local`, llaves SSH) y en <a href="{{ _043_abuso_cron_systemd_timers.url }}">Abuso de cron y systemd Timers</a> vimos cómo las tareas programadas pueden convertirse en vectores de escalada. Sin embargo, en auditorías sobre entornos monitoreados, **los mecanismos clásicos suelen ser los primeros que revisa un analista** al buscar cambios de persistencia.
 
 Este manual de campo revisa rutas de **persistencia menos visibles** que operan en capas distintas del sistema operativo: **reglas `udev`**, **módulos y *hooks* de `PAM`**, **generadores de `systemd`** y ***hooks* de `MOTD` / `profile.d` / Git**. Detalla cómo funcionan por dentro, qué huella pueden dejar en `auditd` / `eBPF` / `journald` y cómo cazarlas o endurecer el host.
 
@@ -188,7 +188,7 @@ En auditorías reales, la forma más rápida de detectar *scripts* plantados en 
 
 ## 6. Caza de persistencia (*threat hunting*), `auditd` / `eBPF` y matriz de riesgo
 
-Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>, estas rutas suelen cambiar con menos frecuencia que las tareas generales del usuario. Vigilarlas puede mejorar la detección, pero la fidelidad depende de una línea base y de excluir cambios legítimos de paquetes:
+Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, estas rutas suelen cambiar con menos frecuencia que las tareas generales del usuario. Vigilarlas puede mejorar la detección, pero la fidelidad depende de una línea base y de excluir cambios legítimos de paquetes:
 
 ### Reglas `auditd` recomendadas
 
@@ -223,4 +223,4 @@ Si quieres observar en vivo cualquier intento de abrir para escritura un archivo
 
 ## Cierre
 
-*(Si buscas aún más profundidad en persistencia global en espacio de usuario, combina este post con <a href="{{ _044_hijacking_ejecucion_ld_preload_rpath.url }}" target="_blank" rel="noopener noreferrer">Hijacking de Ejecución en Linux (`LD_PRELOAD` y `ld.so.preload`)</a>).*
+*(Si buscas aún más profundidad en persistencia global en espacio de usuario, combina este post con <a href="{{ _044_hijacking_ejecucion_ld_preload_rpath.url }}">Hijacking de Ejecución en Linux (`LD_PRELOAD` y `ld.so.preload`)</a>).*

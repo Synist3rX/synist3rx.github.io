@@ -15,12 +15,12 @@ page_id: 0
 </p>
 <p>
     <span class="about-link-capsule">
-        Github: <b><a href="https://github.com/Synist3rX" target="_blank">Synist3rX</a></b>
+        Github: <b><a href="https://github.com/Synist3rX" target="_blank" rel="noopener noreferrer">Synist3rX</a></b>
     </span>
 </p>
 <p>
     <span class="about-link-capsule">
-        Hack The Box: <b><a href="https://app.hackthebox.com/public/users/861002" target="_blank">Synist3rx</a></b>
+        Hack The Box: <b><a href="https://app.hackthebox.com/public/users/861002" target="_blank" rel="noopener noreferrer">Synist3rx</a></b>
     </span>
 </p>
 

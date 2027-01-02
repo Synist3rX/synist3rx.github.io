@@ -12,7 +12,7 @@ page_id: 48
 {% assign _031_evasion_deteccion_opsec = site.posts | where: "page_id", 31 | first %}
 {% assign _047_persistencia_sigilosa_linux = site.posts | where: "page_id", 47 | first %}
 
-En <a href="{{ _047_persistencia_sigilosa_linux.url }}" target="_blank" rel="noopener noreferrer">Persistencia Sigilosa en Linux</a> vimos cómo subsistemas como `PAM` o `udev` permiten mantener acceso en el tiempo. El paso lógico siguiente dentro de una auditoría defensiva —especialmente antes de revisar un salto lateral en <a href="{{ _030_movimiento_lateral.url }}" target="_blank" rel="noopener noreferrer">Movimiento Lateral y Pivoting</a>— es **entender dónde residen y cómo circulan las credenciales vivas dentro de un host Linux**.
+En <a href="{{ _047_persistencia_sigilosa_linux.url }}">Persistencia Sigilosa en Linux</a> vimos cómo subsistemas como `PAM` o `udev` permiten mantener acceso en el tiempo. El paso lógico siguiente dentro de una auditoría defensiva —especialmente antes de revisar un salto lateral en <a href="{{ _030_movimiento_lateral.url }}">Movimiento Lateral y Pivoting</a>— es **entender dónde residen y cómo circulan las credenciales vivas dentro de un host Linux**.
 
 A diferencia de los archivos estáticos en texto plano, las credenciales en memoria y en sesión (**`SSH Agents`**, **almacenes `Keyring`/`KWallet`**, **cachés de `sudo`**, **variables de entorno** y **flujos `PAM`**) pueden pasar desapercibidas en auditorías básicas. Este manual de campo cubre su mecánica interna, verificación segura en laboratorio, telemetría con `auditd`/`eBPF` y medidas reales de *hardening*.
 
@@ -30,13 +30,13 @@ A diferencia de los archivos estáticos en texto plano, las credenciales en memo
 ## Índice
 
 - [Índice](#índice)
-- [1. Abuso de `SSH Agent Forwarding` (`SSH_AUTH_SOCK`)](#ssh-agent)
+- [1. Abuso de `SSH Agent Forwarding` (`SSH_AUTH_SOCK`)](#1-abuso-de-ssh-agent-forwarding-ssh_auth_sock)
   - [Verificación en un host comprometido](#verificación-en-un-host-comprometido)
-- [2. Credenciales expuestas en procesos (`/proc/<pid>/environ` y `cmdline`)](#proc-environ)
-- [3. *Keyrings* de sesión (`GNOME Keyring` y `KWallet`)](#keyrings)
-- [4. Memoria de procesos, `ptrace_scope` y caché de `sudo`](#memoria-ptrace)
-- [5. Captura en flujos `PAM` y credenciales de servicios](#pam-credenciales)
-- [6. Detección (`auditd` / `eBPF`), *hardening* y matriz de riesgo](#deteccion-matriz)
+- [2. Credenciales expuestas en procesos (`/proc/<pid>/environ` y `cmdline`)](#2-credenciales-expuestas-en-procesos-procpidenviron-y-cmdline)
+- [3. *Keyrings* de sesión (`GNOME Keyring` y `KWallet`)](#3-keyrings-de-sesión-gnome-keyring-y-kwallet)
+- [4. Memoria de procesos, `ptrace_scope` y caché de `sudo`](#4-memoria-de-procesos-ptrace_scope-y-caché-de-sudo)
+- [5. Captura en flujos `PAM` y credenciales de servicios](#5-captura-en-flujos-pam-y-credenciales-de-servicios)
+- [6. Detección (`auditd` / `eBPF`), *hardening* y matriz de riesgo](#6-detección-auditd--ebpf-hardening-y-matriz-de-riesgo)
   - [Reglas `auditd` recomendadas](#reglas-auditd-recomendadas)
   - [Ejemplo rápido con `eBPF` (`bpftrace`)](#ejemplo-rápido-con-ebpf-bpftrace)
   - [Matriz rápida de riesgo y *hardening*](#matriz-rápida-de-riesgo-y-hardening)
@@ -77,7 +77,7 @@ Aunque el socket suele tener permisos restringidos al propio usuario (`0600`), *
 
 ## 2. Credenciales expuestas en procesos (`/proc/<pid>/environ` y `cmdline`)
 
-Como parte de la revisión de bajo ruido descrita en <a href="{{ _026_enum_ofensiva.url }}" target="_blank" rel="noopener noreferrer">Enumeración Ofensiva en Linux</a>, inspeccionar los archivos virtuales de `/proc` puede revelar *tokens*, claves de API o contraseñas pasadas por línea de comandos o variables de entorno a procesos activos:
+Como parte de la revisión de bajo ruido descrita en <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva en Linux</a>, inspeccionar los archivos virtuales de `/proc` puede revelar *tokens*, claves de API o contraseñas pasadas por línea de comandos o variables de entorno a procesos activos:
 
 ```bash
 # Inspeccionar el entorno de procesos visibles para tu usuario (filtrando palabras clave comunes)
@@ -139,7 +139,7 @@ Además, **`sudo`** mantiene un *timestamp* de autenticación en caché (habitua
 
 ## 5. Captura en flujos `PAM` y credenciales de servicios
 
-Como detallamos en <a href="{{ _047_persistencia_sigilosa_linux.url }}" target="_blank" rel="noopener noreferrer">Persistencia Sigilosa en Linux</a>, cualquier alteración privilegiada sobre la pila de autenticación (`PAM`) —por ejemplo, mediante `pam_exec.so` con `expose_authtok` o un módulo `.so` malicioso— representa un riesgo crítico porque puede exponer datos de autenticación al programa externo en el momento de la autenticación.
+Como detallamos en <a href="{{ _047_persistencia_sigilosa_linux.url }}">Persistencia Sigilosa en Linux</a>, cualquier alteración privilegiada sobre la pila de autenticación (`PAM`) —por ejemplo, mediante `pam_exec.so` con `expose_authtok` o un módulo `.so` malicioso— representa un riesgo crítico porque puede exponer datos de autenticación al programa externo en el momento de la autenticación.
 
 En una auditoría defensiva, el foco debe estar en confirmar que:
 1. No existan módulos desconocidos ni referencias inesperadas a `pam_exec.so` o `expose_authtok` en `/etc/pam.d/`.
@@ -153,7 +153,7 @@ En una auditoría defensiva, el foco debe estar en confirmar que:
 
 ## 6. Detección (`auditd` / `eBPF`), *hardening* y matriz de riesgo
 
-Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>, vigilar las operaciones de inspección de memoria (`ptrace`) y cambios en la configuración de autenticación o *mounts* de `/proc` puede generar telemetría de alto valor cuando se cruza con una línea base del host:
+Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, vigilar las operaciones de inspección de memoria (`ptrace`) y cambios en la configuración de autenticación o *mounts* de `/proc` puede generar telemetría de alto valor cuando se cruza con una línea base del host:
 
 ### Reglas `auditd` recomendadas
 

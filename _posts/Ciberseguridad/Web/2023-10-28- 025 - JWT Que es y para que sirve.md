@@ -12,7 +12,7 @@ page_id: 25
 
 ## ¿Qué es JWT?
 
-Un **JWT** (*JSON Web Token*) es un estándar abierto definido por el <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank">RFC 7519</a>. Representa información como un objeto <a href="{{ _014_json.url }}">JSON</a> firmado y compacta.
+Un **JWT** (*JSON Web Token*) es un estándar abierto definido por el <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener noreferrer">RFC 7519</a>. Representa información como un objeto <a href="{{ _014_json.url }}">JSON</a> firmado y compacta.
 
 Un JWT no cifra su contenido: la firma garantiza integridad y autenticidad, pero el encabezado y la carga útil pueden ser decodificados por cualquiera.
 
@@ -65,7 +65,7 @@ Encoded: **header**.**payload**.**signature**
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiSm9obiBEb2UiLCJpYXQiOjE1MTYyMzkwMjJ9.hqWGSaFpvbrXkOWc6lrnffhNWR19W_S1YKFBx2arWBk
 ```
 
-Podemos ver más claramente el como funciona JWT en esta web: **<a href="https://jwt.io/" target="_blank">JWT.io</a>**
+Podemos ver más claramente el como funciona JWT en esta web: **<a href="https://jwt.io/" target="_blank" rel="noopener noreferrer">JWT.io</a>**
 
 
 ### Algoritmos de firma
@@ -96,7 +96,7 @@ La elección depende de la infraestructura. HS256 usa una clave compartida; RS25
 
 La seguridad de JWT depende de la implementación, la protección de claves y el manejo de fechas de vencimiento y revocación.
 
-En el **RFC 7518** que habla sobre **JSON Web Algorithms (JWA)**, podremos encontrar una lista completa de los tipos de algoritmos que podemos utilizar: <a href="https://datatracker.ietf.org/doc/html/rfc7518#section-3" target="_blank">3. Cryptographic Algorithms for Digital Signatures and MACs</a>
+En el **RFC 7518** que habla sobre **JSON Web Algorithms (JWA)**, podremos encontrar una lista completa de los tipos de algoritmos que podemos utilizar: <a href="https://datatracker.ietf.org/doc/html/rfc7518#section-3" target="_blank" rel="noopener noreferrer">3. Cryptographic Algorithms for Digital Signatures and MACs</a>
 
 
 ### ¿Qué son los Claims?

@@ -70,7 +70,7 @@ En disco, Linux no guarda estos permisos en los bits clásicos `rwx`, sino en un
 
 ## 2. Enumeración de bajo ruido (con y sin `getcap`)
 
-Como extensión directa a lo visto en <a href="{{ _026_enum_ofensiva.url }}" target="_blank" rel="noopener noreferrer">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>, existen dos niveles de revisión: **binarios en disco** y **capacidades del proceso actual**.
+Como extensión directa a lo visto en <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>, existen dos niveles de revisión: **binarios en disco** y **capacidades del proceso actual**.
 
 ### Con herramientas estándar (`getcap`, `capsh` y `getfattr`)
 
@@ -111,7 +111,7 @@ Para decodificar una máscara hexadecimal obtenida de `CapEff` o `CapBnd`:
 
 ## 3. Capacidades críticas y abuso práctico
 
-En línea con las metodologías de <a href="{{ _028_escalada_priv.url }}" target="_blank" rel="noopener noreferrer">Escalada de Privilegios en Linux</a> y <a href="{{ _037_living_off_the_land.url }}" target="_blank" rel="noopener noreferrer">Living off the Land en Linux</a>, estas son las capacidades que con mayor frecuencia permiten escalar a `root` o comprometer el sistema cuando se asignan a binarios equivocados:
+En línea con las metodologías de <a href="{{ _028_escalada_priv.url }}">Escalada de Privilegios en Linux</a> y <a href="{{ _037_living_off_the_land.url }}">Living off the Land en Linux</a>, estas son las capacidades que con mayor frecuencia permiten escalar a `root` o comprometer el sistema cuando se asignan a binarios equivocados:
 
 ### `cap_setuid` y `cap_setgid` (la vía más directa)
 
@@ -192,7 +192,7 @@ Por eso, antes de asumir un vector de escape en un contenedor, siempre verifica 
 
 ## 5. Detección con `auditd` y *hardening* verificable
 
-Tal como vimos en <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>, las capacidades extendidas se almacenan como **atributos extendidos (`xattr`)** en el sistema de archivos (`security.capability`). Desde el lado defensivo, pueden auditarse y endurecerse de forma muy precisa:
+Tal como vimos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, las capacidades extendidas se almacenan como **atributos extendidos (`xattr`)** en el sistema de archivos (`security.capability`). Desde el lado defensivo, pueden auditarse y endurecerse de forma muy precisa:
 
 ### Reglas de auditoría (`auditd`)
 

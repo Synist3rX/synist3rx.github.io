@@ -23,7 +23,7 @@ La FSF publica y mantiene varias licencias de software libre.
 
 La FSF posee derechos de autor sobre muchas piezas de GNU, como el GNU Compiler Collection. Como titular, puede defender los requisitos de copyleft de la GNU General Public License (GPL) cuando se producen infracciones sobre ese código.
 
-Desde 1991 hasta 2001, la aplicación de la *GPL* se hizo de manera informal, generalmente por el propio *Stallman*, a menudo con la asistencia del abogado de la *FSF*, *Eben Moglen*. En el interés de promover la asertividad *copyleft* por parte de las compañías de software al nivel que la FSF ya estaba haciendo, en 2004 *Harald Welte* lanzó <a href="https://gpl-violations.org" target="_blank">gpl-violations.org</a>.
+Desde 1991 hasta 2001, la aplicación de la *GPL* se hizo de manera informal, generalmente por el propio *Stallman*, a menudo con la asistencia del abogado de la *FSF*, *Eben Moglen*. En el interés de promover la asertividad *copyleft* por parte de las compañías de software al nivel que la FSF ya estaba haciendo, en 2004 *Harald Welte* lanzó <a href="https://gpl-violations.org" target="_blank" rel="noopener noreferrer">gpl-violations.org</a>.
 
 <div id="Licencias GNU"></div>
 
@@ -35,7 +35,7 @@ La FSF mantiene la <a href="{{ _007_tipos_licencias_software_libre.url }}#GNU LG
 
 ### Alojamiento de Proyectos
 
-La FSF aloja proyectos de software libre en <a href="https://savannah.gnu.org/" target="_blank">Savannah</a>. El servicio ofrece alojamiento, seguimiento de errores, control de versiones y listas de correo.
+La FSF aloja proyectos de software libre en <a href="https://savannah.gnu.org/" target="_blank" rel="noopener noreferrer">Savannah</a>. El servicio ofrece alojamiento, seguimiento de errores, control de versiones y listas de correo.
 
 <div id="Free Software Directory"></div>
 

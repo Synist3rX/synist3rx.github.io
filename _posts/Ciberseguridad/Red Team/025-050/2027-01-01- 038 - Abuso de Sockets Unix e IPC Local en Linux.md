@@ -11,7 +11,7 @@ page_id: 38
 {% assign _028_escalada_priv = site.posts | where: "page_id", 28 | first %}
 {% assign _036_nmap_avanzado = site.posts | where: "page_id", 36 | first %}
 
-Después de escanear la red externa con técnicas como las de <a href="{{ _036_nmap_avanzado.url }}" target="_blank" rel="noopener noreferrer">Nmap Avanzado</a> y conseguir acceso a una máquina Linux, es muy común encontrarse con un panorama aparentemente limpio: `ss -tulnp` no muestra servicios internos interesantes, no hay binarios SUID obvios y `sudo -l` está vacío.
+Después de escanear la red externa con técnicas como las de <a href="{{ _036_nmap_avanzado.url }}">Nmap Avanzado</a> y conseguir acceso a una máquina Linux, es muy común encontrarse con un panorama aparentemente limpio: `ss -tulnp` no muestra servicios internos interesantes, no hay binarios SUID obvios y `sudo -l` está vacío.
 
 Sin embargo, muchos *daemons* modernos no se comunican por TCP/UDP, sino mediante **Unix Domain Sockets (UDS)** e **IPC local** (comunicación entre procesos). Un archivo `.sock` con permisos demasiado amplios —o un *abstract socket* sin validación de credenciales— puede permitir que un usuario local controle acciones de un servicio que se ejecuta con más privilegios.
 
@@ -62,7 +62,7 @@ A nivel de *kernel*, los *sockets* Unix permiten que el servicio servidor consul
 
 ## 2. Enumeración rápida: *filesystem sockets* y *abstract sockets*
 
-Como complemento a la enumeración base que cubrimos en <a href="{{ _026_enum_ofensiva.url }}" target="_blank" rel="noopener noreferrer">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>, conviene revisar tanto los *sockets* visibles en disco como los **abstract sockets**.
+Como complemento a la enumeración base que cubrimos en <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>, conviene revisar tanto los *sockets* visibles en disco como los **abstract sockets**.
 
 ```bash
 # Listar todos los sockets Unix en escucha con su proceso propietario (si hay permisos)
@@ -159,7 +159,7 @@ Si un cliente legítimo ya se comunica con ese *socket* y tienes permisos sobre 
 
 ## 4. Caso de alto impacto: abuso de `docker.sock` (y otros *runtimes*)
 
-El ejemplo más contundente de abuso de IPC local (directamente ligado a lo visto en <a href="{{ _028_escalada_priv.url }}" target="_blank" rel="noopener noreferrer">Escalada de Privilegios en Linux</a>) ocurre cuando un usuario sin privilegios —o un contenedor comprometido— tiene acceso de escritura a **`/var/run/docker.sock`**.
+El ejemplo más contundente de abuso de IPC local (directamente ligado a lo visto en <a href="{{ _028_escalada_priv.url }}">Escalada de Privilegios en Linux</a>) ocurre cuando un usuario sin privilegios —o un contenedor comprometido— tiene acceso de escritura a **`/var/run/docker.sock`**.
 
 Tener acceso a la API del *daemon* de Docker equivale a tener control **`root`** sobre el host, porque permite crear un contenedor montando el sistema de archivos raíz (`/`) del servidor dentro del contenedor:
 

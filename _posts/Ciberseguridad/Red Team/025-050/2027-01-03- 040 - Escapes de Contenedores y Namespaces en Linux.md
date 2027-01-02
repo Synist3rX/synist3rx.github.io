@@ -60,7 +60,7 @@ Para saber si es posible escapar de un contenedor, primero hay que entender **qu
 | **`user` namespace** | Mapeo de `UID`/`GID` entre contenedor y host. | Sin `userns` (`0 -> 0`), el `root` del contenedor es el **`root` real del host**. |
 | **`cgroup` namespace** | Límites de CPU/memoria y jerarquía de grupos de control. | En determinadas configuraciones de `cgroup v1`, `CAP_SYS_ADMIN` y permisos de escritura pueden permitir abusar de `release_agent`; no existe esa ruta en `cgroup v2`. |
 
-Tal como detallamos en <a href="{{ _039_capabilities_namespaces.url }}" target="_blank" rel="noopener noreferrer">Abuso de Capabilities de Linux y Namespaces en Escalada de Privilegios</a>, el verdadero alcance de cualquier capacidad siempre debe evaluarse junto con `uid_map`, `Seccomp` y `NoNewPrivs`.
+Tal como detallamos en <a href="{{ _039_capabilities_namespaces.url }}">Abuso de Capabilities de Linux y Namespaces en Escalada de Privilegios</a>, el verdadero alcance de cualquier capacidad siempre debe evaluarse junto con `uid_map`, `Seccomp` y `NoNewPrivs`.
 
 <br>
 
@@ -70,7 +70,7 @@ Tal como detallamos en <a href="{{ _039_capabilities_namespaces.url }}" target="
 
 ## 2. Enumeración inicial dentro de un contenedor (reconocimiento rápido)
 
-Antes de probar cualquier técnica, sigue la misma filosofía de <a href="{{ _026_enum_ofensiva.url }}" target="_blank" rel="noopener noreferrer">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>: valida el entorno en cinco comandos sin hacer ruido innecesario:
+Antes de probar cualquier técnica, sigue la misma filosofía de <a href="{{ _026_enum_ofensiva.url }}">Enumeración Ofensiva y Reconocimiento de Bajo Ruido</a>: valida el entorno en cinco comandos sin hacer ruido innecesario:
 
 ```bash
 # 1. Revisar capabilities efectivas, NoNewPrivs y modo Seccomp
@@ -90,7 +90,7 @@ Antes de probar cualquier técnica, sigue la misma filosofía de <a href="{{ _02
 ```
 
 Con esos datos puedes descartar rápidamente falsos positivos y saber si estás frente a:
-* Un **socket expuesto** (visto en <a href="{{ _038_sockets_unix_ipc.url }}" target="_blank" rel="noopener noreferrer">Abuso de Sockets Unix e IPC Local en Linux</a>).
+* Un **socket expuesto** (visto en <a href="{{ _038_sockets_unix_ipc.url }}">Abuso de Sockets Unix e IPC Local en Linux</a>).
 * Un contenedor **privilegiado** (`CapEff` completo y `Seccomp: 0`).
 * Un entorno con **`CAP_SYS_ADMIN`** sobre `cgroup v1` o dispositivos del host.
 
@@ -166,7 +166,7 @@ En sistemas que aún utilizan **`cgroup v1`** (o modo híbrido), el archivo `rel
 
 ## 5. Detección de alto valor: `auditd` y `eBPF` sobre *syscalls* críticas
 
-Un error frecuente en detección es vigilar únicamente el nombre de binarios (`setcap`, `mount`, `docker`), algo trivial de evadir usando Python, Perl o un binario renombrado. En línea con <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>, la estrategia robusta es vigilar **las llamadas al sistema reales** en el *kernel*:
+Un error frecuente en detección es vigilar únicamente el nombre de binarios (`setcap`, `mount`, `docker`), algo trivial de evadir usando Python, Perl o un binario renombrado. En línea con <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, la estrategia robusta es vigilar **las llamadas al sistema reales** en el *kernel*:
 
 ### Reglas `auditd` de alta fidelidad
 

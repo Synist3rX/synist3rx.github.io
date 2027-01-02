@@ -11,7 +11,7 @@ page_id: 41
 {% assign _039_capabilities_namespaces = site.posts | where: "page_id", 39 | first %}
 {% assign _040_escapes_contenedores_namespaces = site.posts | where: "page_id", 40 | first %}
 
-En <a href="{{ _040_escapes_contenedores_namespaces.url }}" target="_blank" rel="noopener noreferrer">Escapes de Contenedores y Namespaces en Linux</a> cubrimos el arco clásico: `cap_sys_admin`, *ambient capabilities* y el abuso de `release_agent` en **cgroup v1**. Sin embargo, en hosts modernos que usan **cgroup v2**, ese vector clásico no existe.
+En <a href="{{ _040_escapes_contenedores_namespaces.url }}">Escapes de Contenedores y Namespaces en Linux</a> cubrimos el arco clásico: `cap_sys_admin`, *ambient capabilities* y el abuso de `release_agent` en **cgroup v1**. Sin embargo, en hosts modernos que usan **cgroup v2**, ese vector clásico no existe.
 
 Este artículo funciona como la continuación directa en entornos modernos: qué cambia estructuralmente al pasar a **cgroup v2**, cómo opera por dentro el vector de **`/proc/sys/kernel/core_pattern`**, cómo evaluar los límites reales de **`seccomp`** desde dentro del contenedor y cómo construir detección de alta fidelidad con **`auditd`** y **`eBPF`**.
 
@@ -75,7 +75,7 @@ En **cgroup v1**, cada controlador (`memory`, `cpu`, `pids`, `rdma`, etc.) tení
 
 1. **Eliminación de `release_agent`:** la jerarquía unificada de v2 ya no dispone de *helpers* ejecutados por el kernel cuando un cgroup queda vacío. El exploit clásico de `#040` simplemente **no existe** en v2.
 2. **Jerarquía única y regla *no internal processes*:** un proceso solo puede residir en nodos hoja; los controladores se habilitan explícitamente de arriba abajo mediante `cgroup.controllers` y `cgroup.subtree_control`. Un contenedor con su propio `cgroup namespace` no puede escalar ni modificar controladores fuera de su subárbol delegado.
-3. **Delegación segura con `user namespaces`:** incluso cuando un *runtime rootless* (como Podman o Docker rootless) delega un subárbol `cgroup v2` a un usuario normal para gestionar límites de CPU o memoria, el aislamiento se mantiene firme porque el kernel valida los permisos contra el *user namespace* del propietario (en línea con <a href="{{ _039_capabilities_namespaces.url }}" target="_blank" rel="noopener noreferrer">Abuso de Capabilities de Linux y Namespaces</a>).
+3. **Delegación segura con `user namespaces`:** incluso cuando un *runtime rootless* (como Podman o Docker rootless) delega un subárbol `cgroup v2` a un usuario normal para gestionar límites de CPU o memoria, el aislamiento se mantiene firme porque el kernel valida los permisos contra el *user namespace* del propietario (en línea con <a href="{{ _039_capabilities_namespaces.url }}">Abuso de Capabilities de Linux y Namespaces</a>).
 
 ### Inspección rápida de la jerarquía v2
 
@@ -189,7 +189,7 @@ No necesitas intentar un exploit completo para saber si un filtro está funciona
 
 ## 5. Detección moderna (`auditd` / `eBPF`) y *hardening* práctico
 
-Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}" target="_blank" rel="noopener noreferrer">Evasión de Detección y OpSec en Linux</a>, intentar detectar escapes de contenedores vigilando nombres de comandos (`cat`, `sh`, `python3`) genera demasiado ruido. La telemetría de alto valor apunta directamente a las **rutas críticas del kernel y a las *syscalls* de transición**:
+Tal como planteamos en <a href="{{ _031_evasion_deteccion_opsec.url }}">Evasión de Detección y OpSec en Linux</a>, intentar detectar escapes de contenedores vigilando nombres de comandos (`cat`, `sh`, `python3`) genera demasiado ruido. La telemetría de alto valor apunta directamente a las **rutas críticas del kernel y a las *syscalls* de transición**:
 
 ### Reglas `auditd` de alta fidelidad
 
